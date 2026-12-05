@@ -67,7 +67,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 	data.Debut = get_animatronic_debut(i);
 	data.VA = get_animatronic_va(i);
 	data.AnimatronicSet = get_animatronic_set(i);
-	data.Scream = get_animatronic_scream(i);
+	data.Scream = get_animatronic_scream(i, 0);
 	
 	data.Voicelines = voiceline_database(i);
 	data.JumpscareCount = get_jumpscares_per_char(i);
