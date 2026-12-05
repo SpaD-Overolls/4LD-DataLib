@@ -130,7 +130,7 @@ function is_unlocked(data, class = "Character")
 		return value_or_method(data.Unlocked);
 }
 
-function unlock_character(animID, class = "Character")
+function unlock_character(data, class = "Character")
 {
 	data = global.data(data, class);
 	
