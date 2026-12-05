@@ -1,0 +1,50 @@
+/// PATCH
+
+/// REPLACE
+global.UnlockedAnimatronics[i] = true;
+/// CODE
+unlock_character(i);
+/// END
+
+
+/// REPLACE
+if (global.UnlockedAnimatronics[arg0])
+/// CODE
+if (is_unlocked(arg0))
+/// END
+
+
+/// BEFORE
+global.DeathRecord[arg0]++;
+/// CODE
+stat_add(arg0, "DeathRecord");
+if (arg0 < 300)
+/// END
+
+
+/// REPLACE
+if (global.DeathRecord[arg0] >= 10)
+/// CODE
+if (stat_get(arg0, "DeathRecord") >= 10)
+/// END
+
+
+/// REPLACE
+for (var i = 0; i <= UnknownEnum.Value_127; i++)
+/// CODE
+for (var i = 0; i < array_length(DataLib.ID); i++)
+/// END
+
+
+/// REPLACE
+if (global.DeathRecord[i] == 0 && !is_nonlethal(i, false))
+/// CODE
+if (stat_get(arg0, "DeathRecord") == 0 && !is_nonlethal(i, false))
+/// END
+
+
+/// REPLACE
+return Lethal == "Negligible" || (arg0 == UnknownEnum.Value_14 && arg1);
+/// CODE
+return Lethal == "Negligible" || (array_contains(DataLib.ID[arg0].Tags, "PresumedNonlethal") && arg1);
+/// END

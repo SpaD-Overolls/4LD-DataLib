@@ -1,0 +1,205 @@
+/// IMPORT
+Version = 1;
+
+persistent = 1;
+alarm[0] = 1;
+
+Data = {}; // EVERYTHING is stored here
+
+Character = {};
+VanillaCharacters = 210; // sligtly bigger just in case
+
+Animatronic = {};
+Shop =  {};
+Guard = {};
+Boss =  {};
+Jumpscarer = {};
+Other = {};
+
+currently_registering = "fb3"; // not "var" because need to set/read via function
+Ready = false;
+
+Mod = {};
+
+event_user(0); // this is where all the functions are
+
+// these are all references
+Groups = {
+	Animatronic: Animatronic,
+	Shop:  Shop,
+	Guard: Guard,
+	Jumpscarer: Jumpscarer,
+	Boss:  Boss,
+	Other: Other
+}
+
+Arrays = {
+	Shop:  array_create(30, undefined),
+	Guard: array_create(30, undefined)
+};
+
+ID = array_create(VanillaCharacters, undefined);
+
+register_mod("4LD", "Four Layers Down");
+register_mod("FB3", "Five Nights at Frickbear's 3");
+
+// register vanilla things
+for (var i = 0; i < VanillaCharacters; i++)
+{
+	if (i >= array_length(global.Descriptions))
+		break;
+	
+	if (global.Descriptions[i][0] == "UNKNOWN")
+		continue;
+	
+	var data = get_animatronic_data(i);
+	
+	data.Name = global.Descriptions[i][0];
+	data.Description = global.Descriptions[i][1];
+	
+	data.AnimID = i;
+	
+	if (i < array_length(global.UnlockedAnimatronics))
+		data.Unlocked = global.UnlockedAnimatronics[i];
+	
+	data.Colors = get_animatronic_colors(i);
+	data.Gender = get_animatronic_gender(i);
+	data.Debut = get_animatronic_debut(i);
+	data.VA = get_animatronic_va(i);
+	data.AnimatronicSet = get_animatronic_set(i);
+	data.Scream = get_animatronic_scream(i);
+	
+	data.Voicelines = voiceline_database(i);
+	data.JumpscareCount = get_jumpscares_per_char(i);
+	//TODO: Jumpscare Templates
+	
+	
+	var tips = get_tips(i, -99);
+	if (is_array(tips))
+		data.Tips = tips;
+	
+	data.Stats = {};
+	var stats_to_port = ["DeathRecord", "SalvageRecord", "EndlessStickers", "EndlessGuardStickers"];
+	for (var s = 0; s < array_length(stats_to_port); s++)
+	{
+		if (data.Name == "UNKNOWN")
+			continue;
+		
+		if (!variable_global_exists(stats_to_port[s]))
+			continue;
+		
+		var globvar = variable_global_get(stats_to_port[s]);
+		if (i >= array_length(globvar))
+			continue;
+		
+		struct_set(data.Stats, stats_to_port[s], globvar[i]);
+	}
+	
+	data.Type = "Other";
+	
+	if (i < 100)
+	{
+		data.Type = "Animatronic";
+	}
+	else if (i >= 120 && i <= 127)
+	{
+		data.Type = "Boss";
+	}
+	else if (i >= 159 && i <= 179)
+	{
+		data.Type = "Guard";
+		data.GuardID = i - 159;
+	}
+	else if (i >= 131 && i <= 143)
+	{
+		data.Type = "Shop";
+		
+		// THE IDS DONT LINE UP NICELY
+		// I HATE IT HERE
+		var shop_to_id = [131, 132, 133, 134, 142, 135, 139, 140, 138, 137, 136, 143, 141];
+		
+		var shop_sprite = [
+			sShopkeep_RockstarFreddy,
+			sShopkeep_RockstarBonnie,
+			sShopkeep_RockstarChica,
+			sShopkeep_RockstarFoxy,
+			sShopkeep_Dollie,
+			sShopkeep_Browboy,
+			sShopkeep_Bobbiedots,
+			sShopkeep_Carnie,
+			sShopkeep_Eleanor,
+			sShopkeep_Morse,
+			sShopkeep_FazEntRep,
+			sShopkeep_TipsyBird,
+			sShopkeep_ElChip];
+		var shop_palette = [];
+		// copied from screendrawer_shop. im not paid enough to rearrange them
+		shop_palette[0] = [16777215, 7756799, 12325290, 0];
+		shop_palette[1] = [16777215, 16759614, 11737697, 0];
+		shop_palette[2] = [16777215, 3918847, 3755990, 0];
+		shop_palette[3] = [16777215, 8954879, 3159736, 0];
+		shop_palette[5] = [16777215, 15579577, 7352655, 0];
+		shop_palette[4] = [16777215, 14596152, 11427840, 0];
+		shop_palette[6] = [16777215, 15579577, 14050148, 0];
+		shop_palette[7] = [16777215, 9415591, 4282958, 0];
+		shop_palette[9] = [16777215, 3578623, 18651, 0];
+		shop_palette[10] = [16777215, 11250603, 4473924, 0];
+		shop_palette[11] = [16777215, 9758975, 3159736, 0];
+		shop_palette[8] = [16777215, 16745179, 11737697, 0];
+		shop_palette[12] = [16777215, 1800426, 7352655, 0];
+		
+		data.ShopID = array_get_index(shop_to_id, i);
+		data.ShopSprite = shop_sprite[data.ShopID];
+		data.ShopPalette = shop_palette[data.ShopID];
+	}
+	else if (array_contains([118,119,154], i))
+	{
+		data.Type = "Jumpscarer";
+	}
+	
+	// FB3/4LD split
+	if ((i > 46 && i < 100) || array_contains([127, 201], i) || (i > 163 && i < 180))
+		data.Mod = "4LD";
+	
+	if (i == 167) // The Boss
+		data.Mod = "FB3";
+	
+	register_character(data);
+	
+	AnimatronicArray[i] = data;
+}
+
+array_push(ID[14].Tags, "PresumedNonlethal");
+
+// array-based screams
+ID[27].Scream = [sfxJumpscareNormal, sfxJumpscareHigh];
+ID[73].Scream = [sfxJumpscareOrville, sfxJumpscareSalvage];
+
+// salvage's voicelines
+ID[120].VoicelinesOnBoot = ID[120].Voicelines;
+ID[120].Voicelines = function()
+{
+	var ReturnVal = DataLib.ID[120].VoicelinesOnBoot;
+	
+	if (global.ClearedEndings[3][3] > 0 && !array_contains(ReturnVal.Misc, voc_Salvage_Open3_Fritz))
+	{
+		array_insert(ReturnVal.Misc, 4, voc_Salvage_Open2_Fritz);
+		array_insert(ReturnVal.Misc, 5, voc_Salvage_Open3_Fritz);
+	}
+	
+	return ReturnVal;
+}
+
+
+// all mod injections go here
+
+
+register_mod("fredy2", "The Freddy 2 Mod");
+
+register_animatronic({
+	Name: "Freddy 2",
+	Tile: sTile_Freddy,
+	Description: "helo i am 2 minutes old",
+	Object: oFreddy,
+	Colors: ["Brown"]
+});

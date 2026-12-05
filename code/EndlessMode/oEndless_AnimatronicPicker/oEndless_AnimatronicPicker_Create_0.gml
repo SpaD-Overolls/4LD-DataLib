@@ -1,0 +1,28 @@
+/// PATCH
+
+/// REPLACE
+    for (var i = 0; i <= 90; i++)
+    {
+/// CODE
+	for (var i = 0; i < array_length(DataLib.ID); i++)
+	{
+		var entry = DataLib.ID[i];
+		
+		if (struct_exists(entry, "InPool4LD"))
+			if (!value_or_method(entry.InPool4LD))
+				continue;
+		else if (!array_contains(entry.Groups, "Animatronic"))
+			continue;
+/// END
+
+/// REPLACE
+if (guard_ability(UnknownEnum.Value_4) && arg0 <= UnknownEnum.Value_46)
+/// CODE
+if (guard_ability(UnknownEnum.Value_4) && DataLib.ID[arg0].Mod == "FB3")
+/// END
+
+/// REPLACE
+if (guard_ability(UnknownEnum.Value_5) && arg0 > UnknownEnum.Value_46)
+/// CODE
+if (guard_ability(UnknownEnum.Value_5) && DataLib.ID[arg0].Mod == "4LD")
+/// END
