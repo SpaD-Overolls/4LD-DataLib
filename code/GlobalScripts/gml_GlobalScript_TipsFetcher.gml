@@ -26,3 +26,9 @@ if (instance_exists(DataLib) && DataLib.Ready)
     return tips[arg1];
 }
 /// END
+
+/// REPLACE
+Tips[arg0] = [$"You were killed by {global.Descriptions[arg0][0]}."];
+/// CODE
+Tips[arg0] = ["You were killed by " + global.Descriptions[arg0][0] + "."];
+/// END
