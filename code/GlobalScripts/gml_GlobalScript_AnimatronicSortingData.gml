@@ -67,7 +67,13 @@ function get_animatronic_debut(arg0)
 {
 /// CODE
 if (instance_exists(DataLib) && DataLib.Ready)
-	return DataLib.ID[arg0].Debut;
+{
+	var data = global.data(arg0);
+	if (!is_struct(data))
+		return {Name: "", Year: -1};
+	
+	return struct_get(data, "Debut", {Name: "", Year: -1});
+}
 /// END
 
 

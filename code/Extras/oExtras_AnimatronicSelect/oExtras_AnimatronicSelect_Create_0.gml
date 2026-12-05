@@ -7,6 +7,9 @@ SorterArray = []
 for (var i = 0; i < array_length(DataLib.ID); i++)
 {
 	var entry = global.data(i);
+	if (!is_struct(entry))
+		continue;
+		
 	var tags = struct_get(entry, "Tags", []);
 	var unlocked = is_unlocked(i);
 	

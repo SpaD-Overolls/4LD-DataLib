@@ -23,8 +23,8 @@ for (var char = 0; char < array_length(DataLib.ID); char++)
 	
 	with(ExtrasDatabase[char])
 	{
-		Desc = struct_get(other.entry, "ExtrasDesc", ["This character doesn't have a description.","This character doesn't have developer notes."]);
-		Image = struct_get(other.entry, "ExtrasRender", sNOTHING);
+		Desc = struct_get(entry, "ExtrasDesc", ["This character doesn't have a description.","This character doesn't have developer notes."]);
+		Image = struct_get(entry, "ExtrasRender", sNOTHING);
 	}
 }
 /// END
@@ -66,4 +66,13 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		return sfxJumpscareNormal;
 	}
 }
+/// END
+
+
+/// AFTER
+var voicelineDatabase = voiceline_database(arg0);
+/// CODE
+// this is a hack. idk why it goes undefined here
+if (!is_struct(voicelineDatabase))
+    voicelineDatabase = {};
 /// END

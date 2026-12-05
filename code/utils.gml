@@ -114,6 +114,9 @@ function in_group(data, group, class = "Character")
 {
 	data = global.data(data, class);
 	
+	if (!is_struct(data))
+        return false;
+	
 	if (!struct_exists(data, "Groups"))
 		return false;
 	
