@@ -38,10 +38,14 @@ function register_character(data)
 {
 	if (!struct_exists(data, "Key"))
 	{
+		var target_mod = currently_registering;
+		if (struct_exists(data, "Mod"))
+			target_mod = data.Mod;
+		
 		if (struct_exists(data, "Name"))
-			data.Key = "c_" + currently_registering + "_" + name_into_key(data.Name);
+			data.Key = "c_" + target_mod + "_" + name_into_key(data.Name);
 		else
-			data.Key = "c_" + currently_registering + "_unknown_character_" + array_length(struct_get(Mod, currently_registering).C);
+			data.Key = "c_" + target_mod + "_unknown_character_" + array_length(struct_get(Mod, target_mod).C);
 	}
 	
 	if (!string_starts_with(data.Key, "c_"))
@@ -59,7 +63,8 @@ function register_character(data)
 		for (var i = 0; array_length(keys); i++)
 			struct_set(entry, struct_get(data, keys[i]));
 		
-		entry.Mod = currently_registering;
+		if (!array_contains(["FB3","4LD"], currently_registering))
+			entry.Mod = currently_registering;
 		data = entry;
 	}
 	
