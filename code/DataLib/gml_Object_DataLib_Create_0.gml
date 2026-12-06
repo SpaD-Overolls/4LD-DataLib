@@ -156,13 +156,19 @@ for (var i = 0; i < VanillaCharacters; i++)
 			continue;
 		
 		var effective_id = i;
+		var stat_name = stats_to_port[s];
 		
 		if (stats_to_port[s] == "EndlessGuardStickers")
 		{
+			stat_name = "EndlessStickers";
 			if (struct_exists(data, "GuardID"))
 				effective_id = data.GuardID;
 			else
 				continue;
+		}
+		else if (stat_name == "EndlessStickers" && struct_get(data, "GuardID", 999) < 30)
+		{
+			continue;
 		}
 		
 		if (!variable_global_exists(stats_to_port[s]))
@@ -172,7 +178,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 		if (effective_id >= array_length(globvar))
 			continue;
 		
-		struct_set(data.Stats, stats_to_port[s], globvar[effective_id]);
+		struct_set(data.Stats, stat_name, globvar[effective_id]);
 	}
 	
 	

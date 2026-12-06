@@ -6,7 +6,7 @@ if ((arg0 < UnknownEnum.Value_159 || arg0 > UnknownEnum.Value_179) || global.End
 /// CODE
 
 // TODO: rewrite this to be multi-group compatible
-if (!in_group(arg0, "Guard") || sticker_get(arg0, "Guard") || global.DevMode)
+if (!in_group(arg0, "Guard") || sticker_get(arg0) > -1 || global.DevMode)
 
 /// END
 

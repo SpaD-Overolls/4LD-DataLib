@@ -273,7 +273,7 @@ function save_permanent_data_modded()
 				var stat_val = struct_get(entry.Stats, stat_name);
 				
 				// skip default values
-				if (string_pos("Stickers", stat_name) > 0 && stat_val == -1)
+				if (stat_name == "EndlessStickers" && stat_val == -1)
 					continue;
 				
 				if (string_pos("Record", stat_name) > 0 && stat_val == 0)

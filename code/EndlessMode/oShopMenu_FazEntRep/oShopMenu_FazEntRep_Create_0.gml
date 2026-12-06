@@ -6,7 +6,7 @@ for (var i = 0; i <= 90; i++)
 /// CODE
 for (var i = 0; i < array_length(DataLib.ID); i++)
 {
-	if (!array_contains(DataLib.ID[i].Groups, "Animatronic"))
+	if (!in_group(i, "Animatronic"))
 		continue;
 /// END
 

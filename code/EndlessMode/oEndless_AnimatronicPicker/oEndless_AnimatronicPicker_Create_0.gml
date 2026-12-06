@@ -12,7 +12,7 @@ function pick_choices()
 		if (struct_exists(entry, "InPool4LD"))
 			if (!value_or_method(entry.InPool4LD))
 				continue;
-		else if (!array_contains(entry.Groups, "Animatronic"))
+		else if (!in_group(entry, "Animatronic"))
 			continue;
 /// END
 

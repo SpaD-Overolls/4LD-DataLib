@@ -6,11 +6,10 @@ if (global.Difficulty > global.EndlessStickers[ID])
 if (global.Difficulty > sticker_get(ID))
 /// END
 
-/// BEFORE
+/// REPLACE
 global.EndlessStickers[ID] = global.Difficulty;
 /// CODE
 sticker_set(ID, global.Difficulty);
-if (ID < 201)
 /// END
 
 
@@ -25,7 +24,7 @@ if (ID < 201)
 	{
 		var data = global.data(i);
 		
-		if (!in_group(data, "Animatronic") && !array_contains(data.Tags, "HasStickers"))
+		if (!in_group(data, "Animatronic"))
 			continue;
 		
 		var this_sticker = sticker_get(i);

@@ -45,11 +45,14 @@ global.data = function(input, class = "Character")
 	}	
 	else if (!is_struct(input))
 	{
-		switch(class)
+		if (class != "Character" && struct_exists(DataLib.Arrays, class))
 		{
-			default:
-				input = DataLib.ID[input];
-				break;
+			var arr = struct_get(DataLib.Arrays, class);
+			input = (input >= 0 && input < array_length(arr)) ? arr[input] : undefined;
+		}
+		else // Class == "Character" looks up the global array
+		{
+			input = (input >= 0 && input < array_length(DataLib.ID)) ? DataLib.ID[input] : undefined;
 		}
 	}
 	

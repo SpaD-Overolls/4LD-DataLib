@@ -78,30 +78,32 @@ function stat_get(data, stat, class = "Character", fallback = 0)
 	return struct_get(data.Stats, stat);
 }
 
-function sticker_get(data, prefix = "", global_lookup = true)
+function sticker_get(data, class = "Character")
 {
-	var stat_name = string("Endless{0}Stickers", prefix);
+	data = global.data(data);
+	if (!is_struct(data))
+		return -1;
 	
-	var target_type = global_lookup ? "Character" : prefix;
-	if (!target_type)
-		target_type = "Character";
-		
-	data = global.data(data, target_type);
-	
-	return stat_get(data, stat_name, target_type, -1);
+	return stat_get(data, "EndlessStickers", class, -1);
 }
 
-function sticker_set(data, value = -1, prefix = "", global_lookup = true)
+function sticker_set(data, value, class = "Character")
 {
-	var stat_name = string("Endless{0}Stickers", prefix);
+	data = global.data(data);
+	if (!is_struct(data))
+		exit;
 	
-	var target_type = global_lookup ? "Character" : prefix;
-	if (!target_type)
-		target_type = "Character";
-		
-	data = global.data(data, target_type);
+	stat_set(data, "EndlessStickers", value, class);
 	
-	return stat_set(data, stat_name, value, target_type);
+	// tell vanilla about the new stickers if relevant
+	if (struct_get(data, "GuardID", 999) < 30)
+		global.EndlessGuardStickers[data.GuardID] = value;
+	else
+	{
+		var anim_id = struct_get(data, "AnimID", 999)
+		if (anim_id < array_length(global.EndlessStickers))
+			global.EndlessStickers[data.AnimID] = value;
+	}
 }
 
 function in_group(data, group, class = "Character")
