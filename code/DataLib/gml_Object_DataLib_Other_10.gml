@@ -45,14 +45,14 @@ function register_character(data)
 		if (struct_exists(data, "Name"))
 			data.Key = "c_" + target_mod + "_" + name_into_key(data.Name);
 		else
-			data.Key = "c_" + target_mod + "_unknown_character_" + array_length(struct_get(Mod, target_mod).C);
+			data.Key = "c_" + target_mod + "_unknown_character_" + string(array_length(struct_get(Mod, target_mod).C));
 	}
 	
 	if (!string_starts_with(data.Key, "c_"))
 		data.Key = "c_" + data.Key;
 	
 	// create the entry if doesnt exist
-	if (!struct_exists(Character, data.Key, data))
+	if (!struct_exists(Character, data.Key))
 	{
 		struct_set(Character, data.Key, data);
 	}
@@ -60,7 +60,7 @@ function register_character(data)
 	{
 		var keys = struct_keys(data);
 		var entry = struct_get(Character, data.Key);
-		for (var i = 0; array_length(keys); i++)
+		for (var i = 0; i < array_length(keys); i++)
 			struct_set(entry, struct_get(data, keys[i]));
 		
 		if (!array_contains(["FB3","4LD"], currently_registering))
@@ -101,7 +101,7 @@ function register_character(data)
         data.ExtrasDesc = ["This character doesn't have a description.", "This character doesn't have devnotes."];
     else if (is_string(data.ExtrasDesc))
         data.ExtrasDesc = [data.ExtrasDesc, "This character doesn't have devnotes."];
-    else
+    else if (!is_array(data.ExtrasDesc))
         data.ExtrasDesc = ["This character doesn't have a description.", "This character doesn't have devnotes."];
     
     if (!struct_exists(data, "ExtrasRender"))
@@ -228,7 +228,7 @@ function setUpOfficeAnimatronics()
 		if (entry.Object == oShaderTest)
 			continue;
 		
-		var obj = get_animatronic_object(i);
+		var obj = get_animatronic_object(entry.AnimID);
 		
 		// i really wanted to not do this
 		// but i cant. sad
@@ -269,11 +269,21 @@ function save_permanent_data_modded()
 			var stats_to_save = struct_keys(entry.Stats)
 			for (var s = 0; s < array_length(stats_to_save); s++)
 			{
-				if (!struct_exists(_SaveStuff.Stats, stats_to_save[s]))
-					struct_set(_SaveStuff.Stats, stats_to_save[s], {});
+				var stat_name = stats_to_save[s];
+				var stat_val = struct_get(entry.Stats, stat_name);
 				
-				var stat_struct = struct_get(_SaveStuff.Stats, stats_to_save[s]);
-				struct_set(stat_struct, key, stat_get(key, stats_to_save[s]));
+				// skip default values
+				if (string_pos("Stickers", stat_name) > 0 && stat_val == -1)
+					continue;
+				
+				if (string_pos("Record", stat_name) > 0 && stat_val == 0)
+					continue;
+				
+				if (!struct_exists(_SaveStuff.Stats, stat_name))
+					struct_set(_SaveStuff.Stats, stat_name, {});
+				
+				var stat_struct = struct_get(_SaveStuff.Stats, stat_name);
+				struct_set(stat_struct, key, stat_val);
 			}
 		}
 		
@@ -327,7 +337,7 @@ function load_permanent_data_modded()
 				if (!struct_exists(entry, "Stats"))
 					entry.Stats = {};
 				
-				struct_set(entry.Stats, stat_keys, struct_get(stat_substruct, key));
+				struct_set(entry.Stats, stat_types[s], struct_get(stat_substruct, key));
 			}
 		}
 		

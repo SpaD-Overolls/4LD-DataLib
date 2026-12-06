@@ -78,11 +78,8 @@ function stat_get(data, stat, class = "Character", fallback = 0)
 	return struct_get(data.Stats, stat);
 }
 
-function sticker_get(data, prefix = false, global_lookup = true)
+function sticker_get(data, prefix = "", global_lookup = true)
 {
-	if (prefix && !is_string(prefix))
-		prefix = "Guard";
-	
 	var stat_name = string("Endless{0}Stickers", prefix);
 	
 	var target_type = global_lookup ? "Character" : prefix;
@@ -94,11 +91,8 @@ function sticker_get(data, prefix = false, global_lookup = true)
 	return stat_get(data, stat_name, target_type, -1);
 }
 
-function sticker_set(data, value = -1, prefix = false, global_lookup = true)
+function sticker_set(data, value = -1, prefix = "", global_lookup = true)
 {
-	if (prefix && !is_string(prefix))
-		prefix = "Guard";
-	
 	var stat_name = string("Endless{0}Stickers", prefix);
 	
 	var target_type = global_lookup ? "Character" : prefix;
@@ -107,7 +101,7 @@ function sticker_set(data, value = -1, prefix = false, global_lookup = true)
 		
 	data = global.data(data, target_type);
 	
-	return stat_set(data, stat_name, value, target_type, -1);
+	return stat_set(data, stat_name, value, target_type);
 }
 
 function in_group(data, group, class = "Character")

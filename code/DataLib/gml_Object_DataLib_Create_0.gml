@@ -78,23 +78,6 @@ for (var i = 0; i < VanillaCharacters; i++)
 	if (is_array(tips))
 		data.Tips = tips;
 	
-	data.Stats = {};
-	var stats_to_port = ["DeathRecord", "SalvageRecord", "EndlessStickers", "EndlessGuardStickers"];
-	for (var s = 0; s < array_length(stats_to_port); s++)
-	{
-		if (data.Name == "UNKNOWN")
-			continue;
-		
-		if (!variable_global_exists(stats_to_port[s]))
-			continue;
-		
-		var globvar = variable_global_get(stats_to_port[s]);
-		if (i >= array_length(globvar))
-			continue;
-		
-		struct_set(data.Stats, stats_to_port[s], globvar[i]);
-	}
-	
 	data.Type = "Other";
 	
 	if (i < 100)
@@ -164,9 +147,38 @@ for (var i = 0; i < VanillaCharacters; i++)
 	if (i == 167) // The Boss
 		data.Mod = "FB3";
 	
+	// stats have to be resolved after type because a guardID is needed
+	data.Stats = {};
+	var stats_to_port = ["DeathRecord", "SalvageRecord", "EndlessStickers", "EndlessGuardStickers"];
+	for (var s = 0; s < array_length(stats_to_port); s++)
+	{
+		if (data.Name == "UNKNOWN")
+			continue;
+		
+		var effective_id = i;
+		
+		if (stats_to_port[s] == "EndlessGuardStickers")
+		{
+			if (struct_exists(data, "GuardID"))
+				effective_id = data.GuardID;
+			else
+				continue;
+		}
+		
+		if (!variable_global_exists(stats_to_port[s]))
+			continue;
+		
+		var globvar = variable_global_get(stats_to_port[s]);
+		if (effective_id >= array_length(globvar))
+			continue;
+		
+		struct_set(data.Stats, stats_to_port[s], globvar[effective_id]);
+	}
+	
+	
 	register_character(data);
 	
-	AnimatronicArray[i] = data;
+	AnimatronicArray[i] = data; // ??? i dont remember this 
 }
 
 array_push(ID[14].Tags, "PresumedNonlethal");
