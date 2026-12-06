@@ -27,6 +27,8 @@ if (instance_exists(DataLib) && DataLib.Ready)
 }
 /// END
 
+function get_tips()
+UTMT compile workaround; fstring is finnicky to compile otherwise
 /// REPLACE
 Tips[arg0] = [$"You were killed by {global.Descriptions[arg0][0]}."];
 /// CODE

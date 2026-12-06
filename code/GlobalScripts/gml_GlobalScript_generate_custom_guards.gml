@@ -1,5 +1,6 @@
 /// PATCH
 
+function generate_face_tiles()
 /// REPLACE
 for (var i = 0; i < UnknownEnum.Value_201; i++)
 /// CODE

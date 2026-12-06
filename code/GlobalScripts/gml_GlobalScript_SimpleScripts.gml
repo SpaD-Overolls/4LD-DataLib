@@ -1,5 +1,6 @@
 /// PATCH
 
+function win_night()
 /// REPLACE
 global.UnlockedAnimatronics[i] = true;
 /// CODE
@@ -7,6 +8,7 @@ unlock_character(i);
 /// END
 
 
+function anon_name()
 /// REPLACE
 if (global.UnlockedAnimatronics[arg0])
 /// CODE
@@ -14,6 +16,7 @@ if (is_unlocked(arg0))
 /// END
 
 
+function count_jumpscare()
 /// BEFORE
 global.DeathRecord[arg0]++;
 /// CODE
@@ -22,6 +25,7 @@ if (arg0 < 300)
 /// END
 
 
+function count_jumpscare()
 /// REPLACE
 if (global.DeathRecord[arg0] >= 10)
 /// CODE
@@ -29,6 +33,7 @@ if (stat_get(arg0, "DeathRecord") >= 10)
 /// END
 
 
+function count_jumpscare()
 /// REPLACE
 for (var i = 0; i <= UnknownEnum.Value_127; i++)
 /// CODE
@@ -36,6 +41,7 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 /// END
 
 
+function count_jumpscare()
 /// REPLACE
 if (global.DeathRecord[i] == 0 && !is_nonlethal(i, false))
 /// CODE
@@ -43,10 +49,11 @@ if (stat_get(arg0, "DeathRecord") == 0 && !is_nonlethal(i, false))
 /// END
 
 
+function is_nonlethal()
 /// REPLACE
 return Lethal == "Negligible" || (arg0 == UnknownEnum.Value_14 && arg1);
 /// CODE
-if (instance_exists(DataLib) && DataLib.Ready)
+if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 	return Lethal == "Negligible" || (array_contains(DataLib.ID[arg0].Tags, "PresumedNonlethal") && arg1);
 else
 	return Lethal == "Negligible"; 

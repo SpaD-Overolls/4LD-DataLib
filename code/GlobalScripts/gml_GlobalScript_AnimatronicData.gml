@@ -16,7 +16,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 function get_animatronic_data(arg0)
 {
 /// CODE
-if (instance_exists(DataLib) && DataLib.Ready)
+if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 	return is_struct(DataLib.ID[arg0]) ? DataLib.ID[arg0] : {};
 /// END
 

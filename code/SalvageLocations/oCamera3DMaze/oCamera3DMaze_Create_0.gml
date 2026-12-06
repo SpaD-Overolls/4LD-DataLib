@@ -1,5 +1,6 @@
 /// PATCH
 
+function randomize_animatronics()
 /// REPLACE
 PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
 /// CODE
@@ -23,6 +24,7 @@ PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
 }
 /// END
 
+function randomize_animatronics()
 /// REPLACE
 if (!global.UnlockedAnimatronics[CurID])
 /// CODE
