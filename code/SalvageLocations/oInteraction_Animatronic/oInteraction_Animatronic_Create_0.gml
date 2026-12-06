@@ -5,7 +5,7 @@ function get_animatronic_height()
     if (CustomHeight)
         return CustomHeight;
 /// CODE
-	if (struct_exists(DataLib.ID[AnimatronicID], "SalvageeHeight"))
+	if (is_struct(DataLib.ID[AnimatronicID]) && struct_exists(DataLib.ID[AnimatronicID], "SalvageeHeight"))
 		return value_or_method(DataLib.ID[AnimatronicID].SalvageHeight);
 	
 /// END

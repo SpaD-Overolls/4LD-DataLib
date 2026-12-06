@@ -4,7 +4,7 @@
 /// BEFORE
 ImageApplied = true;
 /// CODE
-else if (struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1) != -1)
+else if (is_struct(DataLib.ID[AnimatronicID]) && struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1) != -1)
 {
 	StandaloneSprite = struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1);
 }
@@ -13,11 +13,14 @@ else if (struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1) != -1)
 /// REPLACE
 if (CustomSprite != -1)
 /// CODE
-if (CustomSprite != -1 || StandaloneSprite != -1)
+var has_custom = !is_undefined(CustomSprite) && CustomSprite != -1 && sprite_exists(CustomSprite);
+var has_standalone = !is_undefined(StandaloneSprite) && StandaloneSprite != -1 && sprite_exists(StandaloneSprite);
+
+if (has_custom || has_standalone)
 /// END
 
 /// REPLACE
 Texture = sprite_get_texture(CustomSprite, 0);
 /// CODE
-Texture = sprite_get_texture(CustomSprite != 1 ? CustomSprite : StandaloneSprite, 0);
+Texture = sprite_get_texture(has_custom ? CustomSprite : StandaloneSprite, 0);
 /// END

@@ -10,7 +10,7 @@ PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
 	{
 		var entry = global.data(keys[i]);
 		// the infernal 47 are handled by the code already
-		if (entry.ID < 47)
+		if (entry.AnimID < 47)
 			continue;
 		
 		if (array_contains(entry.Tags, "NotInSalvageLocations"))
@@ -19,7 +19,7 @@ PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
 		if (!value_or_method(struct_get(entry, "InBackdoorPool", true)))
 			continue;
 		
-		array_push(PossibleAnimatronics, entry.ID);
+		array_push(PossibleAnimatronics, entry.AnimID);
 	}
 }
 /// END
