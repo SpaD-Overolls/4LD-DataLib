@@ -1,5 +1,6 @@
 /// PATCH
 
+function cn_button()
 /// REPLACE
 global.AILevels = array_create(200, 0);
 /// CODE

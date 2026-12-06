@@ -1,5 +1,7 @@
 /// PATCH
 
+function game_text()
+Animatronic salvage dialogue
 /// AFTER
             if (talk_to_animatronic(ID))
                 break;

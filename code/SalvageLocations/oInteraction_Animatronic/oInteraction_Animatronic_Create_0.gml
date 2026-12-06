@@ -1,5 +1,6 @@
 /// PATCH
 
+function get_animatronic_height()
 /// AFTER
     if (CustomHeight)
         return CustomHeight;

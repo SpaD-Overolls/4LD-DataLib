@@ -1,5 +1,6 @@
 /// PATCH
 
+function get_voicelines()
 /// REPLACE
 if ((arg0 < UnknownEnum.Value_159 || arg0 > UnknownEnum.Value_179) || global.EndlessGuardStickers[arg0 - UnknownEnum.Value_159] > -1 || global.DevMode)
 /// CODE
@@ -10,7 +11,7 @@ if (!in_group(arg0, "Guard") || sticker_get(arg0, "Guard") || global.DevMode)
 /// END
 
 
-
+function generate_extras_descriptions()
 /// BEFORE
 var Character = UnknownEnum.Value_0;
 /// CODE
@@ -69,6 +70,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 /// END
 
 
+function get_voicelines()
 /// AFTER
 var voicelineDatabase = voiceline_database(arg0);
 /// CODE

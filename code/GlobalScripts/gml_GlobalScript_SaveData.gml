@@ -42,13 +42,14 @@ with (DataLib)
 /// END
 
 
-
+function create_save()
 /// AFTER
 _EndlessInventory: global.EndlessInventory,
 /// CODE
 _DataLibRunData: (instance_exists(DataLib) && DataLib.Ready) ? DataLib.save_run_data() : global.DataLibRunData,
 /// END
 
+function create_save()
 /// BEFORE
 _ShuffleMode: global.ShuffleMode,
 /// CODE
@@ -56,7 +57,7 @@ _DataLibRunData: (instance_exists(DataLib) && DataLib.Ready) ? DataLib.save_run_
 /// END
 
 
-
+function load_endless_data()
 /// AFTER
 global.EndlessInventory = _LoadData._EndlessInventory;
 /// CODE
@@ -65,6 +66,7 @@ with(DataLib)
 	load_run_data();
 /// END
 
+function load_save()
 /// BEFORE
 global.ShuffleMode = _LoadData._ShuffleMode;
 /// CODE
