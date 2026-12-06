@@ -68,6 +68,8 @@ function stat_set(data, stat, value = 1, class = "Character")
 function stat_get(data, stat, class = "Character", fallback = 0)
 {
 	data = global.data(data, class);
+	if (!is_struct(data))
+		return fallback;
 	
 	if (!struct_exists(data, "Stats"))
 		return fallback;

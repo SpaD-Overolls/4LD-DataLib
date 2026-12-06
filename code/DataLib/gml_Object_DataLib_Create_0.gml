@@ -16,7 +16,7 @@ Boss =  {};
 Jumpscarer = {};
 Other = {};
 
-currently_registering = "fb3"; // not "var" because need to set/read via function
+currently_registering = "FB3"; // not "var" because need to set/read via function
 Ready = false;
 
 Mod = {};
@@ -183,8 +183,6 @@ for (var i = 0; i < VanillaCharacters; i++)
 	
 	
 	register_character(data);
-	
-	AnimatronicArray[i] = data; // ??? i dont remember this 
 }
 
 array_push(ID[14].Tags, "PresumedNonlethal");

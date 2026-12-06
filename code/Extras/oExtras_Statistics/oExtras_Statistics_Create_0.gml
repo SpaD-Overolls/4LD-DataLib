@@ -126,7 +126,7 @@ function get_stats(arg0)
             var MostLethal = DeathTie ? "---" : string("{0} - {1} {2}", global.Descriptions[DeathRecordHolder][0], death_record, (death_record == 1) ? "Death" : "Deaths");
             
 			var salvage_record = stat_get(SalvageRecordHolder, "SalvageRecord");
-            var MostSalvaged = SalvageTie ? "---" : string("{0} - Salvaged {1} {2}", global.Descriptions[RecordHolder][0], salvage_record, (salvage_record == 1) ? "Time" : "Times");
+            var MostSalvaged = SalvageTie ? "---" : string("{0} - Salvaged {1} {2}", global.Descriptions[SalvageRecordHolder][0], salvage_record, (salvage_record == 1) ? "Time" : "Times");
 			
             var RecordHolder = 0;
             var Tie = false;
