@@ -9,9 +9,11 @@ function pick_choices()
 	{
 		var entry = DataLib.ID[i];
 		
-		if (struct_exists(entry, "InPool4LD"))
-			if (!value_or_method(entry.InPool4LD))
-				continue;
+		if (!is_struct(entry))
+    		continue;
+		
+		if (struct_exists(entry, "InPool4LD") && !value_or_method(entry.InPool4LD))
+			continue;
 		else if (!in_group(entry, "Animatronic"))
 			continue;
 /// END
