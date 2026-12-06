@@ -34,7 +34,7 @@ for (var char = 0; char < array_length(DataLib.ID); char++)
 function get_jumpscares_per_char(arg0)
 {
 /// CODE
-if (instance_exists(DataLib) && DataLib.Ready)
+if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
 	return value_or_method(struct_get(entry, "JumpscareCount", {}));

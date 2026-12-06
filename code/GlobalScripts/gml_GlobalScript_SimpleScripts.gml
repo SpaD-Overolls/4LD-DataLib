@@ -46,7 +46,7 @@ if (stat_get(arg0, "DeathRecord") == 0 && !is_nonlethal(i, false))
 /// REPLACE
 return Lethal == "Negligible" || (arg0 == UnknownEnum.Value_14 && arg1);
 /// CODE
-if (instance_exists(DataLib) && DataLib.Ready)
+if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 	return Lethal == "Negligible" || (array_contains(DataLib.ID[arg0].Tags, "PresumedNonlethal") && arg1);
 else
 	return Lethal == "Negligible"; 
