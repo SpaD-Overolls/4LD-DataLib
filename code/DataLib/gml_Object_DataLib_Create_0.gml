@@ -96,6 +96,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 	else if (i >= 131 && i <= 143)
 	{
 		data.Type = "Shop";
+		data.Mod = "4LD";
 		
 		// THE IDS DONT LINE UP NICELY
 		// I HATE IT HERE
@@ -209,13 +210,9 @@ ID[120].Voicelines = function()
 
 // all mod injections go here
 
-
-register_mod("fredy2", "The Freddy 2 Mod");
+register_mod("ROCKSTARFREDDY", "Rockstar Freddy - New Animatronic Mod");
 
 register_animatronic({
-	Name: "Freddy 2",
-	Tile: sTile_Freddy,
-	Description: "helo i am 2 minutes old",
-	Object: oFreddy,
-	Colors: ["Brown"]
+	Key: "c_4LD_rockstar_freddy",
+	Object: oRockstarFreddy
 });

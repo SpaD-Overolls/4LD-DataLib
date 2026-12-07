@@ -61,7 +61,7 @@ function register_character(data)
 		var keys = struct_keys(data);
 		var entry = struct_get(Character, data.Key);
 		for (var i = 0; i < array_length(keys); i++)
-			struct_set(entry, struct_get(data, keys[i]));
+			struct_set(entry, keys[i], struct_get(data, keys[i]));
 		
 		if (!array_contains(["FB3","4LD"], currently_registering))
 			entry.Mod = currently_registering;

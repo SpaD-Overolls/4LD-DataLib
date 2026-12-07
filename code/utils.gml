@@ -127,6 +127,18 @@ function in_group(data, group, class = "Character")
 	return array_contains(data.Groups, group);
 }
 
+function has_tag(data, tag, class = "Character")
+{
+	data = global.data(data, class);
+	if (!is_struct(data))
+        return false;
+	
+	if (!struct_exists(data, "Tags"))
+		return false;
+	
+	return array_contains(data.Tags, tag);
+}
+
 function is_unlocked(data, class = "Character")
 {	
 	data = global.data(data, class);

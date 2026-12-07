@@ -21,7 +21,7 @@ function count_jumpscare()
 global.DeathRecord[arg0]++;
 /// CODE
 stat_add(arg0, "DeathRecord");
-if (arg0 < 300)
+if (arg0 < array_length(global.DeathRecord))
 /// END
 
 
