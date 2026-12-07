@@ -60,3 +60,102 @@ CommandIndex.help = {
 		}
 	}
 }
+
+CommandIndex.view_stats = {
+	description: "Shows DataLib entry stats.",
+	syntax: "[ID or key]...",
+	func: function(SplitLine)
+	{
+		var targets = [];
+		
+		var convert_sticker = function(value)
+		{
+			switch(value)
+			{
+				case -1:  return "None";       break;
+				case 0:   return "Easy";       break;
+				case 1:   return "Normal";     break;
+				case 2:   return "Hard";       break;
+				case 3:   return "Lunatic";    break;
+				case 4:   return "Nightmare";  break;
+				default:  return "Unknown";    break;
+			}
+		}
+		
+		if (array_length(SplitLine) > 1)
+			array_copy(targets, 0, SplitLine, 1, array_length(SplitLine) - 1);
+		else
+			targets = struct_keys(DataLib.Data);
+		
+		for (var i = 0; i < array_length(targets); i++)
+		{
+			global.output("", c_white, 1);
+			if (!struct_exists(DataLib.Data, targets[i]))
+				global.output(string("ERR: There is no DataLib entry with the key \"{0}\"!", targets[i]), c_red, 1);
+			else
+			{
+				var entry = global.data(targets[i]);
+				var display_name = "";
+				
+				if (struct_exists(entry, "Name"))
+					display_name = string("{0} ({1})", entry.Name, entry.Key);
+				else
+					display_name = entry.Key;
+				
+				if (struct_exists(entry, "AnimID"))
+					display_name += string(" [{0}]", entry.AnimID);
+				
+				if (!struct_exists(entry, "Stats") || array_length(struct_keys(entry.Stats)) == 0)
+				{
+					global.output(string("DataLib entry < {0} > has no stats...", display_name), c_gray, 1);
+				}
+				else
+				{
+					global.output(string("Stats of < {0} >:", display_name), c_aqua);
+					
+					var to_print = "";
+					var stats = struct_keys(entry.Stats);
+					
+					for (var ii = 0; ii < array_length(stats); ii++)
+					{
+						var stat_to_print = stat_get(entry, stats[ii]);
+						if (stats[ii] == "EndlessStickers")
+							stat_to_print = convert_sticker(stat_to_print);
+						
+						to_print += string("\n    {0}: {1}", stats[ii], stat_to_print);
+						if (array_contains(["DeathRecord", "SalvageRecord", "EndlessStickers"], stats[ii]))
+						{
+							var vanilla_value = 0;
+							var globvar_name = stats[ii];
+							var effective_id = struct_get(entry, "AnimID", 999);
+							var globvar = variable_global_get(stats[ii]);
+							
+							if (globvar_name == "EndlessStickers")
+							{
+								if (struct_get(entry, "GuardID", 999) < 30)
+								{
+									globvar_name = "EndlessGuardStickers";
+									effective_id = entry.GuardID;
+									vanilla_value = global.EndlessGuardStickers[entry.GuardID];
+								}
+								
+								vanilla_value = convert_sticker(vanilla_value);
+							}
+							else
+							{
+								if (effective_id < array_length(globvar))
+									vanilla_value = globvar[effective_id];
+							}
+							
+							globvar = variable_global_get(globvar_name);
+							if (effective_id < array_length(globvar))
+								to_print += string(" ({0} on Vanilla Save)", vanilla_value);
+						}
+					}
+					
+					global.output(to_print, c_white);
+				}
+			}
+		}
+	}
+}
