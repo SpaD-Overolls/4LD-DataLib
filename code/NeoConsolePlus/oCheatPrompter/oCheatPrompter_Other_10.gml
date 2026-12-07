@@ -27,7 +27,7 @@ CommandIndex.unlock = {
 				// todo: make this not case sensitive
 				if (struct_exists(DataLib.Data, SplitLine[1]))
 				{
-					var entry = DataLib.Data[SplitLine[1]];
+					var entry = global.data(SplitLine[1]);
 					entry.Unlocked = true;
 					
 					return [string("\"{0}\" unlocked!", struct_get(entry, "Name", SplitLine[1])), c_lime];
