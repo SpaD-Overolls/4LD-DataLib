@@ -140,6 +140,10 @@ function register_character(data)
 function register_animatronic(data)
 {
 	data.Type = "Animatronic";
+	if (!struct_exists(data, "SalvageValue"))
+		data.SalvageValue = 0;
+	if (!struct_exists(data, "InPool4LD"))
+		data.InPool4LD = true;
 	register_character(data);
 }
 
