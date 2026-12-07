@@ -144,7 +144,7 @@ function unlock_character(data, class = "Character")
 	}
 	else
 	{
-		if (data.AnimID < 300)
+		if (data.AnimID < array_length(global.UnlockedAnimatronics))
 			global.UnlockedAnimatronics[data.AnimID] = true;
 		
 		data.Unlocked = true;
