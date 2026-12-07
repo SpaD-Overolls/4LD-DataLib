@@ -7,7 +7,7 @@ CommandIndex.devmode = {
 	func: function()
 	{
 		global.DevMode = !global.DevMode;
-		return[(global.DevMode) ? "Developer mode enabled.\nYou can now access other developer commands." : "Developer mode disabled.", c_lime];
+		return[(global.DevMode) ? "Developer mode enabled.\nCommand Prompt is now available from menus." : "Developer mode disabled.", c_lime];
 	}
 }
 
