@@ -41,13 +41,19 @@ function reset_ai_levels()
 
 function stat_add(data, stat, value = 1, class = "Character")
 {
-	data = global.data(data);
+	data = global.data(data, class);
+	if (!is_struct(data))
+		exit;
 	
 	if (!struct_exists(data, "Stats"))
 		struct_set(data, "Stats", {});
 	
 	if (!struct_exists(data.Stats, stat))
 		struct_set(data.Stats, stat, 0);
+	
+	// why are you 0 ??? your default is 1 ???
+	if (value == 0)
+		value = 1;
 	
 	struct_set(data.Stats, stat, struct_get(data.Stats, stat) + value);
 }
@@ -82,7 +88,7 @@ function stat_get(data, stat, class = "Character", fallback = 0)
 
 function sticker_get(data, class = "Character")
 {
-	data = global.data(data);
+	data = global.data(data, class);
 	if (!is_struct(data))
 		return -1;
 	
@@ -91,7 +97,7 @@ function sticker_get(data, class = "Character")
 
 function sticker_set(data, value, class = "Character")
 {
-	data = global.data(data);
+	data = global.data(data, class);
 	if (!is_struct(data))
 		exit;
 	

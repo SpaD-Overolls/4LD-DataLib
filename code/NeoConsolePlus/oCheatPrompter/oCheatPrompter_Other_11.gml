@@ -111,7 +111,7 @@ CommandIndex.view_stats = {
 				}
 				else
 				{
-					global.output(string("Stats of < {0} >:", display_name), c_aqua);
+					global.output(string("Stats of < {0} >", display_name), c_aqua);
 					
 					var to_print = "";
 					var stats = struct_keys(entry.Stats);
@@ -122,7 +122,10 @@ CommandIndex.view_stats = {
 						if (stats[ii] == "EndlessStickers")
 							stat_to_print = convert_sticker(stat_to_print);
 						
-						to_print += string("\n    {0}: {1}", stats[ii], stat_to_print);
+						if (ii != 0)
+							to_print += "\n";
+						
+						to_print += string("    {0}: {1}", stats[ii], stat_to_print);
 						if (array_contains(["DeathRecord", "SalvageRecord", "EndlessStickers"], stats[ii]))
 						{
 							var vanilla_value = 0;
@@ -137,6 +140,10 @@ CommandIndex.view_stats = {
 									globvar_name = "EndlessGuardStickers";
 									effective_id = entry.GuardID;
 									vanilla_value = global.EndlessGuardStickers[entry.GuardID];
+								}
+								else
+								{
+									vanilla_value = globvar[effective_id]
 								}
 								
 								vanilla_value = convert_sticker(vanilla_value);

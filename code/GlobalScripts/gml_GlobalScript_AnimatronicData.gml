@@ -41,7 +41,7 @@ global.data = function(input, class = "Character")
 {
 	if (is_string(input))
 	{
-		input = struct_get(DataLib.Data, input, {});
+		input = struct_get(DataLib.Data, input, undefined);
 	}	
 	else if (!is_struct(input))
 	{
