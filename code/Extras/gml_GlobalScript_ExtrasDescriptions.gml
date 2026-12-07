@@ -31,6 +31,15 @@ for (var char = 0; char < array_length(DataLib.ID); char++)
 /// END
 
 
+function generate_extras_descriptions()
+bugfix - vanilla creates an unintentional mod limit here
+/// REPLACE
+Name: global.Descriptions[Character][0],
+/// CODE
+Name: arg0 ? "Unknown" : global.Descriptions[Character][0],
+/// END
+
+
 /// AFTER
 function get_jumpscares_per_char(arg0)
 {
