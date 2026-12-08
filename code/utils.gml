@@ -185,6 +185,9 @@ function generate_summon_list()
 		if (!is_struct(DataLib.ID[i]))
 			continue;
 		
+		if (!in_group(i, "Animatronic") && !has_tag(i, "Summonable"))
+			continue;
+		
 		if (room == Office)
 		{
 			if (character_active(i))
