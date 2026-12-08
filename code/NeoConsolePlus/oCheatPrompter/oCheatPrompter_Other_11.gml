@@ -166,3 +166,30 @@ CommandIndex.view_stats = {
 		}
 	}
 }
+
+CommandIndex.tokens = {
+	description: "Gives you the specified amount of tokens.",
+	syntax: "<TokenAmount>",
+	usable: function(SplitLine)
+	{
+		if (room != Office)
+			return "This command can't be used outside of the office";
+		
+		return true;
+	},
+	parser: function(SplitLine)
+	{
+		if (array_length(SplitLine) != 2)
+			return "This command requires 1 argument";
+		
+		if (is_string(string_extract_int(SplitLine[1])))
+			return string("\"{0}\" is not a number");
+		
+		return true;
+	},
+	func: function(SplitLine)
+	{
+		global.Tokens += string_extract_int(SplitLine[1]);
+		return [string("Added {0} tokens!", SplitLine[1]) ,c_lime];
+	}
+}
