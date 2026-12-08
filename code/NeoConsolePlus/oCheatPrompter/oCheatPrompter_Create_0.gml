@@ -23,7 +23,7 @@ function RunCommand()
 			usable = value_or_method(command.usable);
 		
 		
-		if (usable != true && !global.DevMode && room != CheatRoom)
+		if (usable != true)
 		{
 			if (is_string(usable))
 				output(string("ERR: {0}.", usable), c_red);
@@ -41,7 +41,7 @@ function RunCommand()
 				var parse_ret = command.parser(SplitLine);
 				if (is_string(parse_ret))
 				{
-					output(string("ERR: {0}.", parse_ret[1]), c_red);
+					output(string("ERR: {0}.", parse_ret), c_red);
 					exit;
 				}
 				else if (!parse_ret)

@@ -165,7 +165,7 @@ CommandIndex.view_stats = {
 			}
 		}
 	}
-}
+};
 
 CommandIndex.tokens = {
 	description: "Gives you the specified amount of tokens.",
@@ -183,7 +183,7 @@ CommandIndex.tokens = {
 			return "This command requires 1 argument";
 		
 		if (is_string(string_extract_int(SplitLine[1])))
-			return string("\"{0}\" is not a number");
+			return string("\"{0}\" is not a number", SplitLine[1]);
 		
 		return true;
 	},
@@ -192,4 +192,4 @@ CommandIndex.tokens = {
 		global.Tokens += string_extract_int(SplitLine[1]);
 		return [string("Added {0} tokens!", SplitLine[1]) ,c_lime];
 	}
-}
+};
