@@ -176,7 +176,8 @@ function unlock_character(data, class = "Character")
 	}
 }
 
-function generate_summon_list()
+// allowWhacked exists because Rockstar Foxy's chest doesn't check for Whack status...
+function generate_summon_list(allowWhacked = false)
 {
 	var summonables = [];
 	
@@ -194,7 +195,7 @@ function generate_summon_list()
 				continue;
 			
 			// deathcoined animatronics can't be resummoned
-			if (!instance_exists(get_animatronic_object(i)))
+			if (!instance_exists(get_animatronic_object(i)) && !allowWhacked)
 				continue;
 		}
 		else
@@ -204,7 +205,7 @@ function generate_summon_list()
 			if (array_contains(global.AllTimeSalvages, i))
 				continue;
 			
-			if (struct_exists(global.EndlessInventory, "WhackedChars") && array_contains(global.EndlessInventory.WhackedChars, i))
+			if (!allowWhacked && struct_exists(global.EndlessInventory, "WhackedChars") && array_contains(global.EndlessInventory.WhackedChars, i))
 				continue;
 		}
 		
