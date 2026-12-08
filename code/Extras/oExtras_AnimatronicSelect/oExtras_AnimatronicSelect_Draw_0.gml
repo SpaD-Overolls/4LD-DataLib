@@ -3,7 +3,7 @@
 /// REPLACE
 var DataSize = ModsMenu ? array_length(ModNames) : 202;
 /// CODE
-var DataSize = ModsMenu ? array_length(ModNames) : array_length(DataLib.ID));
+var DataSize = ModsMenu ? array_length(ModNames) : array_length(DataLib.ID);
 /// END
 
 /// REPLACE
