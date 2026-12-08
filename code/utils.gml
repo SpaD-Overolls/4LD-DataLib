@@ -26,7 +26,14 @@ function struct_get(struct, key, fallback = undefined)
 function value_or_method(value)
 {
 	if (is_method(value))
-		return value();
+	{
+		var args = [];
+		
+		for (var i = 1; i < argument_count; i++)
+			array_push(args, argument[i]);
+		
+		return method_call(value, args);
+	}
 	else
 		return value;
 }
