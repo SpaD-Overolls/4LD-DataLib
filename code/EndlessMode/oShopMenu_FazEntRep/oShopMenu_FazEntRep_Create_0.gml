@@ -31,5 +31,5 @@ function draw_everything()
 /// REPLACE
 draw_sprite(sEndlessStickers_Gray, global.EndlessStickers[SelectedTile] + 1, BoxX + 6 + 5 + 8, BoxY + 1 + 8 + 10);
 /// CODE
-draw_sprite(sEndlessStickers_Gray, sticker_get(SelectedData) + 1, BoxX + 6 + 5 + 8, BoxY + 1 + 8 + 10);
+draw_sprite(sEndlessStickers_Gray, sticker_get(SelectedTile) + 1, BoxX + 6 + 5 + 8, BoxY + 1 + 8 + 10);
 /// END
