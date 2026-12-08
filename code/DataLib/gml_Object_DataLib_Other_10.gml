@@ -86,6 +86,10 @@ function register_character(data)
 	if (!struct_exists(data, "Description"))
 		data.Description = "";
 	
+	// forward skin-like attribute to description
+	if (struct_exists(data, "Mechanic"))
+		data.Description = data.Mechanic;
+	
 	if (!struct_exists(data, "Colors"))
 		data.Colors = ["Unknown"];
 	
