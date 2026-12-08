@@ -175,3 +175,39 @@ function unlock_character(data, class = "Character")
 		data.Unlocked = true;
 	}
 }
+
+function generate_summon_list(filter = true)
+{
+	var summonables = [];
+	
+	for (var i = 0; i < array_length(DataLib.ID); i++)
+	{
+		if (room == Office)
+		{
+			if (character_active(i))
+				continue;
+			
+			// deathcoined animatronics can't be resummoned
+			if (!instance_exists(get_animatronic_object(i)))
+				continue;
+		}
+		else
+		{
+		// this function can be used outside of office
+		// (e.g. Rockstar Foxy's chest)
+			if (array_contains(global.AllTimeSalvages, i))
+				continue;
+			
+			if (struct_exists(global.EndlessInventory, "WhackedChars") && array_contains(global.EndlessInventory.WhackedChars))
+				continue;
+		}
+		
+		// custom filter (for lolzhax)
+		if (!value_or_method(filter, i))
+			continue;
+		
+		array_push(summonables, i);
+	}
+
+	return summonables;
+}
