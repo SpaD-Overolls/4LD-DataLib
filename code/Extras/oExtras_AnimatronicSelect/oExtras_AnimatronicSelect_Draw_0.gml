@@ -1,9 +1,9 @@
 /// PATCH
 
 /// REPLACE
-generate_extras_descriptions(other.ModsMenu, other.ModsMenu ? array_length(other.ModNames) : 202);
+var DataSize = ModsMenu ? array_length(ModNames) : 202;
 /// CODE
-generate_extras_descriptions(other.ModsMenu, other.ModsMenu ? array_length(other.ModNames) : array_length(DataLib.ID));
+var DataSize = ModsMenu ? array_length(ModNames) : array_length(DataLib.ID));
 /// END
 
 /// REPLACE
