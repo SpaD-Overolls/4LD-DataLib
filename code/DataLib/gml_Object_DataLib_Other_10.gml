@@ -167,6 +167,9 @@ function register_shop(data)
 
 function register_to_group(data, group)
 {
+	if (!struct_exists(Groups, group))
+		struct_set(Groups, group, {});
+	
 	var group_struct = struct_get(Groups, group);
 	struct_set(group_struct, data.Key, data);
 	

@@ -43,6 +43,9 @@ ID = array_create(VanillaCharacters, undefined);
 register_mod("4LD", "Four Layers Down");
 register_mod("FB3", "Five Nights at Frickbear's 3");
 
+// cache vanilla end of night killers
+var eonk = end_of_night_killers();
+
 // register vanilla things
 for (var i = 0; i < VanillaCharacters; i++)
 {
@@ -58,6 +61,10 @@ for (var i = 0; i < VanillaCharacters; i++)
 	data.Description = global.Descriptions[i][1];
 	
 	data.AnimID = i;
+	
+	data.Groups = [];
+	if (array_contains(eonk, i))
+		array_push(data.Groups, "EndOfNightKillers");
 	
 	if (i < array_length(global.UnlockedAnimatronics))
 		data.Unlocked = global.UnlockedAnimatronics[i];

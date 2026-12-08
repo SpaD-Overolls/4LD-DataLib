@@ -62,3 +62,22 @@ else
 	// meaning that the BB stuff is irrelevant.
 	
 /// END
+
+
+
+/// AFTER
+function end_of_night_killers()
+{
+/// CODE
+if (instance_exists(DataLib) && DataLib.Ready)
+{
+	var dl_array = DataLib.Arrays.EndOfNightKillers;
+	var final_array = [];
+	for (var i = 0; i < array_length(dl_array); i++)
+	{
+		// maybe animatronics could define their logic on data entry level?
+		array_push(final_array, dl_array[i].AnimID);
+	}
+	return final_array;
+}
+/// END
