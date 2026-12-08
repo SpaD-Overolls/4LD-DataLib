@@ -176,12 +176,15 @@ function unlock_character(data, class = "Character")
 	}
 }
 
-function generate_summon_list(filter = true)
+function generate_summon_list()
 {
 	var summonables = [];
 	
 	for (var i = 0; i < array_length(DataLib.ID); i++)
 	{
+		if (!is_struct(DataLib.ID[i]))
+			continue;
+		
 		if (room == Office)
 		{
 			if (character_active(i))
@@ -198,13 +201,9 @@ function generate_summon_list(filter = true)
 			if (array_contains(global.AllTimeSalvages, i))
 				continue;
 			
-			if (struct_exists(global.EndlessInventory, "WhackedChars") && array_contains(global.EndlessInventory.WhackedChars))
+			if (struct_exists(global.EndlessInventory, "WhackedChars") && array_contains(global.EndlessInventory.WhackedChars, i))
 				continue;
 		}
-		
-		// custom filter (for lolzhax)
-		if (!value_or_method(filter, i))
-			continue;
 		
 		array_push(summonables, i);
 	}
