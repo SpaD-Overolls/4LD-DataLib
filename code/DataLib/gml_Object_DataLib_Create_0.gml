@@ -220,6 +220,11 @@ ID[120].Killable = function(isUltraDeathcoin = false, forDeathcoinMenu = false)
 	return forDeathcoinMenu && instance_exists(oSalvage)
 };
 
+// salvage's active
+ID[120].IsActive = function()
+{
+    return instance_exists(oSalvage);
+};
 
 // all mod injections go here
 
