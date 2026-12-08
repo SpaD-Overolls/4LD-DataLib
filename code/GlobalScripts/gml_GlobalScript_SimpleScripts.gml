@@ -81,3 +81,62 @@ if (instance_exists(DataLib) && DataLib.Ready)
 	return final_array;
 }
 /// END
+
+/// AFTER
+function numbered_night()
+{
+/// CODE
+// WHY IS THIS HARDCODED???
+return (!is_string(global.Night));
+/// END
+
+
+function generate_kill_list()
+/// REPLACE
+var SorterArray = get_sorter_array(countup_array(90));
+/// CODE
+var ToSort = [];
+
+for (var i = 0; i < array_length(DataLib.ID); i++)
+{	
+	if (!is_struct(DataLib.ID[i]))
+		continue;
+	
+	var char = DataLib.ID[i];
+	
+	// dedicated function takes priority
+	// data.Killable(isUltraDeathcoin = false, forDeathcoinMenu = false);
+	if (struct_exists(char, "Killable"))
+	{
+		if (!value_or_method(char.Killable, arg0, arg1))
+			continue;
+	}
+	else if (!in_group(char, "Animatronic") && !has_tag("Killable"))
+		continue;
+	
+	array_push(ToSort, i);
+}
+
+var SorterArray = get_sorter_array(ToSort);
+/// END
+
+
+/// REPLACE
+    if (arg1 && instance_exists(oSalvage))
+        array_push(Killables, UnknownEnum.Value_120);
+/// CODE
+	// Salvage's Killable is moved to Salvage's data entry
+/// END
+
+
+/// AFTER
+function character_active(arg0)
+{
+/// CODE
+var data = global.data(arg0);
+
+// dedicated method
+if (struct_exists(data, "IsActive"))
+	return value_or_method(data.IsActive);
+
+/// END

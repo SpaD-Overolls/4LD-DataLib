@@ -212,7 +212,13 @@ ID[120].Voicelines = function()
 	}
 	
 	return ReturnVal;
-}
+};
+
+// salvage's killable
+ID[120].Killable = function(isUltraDeathcoin = false, forDeathcoinMenu = false)
+{
+	return forDeathcoinMenu && instance_exists(oSalvage)
+};
 
 
 // all mod injections go here
