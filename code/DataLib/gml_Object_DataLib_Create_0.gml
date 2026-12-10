@@ -40,8 +40,8 @@ Arrays = {
 
 ID = array_create(VanillaCharacters, undefined);
 
-register_mod("4LD", "Four Layers Down");
-register_mod("FB3", "Five Nights at Frickbear's 3");
+register_mod({ Key: "4LD", Name: "Four Layers Down" });
+register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3" });
 
 // cache vanilla end of night killers
 var eonk = end_of_night_killers();
