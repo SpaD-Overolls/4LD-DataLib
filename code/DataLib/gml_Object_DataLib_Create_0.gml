@@ -227,10 +227,3 @@ ID[120].IsActive = function()
 };
 
 // all mod injections go here
-
-register_mod("ROCKSTARFREDDY", "Rockstar Freddy - New Animatronic Mod");
-
-register_animatronic({
-	Key: "c_4LD_rockstar_freddy",
-	Object: oRockstarFreddy
-});
