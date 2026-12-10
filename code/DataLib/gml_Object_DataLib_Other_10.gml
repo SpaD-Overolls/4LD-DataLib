@@ -51,7 +51,7 @@ function register_character(data)
 		data.Type = "Other";
 	
 	if (!string_starts_with(data.Key, "c_"))
-		data.Key = "c_" + data.Key;
+		data.Key = "c_" + target_mod + data.Key;
 	
 	// create the entry if doesnt exist
 	if (!struct_exists(Character, data.Key))
