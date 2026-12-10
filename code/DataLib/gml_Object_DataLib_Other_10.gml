@@ -102,16 +102,6 @@ function register_character(data)
 		data.Debut = { Name: "", Year: -1 };
 	else if (is_array(data.Debut))
 		data.Debut = { Name: data.Debut[0], Year: data.Debut[1] };
-		
-	if (!struct_exists(data, "ExtrasDesc"))
-        data.ExtrasDesc = ["This character doesn't have a description.", "This character doesn't have devnotes."];
-    else if (is_string(data.ExtrasDesc))
-        data.ExtrasDesc = [data.ExtrasDesc, "This character doesn't have devnotes."];
-    else if (!is_array(data.ExtrasDesc))
-        data.ExtrasDesc = ["This character doesn't have a description.", "This character doesn't have devnotes."];
-    
-    if (!struct_exists(data, "ExtrasRender"))
-        data.ExtrasRender = sNOTHING;
 	
 	if (!struct_exists(data, "VA"))
 		data.VA = "";

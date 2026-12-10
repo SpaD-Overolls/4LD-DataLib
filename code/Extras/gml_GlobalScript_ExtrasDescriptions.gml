@@ -13,7 +13,8 @@ if (!in_group(arg0, "Guard") || sticker_get(arg0) > -1 || global.DevMode)
 
 function generate_extras_descriptions()
 /// BEFORE
-var Character = UnknownEnum.Value_0;
+    exit;
+}
 /// CODE
 for (var char = 0; char < array_length(DataLib.ID); char++)
 {
@@ -22,10 +23,18 @@ for (var char = 0; char < array_length(DataLib.ID); char++)
 	if (!is_struct(entry))
 		continue;
 	
-	with(ExtrasDatabase[char])
+	if (struct_exists(entry, "ExtrasRender"))
 	{
-		Desc = struct_get(entry, "ExtrasDesc", ["This character doesn't have a description.","This character doesn't have developer notes."]);
-		Image = struct_get(entry, "ExtrasRender", sNOTHING);
+		if (is_handle(entry.ExtrasRender) && sprite_exists(entry.ExtrasRender))
+			ExtrasDatabase[char].Image = entry.ExtrasRender;
+	}
+	
+	if (struct_exists(entry, "ExtrasDesc"))
+	{
+		if (is_array(entry.ExtrasDesc))
+			ExtrasDatabase[char].Desc = entry.ExtrasDesc;
+		else if (is_string(entry.ExtrasDesc))
+			ExtrasDatabase[char].Desc[0] = entry.ExtrasDesc;
 	}
 }
 /// END
