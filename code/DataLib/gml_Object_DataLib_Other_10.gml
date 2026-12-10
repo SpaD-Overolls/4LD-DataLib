@@ -1,21 +1,20 @@
 /// IMPORT
 
-function register_mod(key, name = "")
+function register_mod(data)
 {
-	key = string_upper(key);
+	data.Key = string_upper(data.Key);
 	
-	if (name == "")
-		name = key;
+	if (!struct_exists(data, "Name"))
+		data.Name = data.Key;
 	
-	var data = {
-		Name: name,
-		Key: key,
-		C: [],
-		Object: asset_get_index("o" + key)
-	}
+	data.Data = {};
+	data.C = [];
 	
-	struct_set(Mod, key, data);
-	currently_registering = key;
+	if (!struct_exists(data, "Object"))
+		data.Object = asset_get_index(data.Key);
+	
+	struct_set(Mod, data.Key, data);
+	currently_registering = data.Key;
 }
 
 function create_mod_singletons()
@@ -47,6 +46,9 @@ function register_character(data)
 		else
 			data.Key = "c_" + target_mod + "_unknown_character_" + string(array_length(struct_get(Mod, target_mod).C));
 	}
+	
+	if (!struct_exists(data, "Type"))
+		data.Type = "Other";
 	
 	if (!string_starts_with(data.Key, "c_"))
 		data.Key = "c_" + data.Key;
@@ -137,8 +139,8 @@ function register_character(data)
 	if (!array_contains(data.Groups, data.Type))
 		array_push(data.Groups, data.Type);
 	
-	// add to the global lookup table
-	struct_set(Data, data.Key, data);
+	array_push(struct_get(Mod, data.Mod).C, data.AnimID);
+	internal_register(data);
 }
 
 function register_animatronic(data)
@@ -167,6 +169,15 @@ function register_shop(data)
 {
 	data.Type = "Shop";
 	register_character(data);
+}
+
+function internal_register(data)
+{
+	// add to the global lookup table
+	struct_set(Data, data.Key, data);
+	
+	if (struct_exists(data, "Mod"))
+		struct_set(struct_get(Mod, data.Mod).Data, data.Key, data);
 }
 
 function register_to_group(data, group)
