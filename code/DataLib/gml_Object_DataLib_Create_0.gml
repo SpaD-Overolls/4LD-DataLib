@@ -198,7 +198,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 	register_character(data);
 }
 
-array_push(ID[14].Tags, "PresumedNonlethal");
+array_push(ID[14].Tags, "NonlethalWithLethalJumpscare");
 
 // array-based screams
 ID[27].Scream = [sfxJumpscareNormal, sfxJumpscareHigh];

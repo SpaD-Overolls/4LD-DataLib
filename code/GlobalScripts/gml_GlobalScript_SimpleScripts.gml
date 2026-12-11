@@ -54,7 +54,7 @@ function is_nonlethal()
 return Lethal == "Negligible" || (arg0 == UnknownEnum.Value_14 && arg1);
 /// CODE
 if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
-	return Lethal == "Negligible" || (array_contains(DataLib.ID[arg0].Tags, "PresumedNonlethal") && arg1);
+	return Lethal == "Negligible" || (array_contains(DataLib.ID[arg0].Tags, "NonlethalWithLethalJumpscare") && arg1);
 else
 	return Lethal == "Negligible"; 
 	// the only time the game runs this during DataLib init
