@@ -214,3 +214,25 @@ function generate_summon_list(allowWhacked = false)
 
 	return summonables;
 }
+
+function sort_folders_by_animatronic(current, next)
+{
+	// to be used with array_sort to sort folders by animatronic id
+    var current_id = string_to_int_before_underscore(current);
+    var next_id = string_to_int_before_underscore(next);
+    if (!is_int64(current_id))
+        return 1
+    if (!is_int64(next_id))
+        return -1
+
+    var id_diff = current_id - next_id;
+    if (id_diff != 0)
+        return id_diff
+    else
+    {
+        // avoid returning 0 to make sure the order is consistent
+        if (current < next)
+            return -1
+        return 1
+    }
+}

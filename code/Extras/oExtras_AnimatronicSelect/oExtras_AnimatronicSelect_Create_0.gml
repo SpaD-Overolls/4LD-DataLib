@@ -21,3 +21,10 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 
 SorterArray = get_sorter_array(SorterArray);
 /// END
+
+
+/// AFTER
+    var folders = get_folders("skins");
+/// CODE
+	array_sort(folders, sort_folders_by_animatronic)
+/// END
