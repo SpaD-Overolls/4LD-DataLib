@@ -138,6 +138,9 @@ function register_minigame(data)
 	
 	if (!struct_exists(data, "DefaultHiScore"))
 		data.DefaultHiScore = -1;
+	
+	if (!struct_exists(data, "Object"))
+		data.Object = oMinigameParent;
 }
 
 // Handles key processing and class-level registration
