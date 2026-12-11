@@ -70,7 +70,7 @@ TFScores = array_create(array_length(DataLib.MG), -1);
 for (var g = 0; g < array_length(DataLib.MG); g++)
 {
 	var data = DataLib.MG[g];
-	if (struct_has(data, "TFScores"))
+	if (struct_exists(data, "TFScores"))
 	{
 		var ret = value_or_method(data.TFScores, AI);
 		if (is_array(ret))
