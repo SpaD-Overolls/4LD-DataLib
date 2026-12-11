@@ -87,3 +87,44 @@ var voicelineDatabase = voiceline_database(arg0);
 if (!is_struct(voicelineDatabase))
     voicelineDatabase = {};
 /// END
+
+
+/// AFTER
+function string_to_int_before_underscore(arg0)
+{
+    try
+    {
+/// CODE
+		/// convert a key prefix into an id
+        if (string_char_at(arg0, 1) = "c")
+        {
+			var ret;
+			var key_len = 0;
+            for (var i = 0; i < array_length(DataLib.ID); i++)
+            {
+                if (!is_struct(DataLib.ID[i]))
+			        continue;
+                
+                if (!in_group(i, "Animatronic"))
+			        continue;
+				
+				// check keys and take the longest one that's a match
+				// we don't break after the first match, so that i.e. a mod with c_MOD_jake and c_MOD_jake_jr dont get confused for each other
+				var key = DataLib.ID[i].Key
+				var cur_key_len = string_length(key)
+                if (string_starts_with(arg0, key) && cur_key_len > key_len)
+                {
+                    ret = i;
+					key_len = cur_key_len;
+                }
+            }
+			return int64(ret) // throws an exception if nothing is found so that we go to vanilla handling
+        }
+/// END
+
+
+/// REPLACE
+        show_message($"ERR: Your skin file \"{arg0}\" does not start with a number, and thus cannot be read.");
+/// CODE
+        show_message($"ERR: Your skin file \"{arg0}\" does not start with a number or valid key, and thus cannot be read.");
+/// END

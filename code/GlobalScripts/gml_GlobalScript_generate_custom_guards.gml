@@ -9,3 +9,55 @@ if (!instance_exists(DataLib) || !DataLib.Ready)
 
 for (var i = 0; i < array_length(DataLib.ID); i++)
 /// END
+
+
+/// AFTER
+        folder = file_find_next();
+/// CODE
+		// if this was a search for skins for a particular animatronic, keep searching through for keys
+		if (folder == "" && arg0 == "skins" && string_digits(arg1) != "")
+		{
+			file_find_close();
+			var anim_id = string_to_int_before_underscore(arg1);
+			arg1 = ""; // clear arg1 so this doesnt conditional doesnt run again
+
+			folder = file_find_first(working_directory + arg0 + "/" + DataLib.ID[anim_id].Key + "_*", 16);
+		}
+/// END
+
+
+/// BEFORE
+    global.GuardAmount = array_length(global.GuardNames);
+/// CODE
+	file_find_close(); // they never close this file find in vanilla
+/// END
+
+
+/// BEFORE
+    return folders;
+/// CODE
+	if (arg0 == "skins" && arg1 == "*")
+	{
+		// sort skins folder array to make sure skins that use key prefixes still appear next to ones using traditional ids
+		array_sort(folders, function(current, next)
+		{
+			var current_id = string_to_int_before_underscore(current);
+			var next_id = string_to_int_before_underscore(next);
+			if (!is_int64(current_id))
+				return 1
+			if (!is_int64(next_id))
+				return -1
+
+			var id_diff = current_id - next_id;
+			if (id_diff != 0)
+				return id_diff
+			else
+			{
+				// avoid returning 0 to make sure the order is consistent
+				if (current < next)
+					return -1
+				return 1
+			}
+		})
+	}
+/// END
