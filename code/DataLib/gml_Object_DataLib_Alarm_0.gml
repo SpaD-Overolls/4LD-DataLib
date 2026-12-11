@@ -6,3 +6,7 @@ load_permanent_data_modded();
 load_run_data();
 create_mod_singletons();
 generate_face_tiles();
+
+do
+    array_push(global.Skins, -1);
+until (array_length(global.Skins) >= array_length(ID));
