@@ -140,3 +140,12 @@ if (struct_exists(data, "IsActive"))
 	return value_or_method(data.IsActive);
 
 /// END
+
+
+/// AFTER
+function format_as_timer(arg0, arg1 = false)
+{
+/// CODE
+if (arg0 == -1)
+	return "-";
+/// END

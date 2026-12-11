@@ -35,40 +35,10 @@ function create_mod_singletons()
 
 function register_character(data)
 {
-	if (!struct_exists(data, "Key"))
-	{
-		var target_mod = currently_registering;
-		if (struct_exists(data, "Mod"))
-			target_mod = data.Mod;
-		
-		if (struct_exists(data, "Name"))
-			data.Key = "c_" + target_mod + "_" + name_into_key(data.Name);
-		else
-			data.Key = "c_" + target_mod + "_unknown_character_" + string(array_length(struct_get(Mod, target_mod).C));
-	}
+	data = internal_register_early(data, "Character");
 	
 	if (!struct_exists(data, "Type"))
 		data.Type = "Other";
-	
-	if (!string_starts_with(data.Key, "c_"))
-		data.Key = "c_" + target_mod + data.Key;
-	
-	// create the entry if doesnt exist
-	if (!struct_exists(Character, data.Key))
-	{
-		struct_set(Character, data.Key, data);
-	}
-	else // update the entry if it does
-	{
-		var keys = struct_keys(data);
-		var entry = struct_get(Character, data.Key);
-		for (var i = 0; i < array_length(keys); i++)
-			struct_set(entry, keys[i], struct_get(data, keys[i]));
-		
-		if (!array_contains(["FB3","4LD"], currently_registering))
-			entry.Mod = currently_registering;
-		data = entry;
-	}
 	
 	if (!struct_exists(data, "AnimID"))
 		data.AnimID = array_length(ID);
@@ -161,8 +131,121 @@ function register_shop(data)
 	register_character(data);
 }
 
-function internal_register(data)
+function register_minigame(data)
 {
+	data = internal_register_early(data, "Minigame", "mg");
+	internal_register(data);
+	
+	if (!struct_exists(data, "DefaultHiScore"))
+		data.DefaultHiScore = -1;
+}
+
+// Handles key processing and class-level registration
+function internal_register_early(data, class, prefix = "")
+{
+	// figuring out prefix and mod
+	if (string_length(prefix) == 0)
+		prefix = string_char_at(class, 1);
+	
+	prefix = string_lower(prefix);
+	var target_mod = currently_registering;
+	
+	if (struct_exists(data, "Mod"))
+		target_mod = data.Mod;
+	
+	var target_mod_struct = struct_get(Mod, target_mod);
+	
+	// setting up pools
+	if (!struct_exists(target_mod_struct, string_upper(prefix)))
+		struct_set(target_mod_struct, string_upper(prefix), []);
+	
+	if (!struct_exists(target_mod_struct, class))
+		struct_set(target_mod_struct, class, {});
+	
+	// figuring out the key
+	if (!struct_exists(data, "Key"))
+	{		
+		if (struct_exists(data, "Name"))
+		{
+			data.Key = prefix + "_" + target_mod + "_" + name_into_key(data.Name);
+		}
+		else
+		{
+			var num = array_length(struct_get(target_mod_struct, string_upper(prefix)));
+			data.Key = prefix + "_" + target_mod + "_unknown_" + string(num);
+		}
+	}
+	
+	if (!string_starts_with(data.Key, prefix + "_"))
+		data.Key = prefix + "_" + target_mod + "_" + data.Key;
+	
+	// retrieve class struct
+	var dl_struct = variable_instance_get(self, class);
+
+	// initialize it if it doesn't exist yet
+	if (is_undefined(dl_struct))
+	{
+		dl_struct = {};
+		variable_instance_set(self, class, dl_struct);
+	}
+
+	// create the processed entry if it doesn't exist
+	if (!struct_exists(dl_struct, data.Key))
+	{
+		struct_set(dl_struct, data.Key, data);
+		
+		// and push it to the class array...
+		var dl_array = variable_instance_get(self, string_upper(prefix));
+		if (is_undefined(dl_array))
+		{
+			dl_array = [];
+			variable_instance_set(self, string_upper(prefix), dl_array);
+		}
+		array_push(dl_array, data);
+	}
+	else // Update the already existing entry if it does exist
+	{
+		var keys = struct_keys(data);
+		var entry = struct_get(dl_struct, data.Key);
+		
+		for (var i = 0; i < array_length(keys); i++)
+			struct_set(entry, keys[i], struct_get(data, keys[i]));
+		
+		if (!array_contains(["FB3", "4LD"], currently_registering))
+			entry.Mod = currently_registering;
+		
+		data = entry;
+	}
+	
+	if (!struct_exists(data, "ID"))
+		data.ID = array_length(variable_instance_get(self, string_upper(prefix))) - 1;
+	
+	struct_set(struct_get(target_mod_struct, class), data.Key, data);
+	array_push(struct_get(target_mod_struct, string_upper(prefix)), data);
+	
+	if (!struct_exists(data, "Groups"))
+		data.Groups = [];
+	
+	if (!struct_exists(data, "Tags"))
+		data.Tags = [];
+	
+	if (!struct_exists(data, "Stats"))
+		data.Stats = {};
+	
+	data.Class = class;
+	return data;
+}
+
+function internal_register(data)
+{	
+	if (struct_exists(data, "Groups"))
+	{
+		for (var i = 0; i < array_length(data.Groups); i++)
+			register_to_group(data, data.Groups[i]);
+	}
+	else
+		data.Groups = [];
+	
 	// add to the global lookup table
 	struct_set(Data, data.Key, data);
 	
@@ -247,8 +330,7 @@ function setUpOfficeAnimatronics()
 		if (instance_exists(obj))
 			continue;
 		
-		with (instance_create_depth(0, 0, 0, obj))
-			ID = entry.AnimID;
+		instance_create_depth(0, 0, 0, obj, { ID: entry.AnimID });
 	}
 }
 

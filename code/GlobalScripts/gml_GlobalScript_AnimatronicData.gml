@@ -36,27 +36,29 @@ if (instance_exists(DataLib) && DataLib.Ready)
 
 
 /// PREPEND
-
 global.data = function(input, class = "Character")
 {
 	if (is_string(input))
 	{
 		input = struct_get(DataLib.Data, input, undefined);
-	}	
+	}    
 	else if (!is_struct(input))
 	{
-		if (class != "Character" && struct_exists(DataLib.Arrays, class))
+		if (class == "Minigame")
+		{
+			input = (input >= 0 && input < array_length(DataLib.MG)) ? DataLib.MG[input] : undefined;
+		}
+		else if (class != "Character" && struct_exists(DataLib.Arrays, class))
 		{
 			var arr = struct_get(DataLib.Arrays, class);
 			input = (input >= 0 && input < array_length(arr)) ? arr[input] : undefined;
 		}
-		else // Class == "Character" looks up the global array
+		else
 		{
 			input = (input >= 0 && input < array_length(DataLib.ID)) ? DataLib.ID[input] : undefined;
 		}
 	}
-	
+
 	return input;
 }
-
 /// END

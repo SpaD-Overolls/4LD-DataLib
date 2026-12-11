@@ -231,4 +231,37 @@ ID[120].IsActive = function()
     return instance_exists(oSalvage);
 };
 
+
+
+// MINIGAMES
+
+VanillaMinigameCount = array_length(global.HiScores);
+
+for (var i = 0; i < VanillaMinigameCount; i++)
+{
+	var data = get_minigame_data(i);
+	
+	data.ID = i;
+	
+	if (i <= 10) // 10 == Scott's Slots
+		data.Mod = "FB3";
+	
+	data.Unlocked = global.UnlockedMinigames[i];
+	data.Groups = ["ShopMinigame"];
+	data.Tags = [];
+	
+	if (timer_based_minigame(i))
+		array_push(data.Tags, "TimerBased");
+	
+	var shop_data = get_shop_minigames(i);
+	
+	data.Price = shop_data.Price;
+	data.Cartridge = shop_data.Name;
+	
+	data.DefaultHiScore = global.HiScores[i];
+	
+	register_minigame(data);
+}
+
+
 // all mod injections go here
