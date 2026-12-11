@@ -66,6 +66,8 @@ for (var i = 0; i < VanillaCharacters; i++)
 	if (array_contains(eonk, i))
 		array_push(data.Groups, "EndOfNightKillers");
 	
+	data.Tags = [];
+	
 	if (i < array_length(global.UnlockedAnimatronics))
 		data.Unlocked = global.UnlockedAnimatronics[i];
 	
@@ -189,6 +191,9 @@ for (var i = 0; i < VanillaCharacters; i++)
 		struct_set(data.Stats, stat_name, globvar[effective_id]);
 	}
 	
+	// in vanilla, all animatronics support skins
+	if (data.Type == "Animatronic")
+		array_push(data.Tags, "SupportsSkins");
 	
 	register_character(data);
 }

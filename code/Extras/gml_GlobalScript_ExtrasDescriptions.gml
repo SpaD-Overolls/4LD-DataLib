@@ -105,7 +105,7 @@ function string_to_int_before_underscore(arg0)
                 if (!is_struct(DataLib.ID[i]))
 			        continue;
                 
-                if (!in_group(i, "Animatronic"))
+                if (!has_tag(i, "SupportsSkins"))
 			        continue;
 				
 				// check keys and take the longest one that's a match
