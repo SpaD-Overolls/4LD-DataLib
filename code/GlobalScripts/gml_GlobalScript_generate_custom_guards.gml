@@ -72,10 +72,4 @@ global.SkinsFunctional = array_create(202, -1);
 global.SkinsFunctional = array_create(array_length(DataLib.ID), -1);
 /// END
 
-/// REPLACE
-for (var i = 0; i <= 90; i++)
-/// CODE
-for (var i = 0; i < array_length(DataLib.ID); i++)
-/// END
-
 

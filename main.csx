@@ -1,4 +1,4 @@
-#load "ump.csx"
+#load "scripts/ump.csx"
 
 using UndertaleModLib.Models;
 
@@ -42,6 +42,7 @@ void Build()
 	loader.Load();
 	
 	AssignParent("DataLib", "oSingletonParent");
+	RunUMTScript(Path.Combine(scriptPath, "scripts", "FindAndReplace.csx"));
 	
 	ScriptMessage("DataLib for Five Nights at Frickbear's 3 + Four Layers Down was imported!");
 }
