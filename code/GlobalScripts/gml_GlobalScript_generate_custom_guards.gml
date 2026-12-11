@@ -31,3 +31,33 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 /// CODE
 	file_find_close(); // they never close this file find in vanilla
 /// END
+
+
+/// BEFORE
+    return folders;
+/// CODE
+	if (arg0 == "skins" && arg1 == "*")
+	{
+		// sort skins folder array to make sure skins that use key prefixes still appear next to ones using traditional ids
+		array_sort(folders, function(current, next)
+		{
+			var current_id = string_to_int_before_underscore(current);
+			var next_id = string_to_int_before_underscore(next);
+			if (!is_int64(current_id))
+				return 1
+			if (!is_int64(next_id))
+				return -1
+
+			var id_diff = current_id - next_id;
+			if (id_diff != 0)
+				return id_diff
+			else
+			{
+				// avoid returning 0 to make sure the order is consistent
+				if (current < next)
+					return -1
+				return 1
+			}
+		})
+	}
+/// END

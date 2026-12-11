@@ -128,10 +128,3 @@ function string_to_int_before_underscore(arg0)
 /// CODE
         show_message($"ERR: Your skin file \"{arg0}\" does not start with a number or valid key, and thus cannot be read.");
 /// END
-
-
-/// AFTER
-        var folders = get_folders("skins");
-/// CODE
-		array_sort(folders, sort_folders_by_animatronic);
-/// END
