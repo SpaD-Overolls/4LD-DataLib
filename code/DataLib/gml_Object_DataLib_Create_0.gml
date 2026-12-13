@@ -288,6 +288,7 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 			Name : base_preset_data.Name,
 			Desc : base_preset_data.Desc,
 			Duration : base_preset_data.Duration,
+			//ID : base_preset_data.ID,
 			Category : category_data.Key,
 			Mod : "4LD"
 		}
@@ -303,6 +304,15 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 
 		if (struct_exists(base_preset_data, "GuardAbility"))
 			preset_data.GuardAbility = base_preset_data.GuardAbility
+
+		if (preset_data.Name == "Archie Armageddon")
+			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[33] }
+
+		if (preset_data.Name == "Archie Armageddon 2")
+			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[40] }
+
+		if (preset_data.Name == "Gaming Hard")
+			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[21] }
 
 		//put the roster of characters into a struct of key : ai pairs
 		preset_data.Roster = {}

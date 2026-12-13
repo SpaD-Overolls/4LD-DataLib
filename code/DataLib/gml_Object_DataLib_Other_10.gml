@@ -157,8 +157,8 @@ function register_preset(data)
 	data = internal_register_early(data, "Preset", "ps")
 	internal_register(data)
 
-	if (!struct_exists(data, "UnlockCondition")) // function that should return true if the challenge should be unlocked and false otherwise
-		data.UnlockCondition = function() { return true; }
+	if (!struct_exists(data, "UnlockCondition")) // can be assigned to a function that locks the challenge behind a certain condition
+		data.UnlockCondition = true;
 
 	// roster to display when the challenge is selected in the custom night menu
 	// usually the same as the base roster, but a challenge that adds an animatronic partway through the night might want to change this
