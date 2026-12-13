@@ -143,9 +143,8 @@ if (struct_exists(data, "IsActive"))
 
 
 /// AFTER
-function format_as_timer(arg0, arg1 = false)
+function in_salvage_location()
 {
 /// CODE
-if (arg0 == -1)
-	return "-";
+return (string_pos("MinigameMaze", room_get_name(room)) != 0);
 /// END
