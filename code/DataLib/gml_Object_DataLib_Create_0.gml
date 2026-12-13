@@ -237,6 +237,10 @@ ID[120].IsActive = function()
     return instance_exists(oSalvage);
 };
 
+// the fan and the angle
+array_push(Data.c_FB3_the_fan.Tags, "HideFromExtrasUntilUnlocked");
+array_push(Data.c_4LD_the_angel.Tags, "HideFromExtrasUntilUnlocked");
+
 
 
 // MINIGAMES
