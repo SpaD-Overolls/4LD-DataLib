@@ -167,6 +167,18 @@ function register_preset(data)
 	if (!struct_exists(data, "DisplayRoster"))
 		data.DisplayRoster = data.Roster;
 
+	if (!struct_exists(data, "Category"))
+	{
+		// set category to a default DL Custom Presets category, creating it if it doesn't already exist
+		var fallback_category = global.data("psc_DL_custom_presets")
+		if (is_undefined(fallback_category))
+		{
+			register_preset_category({ Name : "Custom Presets", Mod : "DL" })
+			fallback_category = global.data("psc_DL_custom_presets")
+		}
+		data.Category = fallback_category
+	}
+
 	var category_data = data.Category
 	if (!array_contains(category_data.Presets, data))
 		array_push(category_data.Presets, data)
