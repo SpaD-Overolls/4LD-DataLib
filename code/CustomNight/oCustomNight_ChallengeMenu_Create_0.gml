@@ -8,6 +8,13 @@ reset_ai_levels();
 /// END
 
 
+/// REPLACE
+        else if (arg5 != "Expert Presets" && arg5 != "Cruel Presets")
+/// CODE
+        else if (has_tag(DataLib.PSC[arg0], "ShowsCompletionCount"))
+/// END
+
+
 function draw_entry_box()
 /// REPLACE
     if (Exists || arg0 == 22)
