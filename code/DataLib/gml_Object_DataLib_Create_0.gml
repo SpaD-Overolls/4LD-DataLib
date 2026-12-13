@@ -281,9 +281,7 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 	}
 
 	if (category_data.Name == "Standard Presets" || category_data.Name == "Special Presets")
-		category_data.Tags = ["ShowsCompletionCount"]
-	else
-		category_data.Tags = ["ExcludeFromCompletion"]
+		category_data.Tags = ["ShowsCompletionCount", "CountsTowardCompletion"]
 
 
 	register_preset_category(category_data);
