@@ -280,6 +280,12 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		Mod : "4LD"
 	}
 
+	if (category_data.Name == "Standard Presets" || category_data.Name == "Special Presets")
+		category_data.Tags = ["ShowsCompletionCount"]
+	else
+		category_data.Tags = ["ExcludeFromCompletion"]
+
+
 	register_preset_category(category_data);
 
 	// register presets from that category
@@ -290,7 +296,6 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 			Name : base_preset_data.Name,
 			Desc : base_preset_data.Desc,
 			Duration : base_preset_data.Duration,
-			//ID : base_preset_data.ID,
 			Category : category_data.Key,
 			Mod : "4LD"
 		}
