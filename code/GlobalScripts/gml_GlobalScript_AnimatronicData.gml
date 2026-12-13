@@ -45,7 +45,8 @@ global.data = function(input, class = "Character")
 	{
 		var arr = undefined;
 		
-		if (struct_exists(DataLib.ClassPrefixMap, class)) 
+		// exclude characters because their array is non-sequential
+		if (struct_exists(DataLib.ClassPrefixMap, class) && class != "Character") 
 		{
 			var prefix = struct_get(DataLib.ClassPrefixMap, class);
 			
@@ -57,7 +58,10 @@ global.data = function(input, class = "Character")
 			arr = struct_get(DataLib.Arrays, class);
 		}
 		
-		if (is_array(arr) && input >= 0 && input < array_length(arr)) 
+		if (is_undefined(arr))
+			arr = DataLib.ID;
+		
+		if (input >= 0 && input < array_length(arr)) 
 			return arr[input];
 		
 		// if failed to find an array, return undefined;

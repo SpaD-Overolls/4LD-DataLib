@@ -14,6 +14,7 @@ function register_mod(data)
 		data.Object = asset_get_index(data.Key);
 	
 	struct_set(Mod, data.Key, data);
+	array_push(Mods, data);
 	currently_registering = data.Key;
 }
 

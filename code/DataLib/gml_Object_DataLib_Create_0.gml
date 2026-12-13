@@ -7,6 +7,7 @@ alarm[0] = 1;
 Data = {}; // EVERYTHING is stored here
 
 ClassPrefixMap = {};
+ConsoleCommandQueue = []; // used for delaying console commands if they require the game to be unpaused
 
 Character = {};
 VanillaCharacters = 210; // sligtly bigger just in case
@@ -22,6 +23,7 @@ currently_registering = "FB3"; // not "var" because need to set/read via functio
 Ready = false;
 
 Mod = {};
+Mods = [];
 
 event_user(0); // this is where all the functions are
 
@@ -42,6 +44,8 @@ Arrays = {
 
 ID = array_create(VanillaCharacters, undefined);
 
+register_mod({ Key: "ADDON", Name: "Addons" });
+register_mod({ Key: "DL" , Name: "DataLib" });
 register_mod({ Key: "4LD", Name: "Four Layers Down" });
 register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3" });
 
@@ -233,6 +237,10 @@ ID[120].IsActive = function()
     return instance_exists(oSalvage);
 };
 
+// the fan and the angle
+array_push(Data.c_FB3_the_fan.Tags, "HideFromExtrasUntilUnlocked");
+array_push(Data.c_4LD_the_angel.Tags, "HideFromExtrasUntilUnlocked");
+
 
 
 // MINIGAMES
@@ -338,4 +346,6 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 instance_destroy(chal_menu)
 
 
+// reverse mod list 
+Mods = array_reverse(Mods);
 // all mod injections go here

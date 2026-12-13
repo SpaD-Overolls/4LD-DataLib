@@ -190,6 +190,91 @@ CommandIndex.tokens = {
 	func: function(SplitLine)
 	{
 		global.Tokens += string_extract_int(SplitLine[1]);
-		return [string("Added {0} tokens!", SplitLine[1]) ,c_lime];
+		return ["Added " + SplitLine[1] + " tokens!" ,c_lime];
+	}
+};
+
+CommandIndex.swap_salvage = {
+	description: "Swaps the nearest animatronic to the specified one.",
+	syntax: "<key>",
+	usable: function(SplitLine)
+	{
+		if (!in_salvage_location())
+			return "This command can't be used outside of a salvage location.";
+		return true;
+	},
+	parser: function(SplitLine) 
+	{
+		if (array_length(SplitLine) != 2)
+			return "This command requires 1 argument outside of the office";
+		
+		return true;
+	},
+	func: function(SplitLine)
+	{
+		array_push(DataLib.ConsoleCommandQueue, [function(key) {
+			var nearest_dist = infinity;
+			var nearest_inst = noone;
+			
+			with (oInteraction_Animatronic)
+			{
+				var dist = point_distance(x, y, oCamera3DMaze_Cursor.x, oCamera3DMaze_Cursor.y);
+				
+				if (Text == "Salvage" && dist < nearest_dist) 
+				{
+					nearest_dist = dist;
+					nearest_inst = id;
+				}
+			}
+			
+			if (nearest_inst != noone)
+			{
+				with (nearest_inst)
+				{
+					if (CustomSprite != -1)
+						sprite_delete(CustomSprite);
+					
+					CustomSprite = -1;
+					StandaloneSprite = -1;
+					
+					ImageApplied = false;
+					
+					AnimatronicID = global.data(key).ID;
+				}
+			}
+			
+		}, [SplitLine[1]]])
+		return [global.data(SplitLine[1]).Name + " will replace the nearest animatronic!" ,c_lime];
+	}
+};
+
+CommandIndex.spawn_salvage = {
+	description: "Spawns the specified animatronic.",
+	syntax: "<key>",
+	usable: function(SplitLine)
+	{
+		if (!in_salvage_location())
+			return "This command can't be used outside of a salvage location.";
+		return true;
+	},
+	parser: function(SplitLine) 
+	{
+		if (array_length(SplitLine) != 2)
+			return "This command requires 1 argument outside of the office";
+		
+		return true;
+	},
+	func: function(SplitLine)
+	{
+		array_push(DataLib.ConsoleCommandQueue, [function(key) {
+			
+			with (instance_create_depth(oCamera3DMaze_Cursor.x, oCamera3DMaze_Cursor.y, 0, oInteraction_Animatronic))
+            {
+                Text = "Salvage";
+                AnimatronicID = global.data(key).ID;
+            }
+			
+		}, [SplitLine[1]]])
+		return [global.data(SplitLine[1]).Name + " will be spawned!" ,c_lime];
 	}
 };
