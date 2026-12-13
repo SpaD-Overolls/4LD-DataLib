@@ -307,14 +307,41 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		if (struct_exists(base_preset_data, "GuardAbility"))
 			preset_data.GuardAbility = base_preset_data.GuardAbility
 
-		if (preset_data.Name == "Archie Armageddon")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[33] }
-
-		if (preset_data.Name == "Archie Armageddon 2")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[40] }
-
-		if (preset_data.Name == "Gaming Hard")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[21] }
+		// i dont think theres a cleaner way of doing this
+		switch (preset_data.Name)
+		{
+			case "Gaming Hard":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[21] }
+			case "Era of '87":
+			case "Rabbit Season":
+			case "Window Watchers":
+			case "Ladies' Night":
+			case "Old Friends":
+			case "New Friends":
+			case "Even a Bear!":
+			case "The Second Coming":
+			case "Blind Mode":
+			case "Deafening":
+			case "Watchful Eye":
+			case "Paddleball Panic":
+			case "The General's Challenge":
+			case "Chipper's Revenge":
+			case "Minute 2 Win It":
+			case "The LolzHax Shuffle":
+			case "Demo Demons":
+			case "Full Game Fiends":
+			case "A Bit of Everything":
+			case "The Frickbear Forty":
+			case "Infernal 47":
+				preset_data.Mod = "FB3"
+				break;
+			case "Archie Armageddon":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[33] }
+				break;
+			case "Archie Armageddon 2":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[40] }
+				break;
+		}
 
 		//put the roster of characters into a struct of key : ai pairs
 		preset_data.Roster = {}
