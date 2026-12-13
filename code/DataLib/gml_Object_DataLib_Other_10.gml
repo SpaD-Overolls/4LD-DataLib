@@ -134,28 +134,29 @@ function register_shop(data)
 function register_minigame(data)
 {
 	data = internal_register_early(data, "Minigame", "mg");
-	internal_register(data);
 	
 	if (!struct_exists(data, "DefaultHiScore"))
 		data.DefaultHiScore = -1;
 	
 	if (!struct_exists(data, "Object"))
 		data.Object = oMinigameParent;
+	
+	internal_register(data);
 }
 
 function register_preset_category(data)
 {
 	data = internal_register_early(data, "PresetCategory", "psc")
-	internal_register(data)
 
 	if (!struct_exists(data, "Presets")) // array of refs to the challenges included in the category
 		data.Presets = []
+	
+	internal_register(data)
 }
 
 function register_preset(data)
 {
 	data = internal_register_early(data, "Preset", "ps")
-	internal_register(data)
 
 	if (!struct_exists(data, "UnlockCondition")) // can be assigned to a function that locks the challenge behind a certain condition
 		data.UnlockCondition = true;
@@ -168,6 +169,8 @@ function register_preset(data)
 	var category_data = struct_get(PresetCategory, data.Category)
 	if (!array_contains(category_data.Presets, data))
 		array_push(category_data.Presets, data)
+	
+	internal_register(data)
 }
 
 // Handles key processing and class-level registration
@@ -191,6 +194,13 @@ function internal_register_early(data, class, prefix = "")
 	
 	if (!struct_exists(target_mod_struct, class))
 		struct_set(target_mod_struct, class, {});
+	
+	// update the prefix map if its a new class
+	if (!struct_exists(ClassPrefixMap, class))
+	{
+		struct_set(ClassPrefixMap, class, string_upper(prefix));
+		struct_set(ClassPrefixMap, string_upper(prefix), class);
+	}
 	
 	// figuring out the key
 	if (!struct_exists(data, "Key"))

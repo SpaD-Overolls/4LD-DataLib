@@ -38,27 +38,32 @@ if (instance_exists(DataLib) && DataLib.Ready)
 /// PREPEND
 global.data = function(input, class = "Character")
 {
-	if (is_string(input))
+	if (is_string(input)) 
+		return struct_get(DataLib.Data, input, undefined);
+	
+	if (!is_struct(input)) 
 	{
-		input = struct_get(DataLib.Data, input, undefined);
-	}    
-	else if (!is_struct(input))
-	{
-		if (class == "Minigame")
+		var arr = undefined;
+		
+		if (struct_exists(DataLib.ClassPrefixMap, class)) 
 		{
-			input = (input >= 0 && input < array_length(DataLib.MG)) ? DataLib.MG[input] : undefined;
-		}
-		else if (class != "Character" && struct_exists(DataLib.Arrays, class))
+			var prefix = struct_get(DataLib.ClassPrefixMap, class);
+			
+			if (variable_instance_exists(DataLib, prefix))
+				arr = variable_instance_get(DataLib, prefix);
+		} 
+		else if (struct_exists(DataLib.Arrays, class)) 
 		{
-			var arr = struct_get(DataLib.Arrays, class);
-			input = (input >= 0 && input < array_length(arr)) ? arr[input] : undefined;
+			arr = struct_get(DataLib.Arrays, class);
 		}
-		else
-		{
-			input = (input >= 0 && input < array_length(DataLib.ID)) ? DataLib.ID[input] : undefined;
-		}
+		
+		if (is_array(arr) && input >= 0 && input < array_length(arr)) 
+			return arr[input];
+		
+		// if failed to find an array, return undefined;
+		return undefined;
 	}
-
+	
 	return input;
 }
 /// END

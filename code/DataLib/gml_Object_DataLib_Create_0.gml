@@ -6,6 +6,8 @@ alarm[0] = 1;
 
 Data = {}; // EVERYTHING is stored here
 
+ClassPrefixMap = {};
+
 Character = {};
 VanillaCharacters = 210; // sligtly bigger just in case
 
