@@ -6,19 +6,20 @@ Animatronic Salvage Dialogue
             if (talk_to_animatronic(ID))
                 break;
 /// CODE
-	if (global.talk_to_animatronic_DataLib(ID))
+	// TODO: add dialogue injection into the template as an alternative to this
+	if (global.talk_to_animatronic_DataLib(ID, Name, global.data(global.Guard, "Guard")))
 		break;
 /// END
 
 
 /// PREPEND
-global.talk_to_animatronic_DataLib = function(ID)
+global.talk_to_animatronic_DataLib = function(ID, anim_name, guard_data)
 {
 	var entry = DataLib.ID[ID];
 	
 	if (struct_exists(entry, "SalvageDialogue"))
 	{
-		read_script(value_or_method(entry.SalvageDialogue));
+		read_script(value_or_method(entry.SalvageDialogue, anim_name, guard_data));
 		salvage_options(ID);
 		return true;
 	}

@@ -232,3 +232,14 @@ function sanitize_key(str)
 	
 	return ret;
 }
+
+function is_paused()
+{
+	if (instance_exists(oPauser))
+		return oPauser.Paused;
+	
+	if (instance_exists(oPersistentPauser))
+		return oPersistentPauser.Paused;
+	
+	return false;
+}
