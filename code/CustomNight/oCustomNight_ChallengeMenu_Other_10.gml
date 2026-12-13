@@ -4,8 +4,6 @@
 
 SelectedChallenge = -1;
 var CurrentCategory = 0;
-var CurrentChallenge = 0;
-var Count = 0;
 CountsPerCategory = array_create(array_length(Challenges));
 ClearedPerCategory = array_create(array_length(Challenges));
 
@@ -13,19 +11,13 @@ while (CurrentCategory < array_length(Challenges))
 {
     for (var c = 0; c < array_length(Challenges[CurrentCategory]); c++)
     {
-        if (array_length(global.ClearedChallenges) <= Count)
-            array_push(global.ClearedChallenges, false);
-        
         CountsPerCategory[CurrentCategory]++;
         
-        if (global.ClearedChallenges[Count] > 0)
+        if (stat_get(Challenges[CurrentCategory][c], "CompletedChallenges") > 0)
             ClearedPerCategory[CurrentCategory]++;
-        
-        Count++;
     }
     
     CurrentCategory++;
-    CurrentChallenge = 0;
 }
 
 for (var cat = 0; cat < array_length(Challenges); cat++)
@@ -53,7 +45,7 @@ for (var cat = 0; cat < array_length(Challenges); cat++)
         {
             Unlocked = Unlock;
             
-            if (global.ClearedChallenges[Data.ID] > 0)
+            if (stat_get(Data, "CompletedChallenges") > 0)
                 Unlocked = true;
         }
     }

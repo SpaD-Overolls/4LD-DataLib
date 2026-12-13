@@ -370,6 +370,8 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		}
 
 		register_preset(preset_data)
+
+		struct_set(preset_data.Stats, "CompletedChallenges", global.ClearedChallenges[preset_data.ID])
 	}
 }
 
