@@ -26,3 +26,16 @@ if (global.Night == "Endless")
 {
     reset_ai_levels();
 /// END
+
+
+
+/// AFTER
+function ai_set(arg0, arg1)
+{
+/// CODE
+    // convert a key to numeric id
+    if (is_string(arg0))
+    {
+        arg0 = global.data(arg0).ID
+    }
+/// END
