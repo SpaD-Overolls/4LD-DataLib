@@ -143,6 +143,33 @@ function register_minigame(data)
 		data.Object = oMinigameParent;
 }
 
+function register_preset_category(data)
+{
+	data = internal_register_early(data, "PresetCategory", "psc")
+	internal_register(data)
+
+	if (!struct_exists(data, "Presets")) // array of refs to the challenges included in the category
+		data.Presets = []
+}
+
+function register_preset(data)
+{
+	data = internal_register_early(data, "Preset", "ps")
+	internal_register(data)
+
+	if (!struct_exists(data, "UnlockCondition")) // function that should return true if the challenge should be unlocked and false otherwise
+		data.UnlockCondition = function() { return true; }
+
+	// roster to display when the challenge is selected in the custom night menu
+	// usually the same as the base roster, but a challenge that adds an animatronic partway through the night might want to change this
+	if (!struct_exists(data, "DisplayRoster"))
+		data.DisplayRoster = data.Roster;
+
+	var category_data = struct_get(PresetCategory, data.Category)
+	if (!array_contains(category_data.Presets, data))
+		array_push(category_data.Presets, data)
+}
+
 // Handles key processing and class-level registration
 function internal_register_early(data, class, prefix = "")
 {

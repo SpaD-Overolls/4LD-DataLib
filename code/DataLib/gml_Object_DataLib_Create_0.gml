@@ -264,4 +264,66 @@ for (var i = 0; i < VanillaMinigameCount; i++)
 }
 
 
+
+// CUSTOM NIGHT PRESETS
+
+var chal_menu = instance_create_depth(0, 0, 16001, oCustomNight_ChallengeMenu) //create a dummy instance of the custom night menu to get data from
+
+// preset categories
+for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); category_i++)
+{
+	var category_data = { 
+		Name : chal_menu.CategoryNames[category_i],
+		ID : category_i,
+		Mod : "4LD"
+	}
+
+	register_preset_category(category_data);
+
+	// register presets from that category
+	for (var preset_i = 0; preset_i < array_length(chal_menu.Challenges[category_i]); preset_i++)
+	{
+		var base_preset_data = chal_menu.Challenges[category_i][preset_i]
+		var preset_data = {
+			Name : base_preset_data.Name,
+			Desc : base_preset_data.Desc,
+			Duration : base_preset_data.Duration,
+			Category : category_data.Key,
+			Mod : "4LD"
+		}
+
+		if (struct_exists(base_preset_data, "Upgrades"))
+			preset_data.Upgrades = base_preset_data.Upgrades
+		
+		if (struct_exists(base_preset_data, "DisabledTools"))
+			preset_data.DisabledTools = base_preset_data.DisabledTools
+
+		if (struct_exists(base_preset_data, "Cheats"))
+			preset_data.Cheats = base_preset_data.Cheats
+
+		if (struct_exists(base_preset_data, "GuardAbility"))
+			preset_data.GuardAbility = base_preset_data.GuardAbility
+
+		//put the roster of characters into a struct of key : ai pairs
+		preset_data.Roster = {}
+		for (var ai = 1; ai <= 80; ai++) {
+			var array_name = "Lvl" + (ai == 21 ? "SP" : string(ai)) + "s"
+			if (struct_exists(base_preset_data, array_name))
+			{
+				var level_array = struct_get(base_preset_data, array_name)
+				for (var animatronic_i = 0; animatronic_i < array_length(level_array); animatronic_i++)
+				{
+					var animatronic_key = ID[level_array[animatronic_i]].Key
+					struct_set(preset_data.Roster, animatronic_key, ai)
+				}
+			}
+		}
+
+		register_preset(preset_data)
+	}
+}
+
+instance_destroy(chal_menu)
+
+
 // all mod injections go here
