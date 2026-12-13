@@ -150,30 +150,31 @@ function is_unlocked(data, class = "Character")
 {	
 	data = global.data(data, class);
 	
-	if (!struct_exists(data, "Unlocked"))
-		return false;
-	else
-		return value_or_method(data.Unlocked);
+	if (is_undefined(data))
+    	return false;
+	
+	if (struct_exists(data, "UnlockCondition"))
+		return (value_or_method(data.UnlockCondition));
+	
+	// not wrapped in value_or_method bcos UnlockCondition is the method
+	return struct_get(data, "Unlocked", false);
+}
+
+function unlock(data, class = "Character")
+{
+	data = global.data(data, class);
+	
+	if (value_or_method(struct_get(data, "UnlockCondition", true)))
+		data.Unlocked = true;
 }
 
 function unlock_character(data, class = "Character")
 {
 	data = global.data(data, class);
 	
-	// unlock methods take priority
-	if (struct_exists(data, "Unlocked") && is_method(data.Unlocked))
-	{
-		var unlocked = value_or_method(data.Unlocked);
-		if (unlocked)
-			data.Unlocked = unlocked;
-	}
-	else
-	{
-		if (data.AnimID < array_length(global.UnlockedAnimatronics))
-			global.UnlockedAnimatronics[data.AnimID] = true;
-		
-		data.Unlocked = true;
-	}
+	unlock(data, class);
+	if (data.AnimID < array_length(global.UnlockedAnimatronics) && is_unlocked(data, class))
+		global.UnlockedAnimatronics[data.AnimID] = true;
 }
 
 // allowWhacked exists because Rockstar Foxy's chest doesn't check for Whack status...
