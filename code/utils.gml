@@ -126,7 +126,7 @@ function in_group(data, group, class = "Character")
 	data = global.data(data, class);
 	
 	if (!is_struct(data))
-        return false;
+		return false;
 	
 	if (!struct_exists(data, "Groups"))
 		return false;
@@ -138,7 +138,7 @@ function has_tag(data, tag, class = "Character")
 {
 	data = global.data(data, class);
 	if (!is_struct(data))
-        return false;
+		return false;
 	
 	if (!struct_exists(data, "Tags"))
 		return false;
@@ -151,12 +151,11 @@ function is_unlocked(data, class = "Character")
 	data = global.data(data, class);
 	
 	if (is_undefined(data))
-    	return false;
+		return false;
 	
 	if (struct_exists(data, "UnlockCondition"))
 		return (value_or_method(data.UnlockCondition));
 	
-	// not wrapped in value_or_method bcos UnlockCondition is the method
 	return struct_get(data, "Unlocked", false);
 }
 
@@ -214,4 +213,22 @@ function generate_summon_list(allowWhacked = false)
 	}
 
 	return summonables;
+}
+
+function sanitize_key(str)
+{
+	var ret = "";
+	var len = string_length(str);
+	
+	for (var i = 1; i <= len; i++) 
+	{
+		var char = string_char_at(str, i);
+		var code = ord(char);
+		
+		// 0-9 (48-57), A-Z (65-90), a-z (97-122), underscore (95)
+		if ((code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || code == 95) 
+			ret += char;
+	}
+	
+	return ret;
 }

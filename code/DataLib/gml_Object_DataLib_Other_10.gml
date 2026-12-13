@@ -324,8 +324,8 @@ function name_into_key(name)
 {
 	var key = string_lower(name);
 	key = string_replace_all(key, " ", "_");
-	key = string_replace_all(key, ".", "");
 	key = string_replace_all(key, "_&_", "_"); //vlad n clara
+	key = sanitize_key(key);
 	return key;
 }
 
