@@ -166,7 +166,7 @@ function register_preset(data)
 	if (!struct_exists(data, "DisplayRoster"))
 		data.DisplayRoster = data.Roster;
 
-	var category_data = struct_get(PresetCategory, data.Category)
+	var category_data = data.Category
 	if (!array_contains(category_data.Presets, data))
 		array_push(category_data.Presets, data)
 	

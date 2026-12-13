@@ -294,7 +294,7 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 			Name : base_preset_data.Name,
 			Desc : base_preset_data.Desc,
 			Duration : base_preset_data.Duration,
-			Category : category_data.Key,
+			Category : category_data,
 			Mod : "4LD"
 		}
 
