@@ -13,3 +13,10 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		return {};
 }
 /// END
+
+
+/// REPLACE
+arg1 = ((global.DeathRecord[arg0] + global.FunValue[0]) * global.FunValue[1]) % array_length(VoiceLines);
+/// CODE
+arg1 = ((get_stat(arg0, "DeathRecord") + global.FunValue[0]) * global.FunValue[1]) % array_length(VoiceLines);
+/// END
