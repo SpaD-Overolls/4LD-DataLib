@@ -48,7 +48,7 @@ if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
 	if (struct_exists(entry, "JumpscareCount"))
-		return method_or_value(entry.JumpscareCount);
+		return value_or_method(entry.JumpscareCount);
 	else
 		return is_nonlethal(arg0, false) ? 0 : 1;
 }
