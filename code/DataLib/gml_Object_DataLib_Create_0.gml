@@ -10,7 +10,7 @@ ClassPrefixMap = {};
 ConsoleCommandQueue = []; // used for delaying console commands if they require the game to be unpaused
 
 Character = {};
-VanillaCharacters = 210; // sligtly bigger just in case
+VanillaCharacters = array_length(global.Descriptions);
 
 Animatronic = {};
 Shop =  {};
