@@ -26,7 +26,6 @@ for (var cat = 0; cat < array_length(Challenges); cat++)
     {
         var Data = Challenges[cat][i];
         var Unlock = is_unlocked(Data);
-        var Names = array_concat(countup_array(MaxLvl, 1), ["SP"]);
 
         var disp_roster = struct_keys(Data.DisplayRoster)
 
