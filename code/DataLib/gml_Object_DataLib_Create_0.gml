@@ -377,13 +377,6 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 
 instance_destroy(chal_menu)
 
-// create a default category for any mod with an undefined category to go into; this will be hidden if it contains no presets
-register_preset_category({
-	Name : "Custom Presets",
-	Mod : "DL"
-})
-
-
 // reverse mod list 
 Mods = array_reverse(Mods);
 // all mod injections go here
