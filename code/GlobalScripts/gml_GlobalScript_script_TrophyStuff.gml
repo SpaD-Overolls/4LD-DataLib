@@ -44,7 +44,7 @@ if (sticker_get(i) > -1)
         {
             var chal = DataLib.PS[i]
 
-            if (has_tag(chal.Category, "CountsTowardCompletion"))
+            if (!is_undefined(chal) && has_tag(chal.Category, "CountsTowardCompletion"))
             {
                 _ChallengesTotal++;
                 if (stat_get(chal, "CompletedChallenges") > 0)

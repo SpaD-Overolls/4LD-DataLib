@@ -59,8 +59,10 @@ for (var i = 0; i < VanillaCharacters; i++)
 		break;
 	
 	if (global.Descriptions[i][0] == "UNKNOWN")
+	{
 		array_push(C, undefined);
 		continue;
+	}
 	
 	var data = get_animatronic_data(i);
 	
@@ -377,6 +379,11 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 }
 
 instance_destroy(chal_menu)
+
+while (array_length(PS) < array_length(global.ClearedChallenges))
+{
+	array_push(PS, undefined)
+}
 
 // reverse mod list 
 Mods = array_reverse(Mods);

@@ -38,7 +38,7 @@ for (var i = 0; i < 32; i++)
 for (var i = 0; i < array_length(DataLib.PS); i++)
 		{
 			var chal = DataLib.PS[i]
-			if (has_tag(chal.Category, "CountsTowardCompletion"))
+			if (!is_undefined(chal) && has_tag(chal.Category, "CountsTowardCompletion"))
 			{
 				var stat = stat_get(chal, "CompletedChallenges")
 				Cleared += stat > 0
