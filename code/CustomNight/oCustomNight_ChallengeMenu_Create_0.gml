@@ -24,11 +24,12 @@ function draw_entry_box()
     if (dl && arg0 != 21)
     {
         var roster = struct_keys(Data.DisplayRoster)
-        var match = arg0 == "SP" ? 21 : arg0
+        
         for (var i = 0; i < array_length(roster); i++)
         {
             var thisAi = struct_get(Data.DisplayRoster, roster[i])
-            if (thisAi == match)
+            var match = (arg0 == "SP") ? (thisAi == "SP" || thisAi == 21) : (thisAi == arg0)
+            if (match)
                 array_push(rosterAtLvl, global.data(roster[i]).ID)
         }
     }
