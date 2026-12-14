@@ -178,6 +178,10 @@ function register_preset(data)
 		}
 		data.Category = fallback_category
 	}
+	else
+	{
+		data.Category = global.data(data.Category)
+	}
 
 	var category_data = data.Category
 	if (!array_contains(category_data.Presets, data))
