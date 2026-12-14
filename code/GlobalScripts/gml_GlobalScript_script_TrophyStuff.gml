@@ -32,3 +32,24 @@ if (global.EndlessStickers[i] > -1)
 if (sticker_get(i) > -1)
 /// END
 
+
+/// AFTER
+    var _GuardsTotal = 21;
+/// CODE
+    if (instance_exists(DataLib) && DataLib.Ready)
+    {
+        _ChallengesUnlocked = 0;
+        _ChallengesTotal = 0;
+        for (var i = 0; i < array_length(DataLib.PS); i++)
+        {
+            var chal = DataLib.PS[i]
+
+            if (!is_undefined(chal) && has_tag(chal.Category, "CountsTowardCompletion"))
+            {
+                _ChallengesTotal++;
+                if (stat_get(chal, "CompletedChallenges") > 0)
+                    _ChallengesUnlocked++;
+            }
+        }
+    }
+/// END

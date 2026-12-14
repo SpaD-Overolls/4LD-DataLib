@@ -59,8 +59,10 @@ for (var i = 0; i < VanillaCharacters; i++)
 		break;
 	
 	if (global.Descriptions[i][0] == "UNKNOWN")
+	{
 		array_push(C, undefined);
 		continue;
+	}
 	
 	var data = get_animatronic_data(i);
 	
@@ -289,6 +291,10 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		Mod : "4LD"
 	}
 
+	if (category_data.Name == "Standard Presets" || category_data.Name == "Special Presets")
+		category_data.Tags = ["ShowsCompletionCount", "CountsTowardCompletion"]
+
+
 	register_preset_category(category_data);
 
 	// register presets from that category
@@ -299,8 +305,7 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 			Name : base_preset_data.Name,
 			Desc : base_preset_data.Desc,
 			Duration : base_preset_data.Duration,
-			//ID : base_preset_data.ID,
-			Category : category_data.Key,
+			Category : category_data,
 			Mod : "4LD"
 		}
 
@@ -316,14 +321,41 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		if (struct_exists(base_preset_data, "GuardAbility"))
 			preset_data.GuardAbility = base_preset_data.GuardAbility
 
-		if (preset_data.Name == "Archie Armageddon")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[33] }
-
-		if (preset_data.Name == "Archie Armageddon 2")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[40] }
-
-		if (preset_data.Name == "Gaming Hard")
-			preset_data.UnlockCondition = function() { return global.UnlockedTrophies[21] }
+		// i dont think theres a cleaner way of doing this
+		switch (preset_data.Name)
+		{
+			case "Gaming Hard":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[21] }
+			case "Era of '87":
+			case "Rabbit Season":
+			case "Window Watchers":
+			case "Ladies' Night":
+			case "Old Friends":
+			case "New Friends":
+			case "Even a Bear!":
+			case "The Second Coming":
+			case "Blind Mode":
+			case "Deafening":
+			case "Watchful Eye":
+			case "Paddleball Panic":
+			case "The General's Challenge":
+			case "Chipper's Revenge":
+			case "Minute 2 Win It":
+			case "The LolzHax Shuffle":
+			case "Demo Demons":
+			case "Full Game Fiends":
+			case "A Bit of Everything":
+			case "The Frickbear Forty":
+			case "Infernal 47":
+				preset_data.Mod = "FB3"
+				break;
+			case "Archie Armageddon":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[33] }
+				break;
+			case "Archie Armageddon 2":
+				preset_data.UnlockCondition = function() { return global.UnlockedTrophies[40] }
+				break;
+		}
 
 		//put the roster of characters into a struct of key : ai pairs
 		preset_data.Roster = {}
@@ -341,11 +373,17 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 		}
 
 		register_preset(preset_data)
+
+		struct_set(preset_data.Stats, "CompletedChallenges", global.ClearedChallenges[preset_data.ID])
 	}
 }
 
 instance_destroy(chal_menu)
 
+while (array_length(PS) < array_length(global.ClearedChallenges))
+{
+	array_push(PS, undefined)
+}
 
 // reverse mod list 
 Mods = array_reverse(Mods);
