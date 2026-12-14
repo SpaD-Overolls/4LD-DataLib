@@ -240,6 +240,7 @@ CommandIndex.swap_salvage = {
 					ImageApplied = false;
 					
 					AnimatronicID = global.data(key).ID;
+					Height = DepthOffset + get_animatronic_height(AnimatronicID);
 				}
 			}
 			
@@ -272,6 +273,7 @@ CommandIndex.spawn_salvage = {
             {
                 Text = "Salvage";
                 AnimatronicID = global.data(key).ID;
+				Height = DepthOffset + get_animatronic_height(AnimatronicID);
             }
 			
 		}, [SplitLine[1]]])
