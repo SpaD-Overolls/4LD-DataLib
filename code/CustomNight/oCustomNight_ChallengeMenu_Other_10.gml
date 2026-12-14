@@ -29,7 +29,7 @@ for (var cat = 0; cat < array_length(Challenges); cat++)
 
         var disp_roster = struct_keys(Data.DisplayRoster)
 
-        if (Unlock) {
+        if (Unlock && !has_tag(Data, "IgnoreCharacterRequirements")) {
             for (var roster_i = 0; roster_i < array_length(disp_roster); roster_i++)
             {
                 if (!is_unlocked(disp_roster[roster_i]))
