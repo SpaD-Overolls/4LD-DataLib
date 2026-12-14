@@ -59,6 +59,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 		break;
 	
 	if (global.Descriptions[i][0] == "UNKNOWN")
+		array_push(C, undefined);
 		continue;
 	
 	var data = get_animatronic_data(i);
