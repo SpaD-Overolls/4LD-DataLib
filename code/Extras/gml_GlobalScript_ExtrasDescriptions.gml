@@ -47,7 +47,10 @@ function get_jumpscares_per_char(arg0)
 if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
-	return value_or_method(struct_get(entry, "JumpscareCount", {}));
+	if (struct_exists(entry, "JumpscareCount"))
+		return method_or_value(entry.JumpscareCount);
+	else
+		return is_nonlethal(arg0, false) ? 0 : 1;
 }
 /// END
 
@@ -56,8 +59,7 @@ if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 function get_animatronic_scream(arg0, arg1, arg2 = true)
 {
 /// CODE
-// TODO: Skin support
-if (instance_exists(DataLib) && DataLib.Ready)
+if (instance_exists(DataLib) && DataLib.Ready && (global.Skins[arg0] < 0 || !arg2))
 {
 	var char = DataLib.ID[arg0];
 	if (struct_exists(char, "Scream"))
@@ -127,4 +129,26 @@ function string_to_int_before_underscore(arg0)
         show_message($"ERR: Your skin file \"{arg0}\" does not start with a number, and thus cannot be read.");
 /// CODE
         show_message($"ERR: Your skin file \"{arg0}\" does not start with a number or valid key, and thus cannot be read.");
+/// END
+
+
+function get_jumpscare_templates()
+/// AFTER
+    for (var i = 0; i < get_jumpscares_per_char(arg0); i++)
+    {
+/// CODE
+if (instance_exists(DataLib) && DataLib.Ready)
+{
+	var data = global.data(arg0);
+	if (struct_exists(data, "JumpscareTemplate"))
+	{
+		array_push(returnArr, method_or_value(data.JumpscareTemplate, i, arg1));
+		if (!is_method(data.JumpscareTemplate))
+		{
+			returnArr[array_length(returnArr - 1)].JumpID = i;
+			returnArr[array_length(returnArr - 1)].JumpSprite = arg1;
+		}
+		continue;
+	}
+}
 /// END

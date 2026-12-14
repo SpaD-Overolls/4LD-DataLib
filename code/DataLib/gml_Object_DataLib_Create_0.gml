@@ -89,8 +89,6 @@ for (var i = 0; i < VanillaCharacters; i++)
 	
 	data.Voicelines = voiceline_database(i);
 	data.JumpscareCount = get_jumpscares_per_char(i);
-	//TODO: Jumpscare Templates
-	
 	
 	var tips = get_tips(i, -99);
 	if (is_array(tips))
