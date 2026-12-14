@@ -6,36 +6,19 @@ Animatronic Salvage Dialogue
             if (talk_to_animatronic(ID))
                 break;
 /// CODE
-	// TODO: add dialogue injection into the template as an alternative to this
-	if (global.talk_to_animatronic_DataLib(ID, Name, global.data(global.Guard, "Guard")))
+	var success = false;
+	var salvage_dialogue_key = global.data(ID).Key;
+	
+	// This is where CMT will inject the dialogues
+	switch(salvage_dialogue_key)
+	{
+		default:
+			break;
+	}
+	
+	if (success)
 		break;
 /// END
-
-
-/// PREPEND
-global.talk_to_animatronic_DataLib = function(ID, anim_name, guard_data)
-{
-	var entry = DataLib.ID[ID];
-	
-	if (struct_exists(entry, "SalvageDialogue"))
-	{
-		read_script(value_or_method(entry.SalvageDialogue, anim_name, guard_data));
-		salvage_options(ID);
-		return true;
-	}
-	else
-	{
-		if (ID <= 90)
-			return false;
-		else
-		{
-			salvage_options(ID);
-			return true;
-		}
-	}
-}
-/// END
-
 
 SalvageRecord redirect for "Salvage_Yes"
 /// AFTER
