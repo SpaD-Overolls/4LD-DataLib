@@ -22,7 +22,7 @@ if (global.Night == "Custom" && global.Challenge != undefined)
             var num_id = global.data(key).ID
             var lvl = struct_get(preset_data.Roster, ais_to_set[i])
             lvl = lvl == "SP" ? 21 : lvl
-            global.AILevels[num_id] = struct_get(preset_data.Roster, lvl)
+            global.AILevels[num_id] = lvl;
         }
     }
 }
