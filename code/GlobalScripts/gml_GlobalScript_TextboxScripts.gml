@@ -17,7 +17,10 @@ Animatronic Salvage Dialogue
 	}
 	
 	if (success)
+	{
+		salvage_options(ID);
 		break;
+	}
 /// END
 
 SalvageRecord redirect for "Salvage_Yes"
