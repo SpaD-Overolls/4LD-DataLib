@@ -8,6 +8,47 @@ unlock_character(i);
 /// END
 
 
+/// REPLACE
+global.ClearedChallenges[global.Challenge] = max(1 + oCamera.Itemless, global.ClearedChallenges[global.Challenge]);
+/// CODE
+var completion_val = 1 + oCamera.Itemless
+if (global.Challenge < array_length(global.ClearedChallenges))
+	global.ClearedChallenges[global.Challenge] = max(completion_val, global.ClearedChallenges[global.Challenge]);
+stat_set(global.Challenge, "CompletedChallenges", max(completion_val, stat_get(global.Challenge, "CompletedChallenges", "Preset")), "Preset")
+/// END
+
+
+/// REPLACE
+for (var i = 0; i < 32; i++)
+        {
+            if (global.ClearedChallenges[i] > 0)
+            {
+                Cleared++;
+                
+                if (global.ClearedChallenges[i] > 1)
+                {
+                    ClearedNDC++;
+                    
+                    if (global.ClearedChallenges[i] > 2)
+                        ClearedNPU++;
+                }
+            }
+        }
+/// CODE
+for (var i = 0; i < array_length(DataLib.PS); i++)
+		{
+			var chal = DataLib.PS[i]
+			if (!is_undefined(chal) && has_tag(chal.Category, "CountsTowardCompletion"))
+			{
+				var stat = stat_get(chal, "CompletedChallenges")
+				Cleared += stat > 0
+				ClearedNDC += stat > 1
+				ClearedNPU += stat > 2
+			}
+		}
+/// END
+
+
 function anon_name()
 /// REPLACE
 if (global.UnlockedAnimatronics[arg0])
