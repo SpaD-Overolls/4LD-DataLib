@@ -98,9 +98,10 @@ function draw_entry_box()
         for (var i = 0; i < array_length(roster); i++)
         {
             var thisAi = struct_get(Data.DisplayRoster, roster[i])
-            var match = (arg0 == "SP") ? (thisAi == "SP" || thisAi == 21) : (thisAi == arg0)
+            var char_data = global.data(roster[i])
+            var match = (arg0 == "SP") ? (array_contains(["SP", 21], thisAi) && has_tag(char_data, "HasSP")) : (thisAi == arg0)
             if (match)
-                array_push(rosterAtLvl, global.data(roster[i]).ID)
+                array_push(rosterAtLvl, char_data.ID)
         }
     }
     var rosterLvlSize = array_length(rosterAtLvl)

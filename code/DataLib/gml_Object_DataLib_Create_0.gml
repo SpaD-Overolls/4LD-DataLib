@@ -49,8 +49,9 @@ register_mod({ Key: "DL" , Name: "DataLib" });
 register_mod({ Key: "4LD", Name: "Four Layers Down" });
 register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3" });
 
-// cache vanilla end of night killers
+// cache vanilla end of night killers and sp characters
 var eonk = end_of_night_killers();
+var has_sp = [6, 14, 17, 19, 31, 37, 39, 42, 41, 40, 52, 80, 81, 51, 59];
 
 // register vanilla things
 for (var i = 0; i < VanillaCharacters; i++)
@@ -76,6 +77,8 @@ for (var i = 0; i < VanillaCharacters; i++)
 		array_push(data.Groups, "EndOfNightKillers");
 	
 	data.Tags = [];
+	if (array_contains(has_sp, i))
+		array_push(data.Tags, "HasSP")
 	
 	if (i < array_length(global.UnlockedAnimatronics))
 		data.Unlocked = global.UnlockedAnimatronics[i];
