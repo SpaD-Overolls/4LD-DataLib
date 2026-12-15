@@ -38,6 +38,12 @@ function value_or_method(value)
 		return value;
 }
 
+// I KEEP TYPING THIS INSTEAD SO IM MAKING A MIRROR
+function method_or_value(value)
+{
+    return value_or_method(value);
+}
+
 function reset_ai_levels()
 {
 	if (instance_exists(DataLib))
