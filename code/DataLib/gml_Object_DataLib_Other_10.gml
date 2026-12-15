@@ -158,6 +158,9 @@ function register_preset(data)
 	if (!struct_exists(data, "UnlockCondition")) // can be assigned to a function that locks the challenge behind a certain condition
 		data.UnlockCondition = true;
 
+	if (!struct_exists(data, "Roster"))
+		data.Roster = {};
+	
 	// roster to display when the challenge is selected in the custom night menu
 	// usually the same as the base roster, but a challenge that adds an animatronic partway through the night might want to change this
 	if (!struct_exists(data, "DisplayRoster"))

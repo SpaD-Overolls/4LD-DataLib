@@ -65,7 +65,28 @@ if (instance_exists(DataLib) && DataLib.Ready)
     {
         var category = DataLib.PSC[i]
         array_push(CategoryNames, category.Name)
-        array_push(Challenges, category.Presets)
+        array_push(Challenges, [])
+
+        for (var chal_i = 0; chal_i < array_length(category.Presets); chal_i++)
+        {
+            var chal = category.Presets[chal_i]
+            var keys = array_union(struct_keys(chal.Roster), struct_keys(chal.DisplayRoster))
+            var leave = false;
+
+            for (var key_i = 0; key_i < array_length(keys); key_i++)
+            {
+                key = keys[key_i]
+                anim_data = struct_get(DataLib.Data, key)
+                if (is_undefined(anim_data) || anim_data.Type != "Animatronic")
+                {
+                    leave = true;
+                    break;
+                }
+            }
+
+            if (!leave)
+                array_push(Challenges[i], chal)
+        }
     }
 
     event_user(0);
