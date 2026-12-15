@@ -392,11 +392,24 @@ function save_permanent_data_modded()
 	if (!Ready)
 		exit;
 	
-	var _SaveStuff = {
-		Unlocked: [],
-		Stats: {},
-		PermData: {}
-	};
+	var _SaveStuff;
+	
+	if (file_exists("DataLib_records" + global.CurrentVersion + ".wario"))
+	{
+		// load in the current save as a base to retain data from mods that dont currently exist; then overwrite it with new data
+		var _loadbuffer = buffer_load("DataLib_records" + global.CurrentVersion + ".wario");
+		var _loadstring = buffer_read(_loadbuffer, buffer_string);
+		buffer_delete(_loadbuffer);
+		_SaveStuff = json_parse(_loadstring);
+	}
+	else 
+	{
+		_SaveStuff = {
+			Unlocked: [],
+			Stats: {},
+			PermData: {}
+		};
+	}
 	
 	var all_keys = struct_keys(Data);
 	
@@ -467,7 +480,7 @@ function load_permanent_data_modded()
 			{
 				var entry = struct_get(DataLib.Data, unlock[i], {});
 				entry.Unlocked = true;
-			} //TODO: add storage for entries that no longer exist to prevent progress reset?
+			}
 		}
 		
 		var stats = struct_get(_LoadData, "Stats", {});
@@ -480,7 +493,9 @@ function load_permanent_data_modded()
 			for (var i = 0; i < array_length(stat_keys); i++)
 			{
 				var key = stat_keys[i];
-				var entry = struct_get(Data, key, {});
+				var entry = struct_get(Data, key);
+				if (is_undefined(entry))
+					continue;
 				if (!struct_exists(entry, "Stats"))
 					entry.Stats = {};
 				
@@ -495,7 +510,9 @@ function load_permanent_data_modded()
 		{
 			if (struct_exists(Data, permdata_keys[p]))
 			{
-				var entry = struct_get(Data, permdata_keys[p], {});
+				var entry = struct_get(Data, permdata_keys[p]);
+				if (is_undefined(entry))
+					continue;
 				entry.PermData = struct_get(permdata, entry.Key, {});
 			} 
 		}
