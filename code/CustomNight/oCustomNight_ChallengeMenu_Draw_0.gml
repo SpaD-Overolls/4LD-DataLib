@@ -32,3 +32,20 @@ var num_categories = array_length(Challenges)
 var stop_point = num_categories > MaxPerPage ? MaxPerPage + 1 : num_categories
 for (c = 0; c < stop_point; c++)
 /// END
+
+
+/// REPLACE
+    var ButtX, ButtWidth;
+/// CODE
+    var ButtX = MainboxWidth + 16;
+    var ButtWidth = 640 - (MainboxWidth + 16 + 160);
+/// END
+
+
+/// REPLACE
+        ButtX = MainboxWidth + 16;
+        var ButtY = (22 * c) - ChallengeButtonOffset;
+        ButtWidth = 640 - (MainboxWidth + 16 + 160);
+/// CODE
+        var ButtY = (22 * c) - ChallengeButtonOffset;
+/// END
