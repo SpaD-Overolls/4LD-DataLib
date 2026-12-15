@@ -47,9 +47,9 @@ if (global.Night == "Custom" && global.Challenge != undefined)
             if (!is_undefined(time) && is_numeric(time))
             {
                 if (timetype == "Interval")
-                    time_is_now = (StartTime != timer && (timer - StartTime) % time == 0);
+                    time_is_now = (StartTime != timer && floor((timer * 60)) % time == 0);
                 else
-                    time_is_now = get_time() == time;
+                    time_is_now = time == timer / 60;
             }
 
             if (time_is_now || is_undefined(time) || time == "Step")
