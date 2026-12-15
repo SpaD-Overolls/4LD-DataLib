@@ -8,10 +8,64 @@ reset_ai_levels();
 /// END
 
 
-/// REPLACE
-        else if (arg5 != "Expert Presets" && arg5 != "Cruel Presets")
+/// BEFORE
+draw_sprite_stretched(sTextBox_Windows, arg6 || !arg8, arg1, arg2, arg3, arg4);
 /// CODE
-        else if (has_tag(DataLib.PSC[arg0], "ShowsCompletionCount"))
+var page_arrows = arg0 == MaxPerPage && arg7 == "Category";
+if (arg7 == "Category" && !page_arrows)
+{
+    arg0 += MaxPerPage * Page
+    if (arg0 >= array_length(Challenges))
+        exit;
+    arg5 = CategoryNames[arg0];
+    arg6 = Category == arg0;
+}
+var page_max = ceil(array_length(Challenges) / MaxPerPage) - 1
+/// END
+
+
+/// REPLACE
+        draw_set_halign(fa_right);
+        
+        if (ClearedPerCategory[arg0] >= CountsPerCategory[arg0])
+            draw_sprite(sCustomNightChallengeSticker, 0, (arg1 + arg3) - 20, arg2 + 2);
+        else if (arg5 != "Expert Presets" && arg5 != "Cruel Presets")
+            draw_text((arg1 + arg3) - 5, arg2 + 1, $"{ClearedPerCategory[arg0]}/{CountsPerCategory[arg0]}");
+/// CODE
+        if (page_arrows)
+            draw_sprite_stretched(sCustomNightArrows, Page == 0 ? 1 : (Page == page_max ? 2 : 0), arg1, arg2, arg3, arg4);
+        else
+        {
+            draw_set_halign(fa_right);
+            
+            if (ClearedPerCategory[arg0] >= CountsPerCategory[arg0])
+                draw_sprite(sCustomNightChallengeSticker, 0, (arg1 + arg3) - 20, arg2 + 2);
+            else if (has_tag(DataLib.PSC[arg0], "ShowsCompletionCount"))
+                draw_text((arg1 + arg3) - 5, arg2 + 1, $"{ClearedPerCategory[arg0]}/{CountsPerCategory[arg0]}");
+        }
+/// END
+
+
+/// REPLACE
+if (arg8)
+/// CODE
+if (arg8 && !page_arrows)
+/// END
+
+
+/// BEFORE
+                Category = arg0;
+/// CODE
+                if (page_arrows)
+                {
+                    var halfway = arg1 + (arg3 / 2)
+                    if (mouse_x <= halfway)
+                        Page--;
+                    else
+                        Page++;
+                    Page = clamp(Page, 0, page_max)
+                    break;
+                }
 /// END
 
 
@@ -56,6 +110,9 @@ function draw_entry_box()
 /// BEFORE
 CategoryNames = ["Standard Presets", "Special Presets", "Expert Presets", "Cruel Presets"];
 /// CODE
+MaxPerPage = 7;
+Page = 0;
+
 if (instance_exists(DataLib) && DataLib.Ready)
 {
     CategoryNames = [];
