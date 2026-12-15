@@ -41,7 +41,12 @@ function value_or_method(value)
 // I KEEP TYPING THIS INSTEAD SO IM MAKING A MIRROR
 function method_or_value(value)
 {
-    return value_or_method(value);
+    var args = [];
+		
+    for (var i = 0; i < argument_count; i++)
+        array_push(args, argument[i]);
+    
+    return script_execute_ext(value_or_method, args);
 }
 
 function reset_ai_levels()
