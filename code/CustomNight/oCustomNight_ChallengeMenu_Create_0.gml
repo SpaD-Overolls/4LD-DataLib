@@ -33,7 +33,7 @@ var page_max = ceil(array_length(Challenges) / MaxPerPage) - 1
             draw_text((arg1 + arg3) - 5, arg2 + 1, $"{ClearedPerCategory[arg0]}/{CountsPerCategory[arg0]}");
 /// CODE
         if (page_arrows)
-            draw_sprite_stretched(sCustomNightArrows, Page == 0 ? 1 : (Page == page_max ? 2 : 0), arg1, arg2, arg3, arg4);
+            draw_sprite_stretched(sCustomNightDurationSetter, Page == 0 ? 1 : (Page == page_max ? 2 : 0), arg1, arg2, arg3, arg4);
         else
         {
             draw_set_halign(fa_right);
@@ -47,9 +47,25 @@ var page_max = ceil(array_length(Challenges) / MaxPerPage) - 1
 
 
 /// REPLACE
-if (arg8)
+    if (arg8)
+        draw_text_ext(arg1 + 6, arg2 + 1, arg5, 15, arg3 - 12);
 /// CODE
-if (arg8 && !page_arrows)
+    var halfway = arg1 + (arg3 / 2)
+
+    if (arg8)
+    {
+        if (page_arrows)
+        {
+            draw_set_halign(fa_center)
+            draw_set_color(c_white)
+            draw_rectangle(arg1 + 20, arg2 + 4, halfway, arg2 + arg4 - 4, false)
+            draw_set_color(c_black)
+            draw_text(halfway, arg2 + 1, "Page " + string(Page + 1) + "/" + string(page_max + 1))
+            draw_set_halign(fa_left)
+        }
+        else
+            draw_text_ext(arg1 + 6, arg2 + 1, arg5, 15, arg3 - 12);
+    }
 /// END
 
 
