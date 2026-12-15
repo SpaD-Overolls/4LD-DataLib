@@ -15,6 +15,16 @@ if (global.Night == "Custom" && global.Challenge != undefined)
     var preset_data = DataLib.PS[global.Challenge]
     ActivationsAtStart = [];
     ActivationsBeforeStart = [];
+    EventsToIgnore = [];
+    EventHashes = {
+        Time : variable_get_hash("Time"),
+        TimeType : variable_get_hash("TimeType"),
+        Condition : variable_get_hash("Condition"),
+        SetAi : variable_get_hash("SetAi"),
+        Function : variable_get_hash("Function"),
+        Notification : variable_get_hash("Notification"),
+        Events : variable_get_hash("Events")
+    }
     var preset_animatronics = struct_keys(preset_data.Roster)
     for (var i = 0; i < array_length(preset_animatronics); i++)
     {
