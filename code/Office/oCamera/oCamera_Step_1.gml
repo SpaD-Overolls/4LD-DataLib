@@ -24,64 +24,66 @@ if (global.Night == "Custom" && global.Challenge != undefined)
             global.AILevels[num_id] = lvl;
         }
     }
+}
+/// END
 
-    // process events
-    if (struct_exists(preset_data, "Events"))
+
+/// BEFORE
+enum UnknownEnum
+/// CODE
+// process events
+for (var i = 0; i < array_length(Events); i++)
+{
+    if (array_contains(EventsToIgnore, i))
+        continue;
+    
+    var event = Events[i]
+    var condition = struct_exists(event, "Condition") ? event.Condition : true;
+
+    if (!value_or_method(condition))
+        continue;
+
+    var timetype = struct_exists(event, "TimeType") ? event.TimeType : "Moment";
+    var time = struct_exists(event, "Time") ? event.Time : undefined;
+    var time_is_now = false;
+    var timer = global.Timer;
+
+    if (!is_undefined(time) && is_numeric(time))
     {
-        for (var i = 0; i < array_length(preset_data.Events); i++)
+        if (timetype == "Interval")
+            time_is_now = (StartTime != timer && floor((timer * 60)) % time == 0);
+        else
+            time_is_now = time == timer / 60;
+    }
+
+    if (time_is_now || is_undefined(time) || time == "Step")
+    {
+        if (struct_exists(event, "SetAi"))
         {
-            if (array_contains(EventsToIgnore, i))
-                continue;
-            
-            var event = preset_data.Events[i]
-            var condition = struct_exists(event, "Condition") ? event.Condition : true;
+            var ais = event.SetAi
+            var anims = struct_keys(ais)
+            for (var anim_i = 0; i < array_length(anims); i++)
+            {   
+                var key = anims[anim_i]
+                var anim_data = global.data(anims[anim_i])
 
-            if (!value_or_method(condition))
-                continue;
-
-            var timetype = struct_exists(event, "TimeType") ? event.TimeType : "Moment";
-            var time = struct_exists(event, "Time") ? event.Time : undefined;
-            var time_is_now = false;
-            var timer = global.Timer;
-
-            if (!is_undefined(time) && is_numeric(time))
-            {
-                if (timetype == "Interval")
-                    time_is_now = (StartTime != timer && floor((timer * 60)) % time == 0);
-                else
-                    time_is_now = time == timer / 60;
-            }
-
-            if (time_is_now || is_undefined(time) || time == "Step")
-            {
-                if (struct_exists(event, "SetAi"))
-                {
-                    var ais = event.SetAi
-                    var anims = struct_keys(ais)
-                    for (var anim_i = 0; i < array_length(anims); i++)
-                    {   
-                        var key = anims[anim_i]
-                        var anim_data = global.data(anims[anim_i])
-
-                        if (is_undefined(anim_data))
-                            continue;
-                        
-                        var lvl = struct_get(ais, key)
-                        lvl = lvl == "SP" ? 21 : lvl
-                        global.AILevels[anim_data.ID] = lvl
-                    }
-                }
-
-                if (struct_exists(event, "Function"))
-                    event.Function()
-
-                if (struct_exists(event, "Notification"))
-                    notification(event.Notification)
-
-                if (is_undefined(time))
-                    array_push(EventsToIgnore, i)
+                if (is_undefined(anim_data))
+                    continue;
+                
+                var lvl = struct_get(ais, key)
+                lvl = lvl == "SP" ? 21 : lvl
+                global.AILevels[anim_data.ID] = lvl
             }
         }
+
+        if (struct_exists(event, "Function"))
+            event.Function()
+
+        if (struct_exists(event, "Notification"))
+            notification(event.Notification)
+
+        if (is_undefined(time))
+            array_push(EventsToIgnore, i)
     }
 }
 /// END

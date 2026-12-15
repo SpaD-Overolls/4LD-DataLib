@@ -10,12 +10,19 @@ if (numbered_night())
 {
     global.AILevels = array_create(UnknownEnum.Value_201, 0);
 /// CODE
+Events = [];
+EventsToIgnore = [];
+
 if (global.Night == "Custom" && global.Challenge != undefined)
 {
     var preset_data = DataLib.PS[global.Challenge]
     ActivationsAtStart = [];
     ActivationsBeforeStart = [];
-    EventsToIgnore = [];
+    if (struct_exists(preset_data, "Events"))
+    {
+        for (var i = 0; i < array_length(preset_data.Events); i++)
+            array_push(Events, preset_data.Events[i])
+    }
     var preset_animatronics = struct_keys(preset_data.Roster)
     for (var i = 0; i < array_length(preset_animatronics); i++)
     {
