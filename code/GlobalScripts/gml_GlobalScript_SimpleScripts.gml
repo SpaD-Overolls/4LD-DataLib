@@ -189,3 +189,13 @@ function in_salvage_location()
 /// CODE
 return (string_pos("MinigameMaze", room_get_name(room)) != 0);
 /// END
+
+
+
+jumpscare()
+
+/// REPLACE
+instance_create_layer(0, 0, "Room", get_animatronic_object(arg0));
+/// CODE
+DataLib.create_animatronic_object(arg0);
+/// END
