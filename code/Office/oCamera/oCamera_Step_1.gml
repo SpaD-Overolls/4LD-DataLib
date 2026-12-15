@@ -26,7 +26,7 @@ if (global.Night == "Custom" && global.Challenge != undefined)
     }
 
     // process events
-    if (struct_exists_from_hash(preset_data, EventHashes.Events))
+    if (struct_exists(preset_data, "Events"))
     {
         for (var i = 0; i < array_length(preset_data.Events); i++)
         {
@@ -34,13 +34,13 @@ if (global.Night == "Custom" && global.Challenge != undefined)
                 continue;
             
             var event = preset_data.Events[i]
-            var condition = struct_exists_from_hash(event, EventHashes.Condition) ? event.Condition : true;
+            var condition = struct_exists(event, "Condition") ? event.Condition : true;
 
             if (!value_or_method(condition))
                 continue;
 
-            var timetype = struct_exists_from_hash(event, EventHashes.TimeType) ? event.TimeType : "Moment";
-            var time = struct_exists_from_hash(event, EventHashes.Time) ? event.Time : undefined;
+            var timetype = struct_exists(event, "TimeType") ? event.TimeType : "Moment";
+            var time = struct_exists(event, "Time") ? event.Time : undefined;
             var time_is_now = false;
             var timer = global.Timer;
 
@@ -54,9 +54,9 @@ if (global.Night == "Custom" && global.Challenge != undefined)
 
             if (time_is_now || is_undefined(time) || time == "Step")
             {
-                if (struct_exists_from_hash(event, EventHashes.SetAi))
+                if (struct_exists(event, "SetAi"))
                 {
-                    var ais = struct_get_from_hash(event, EventHashes.SetAi)
+                    var ais = event.SetAi
                     var anims = struct_keys(ais)
                     for (var anim_i = 0; i < array_length(anims); i++)
                     {   
@@ -72,10 +72,10 @@ if (global.Night == "Custom" && global.Challenge != undefined)
                     }
                 }
 
-                if (struct_exists_from_hash(event, EventHashes.Function))
+                if (struct_exists(event, "Function"))
                     event.Function()
 
-                if (struct_exists_from_hash(event, EventHashes.Notification))
+                if (struct_exists(event, "Notification"))
                     notification(event.Notification)
 
                 if (is_undefined(time))
