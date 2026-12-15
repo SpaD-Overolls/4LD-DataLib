@@ -408,8 +408,21 @@ function setUpOfficeAnimatronics()
 		if (instance_exists(obj))
 			continue;
 		
-		instance_create_depth(0, 0, 0, obj, { ID: entry.AnimID });
+		create_animatronic_object(entry.ID);
 	}
+}
+
+function create_animatronic_object(data)
+{
+    data = global.data(data);
+    
+    var obj = get_animatronic_object(data.AnimID);
+    
+    // this means "no actual object" in vanilla
+    if (obj == oShaderTest)
+        exit;
+    
+    instance_create_depth(0, 0, 0, obj, { ID: data.AnimID });
 }
 
 function save_permanent_data_modded()

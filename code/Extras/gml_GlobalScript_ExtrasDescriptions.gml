@@ -145,8 +145,8 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		array_push(returnArr, method_or_value(data.JumpscareTemplate, i, arg1));
 		if (!is_method(data.JumpscareTemplate))
 		{
-			returnArr[array_length(returnArr - 1)].JumpID = i;
-			returnArr[array_length(returnArr - 1)].JumpSprite = arg1;
+			returnArr[array_length(returnArr) - 1].JumpID = i;
+			returnArr[array_length(returnArr) - 1].JumpSprite = arg1;
 		}
 		continue;
 	}
