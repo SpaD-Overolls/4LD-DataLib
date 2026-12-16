@@ -100,7 +100,7 @@ function string_to_int_before_underscore(arg0)
 		/// convert a key prefix into an id
         if (string_char_at(arg0, 1) = "c")
         {
-			var ret;
+			var ret = undefined;
 			var key_len = 0;
             for (var i = 0; i < array_length(DataLib.ID); i++)
             {
@@ -120,7 +120,7 @@ function string_to_int_before_underscore(arg0)
 					key_len = cur_key_len;
                 }
             }
-			return int64(ret) // throws an exception if nothing is found so that we go to vanilla handling
+			return ret
         }
 /// END
 
