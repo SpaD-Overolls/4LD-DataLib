@@ -126,6 +126,13 @@ function string_to_int_before_underscore(arg0)
 
 
 /// REPLACE
+        var ReturnVal = int64(string_copy(arg0, 0, 2)) - 1;
+/// CODE
+		var ReturnVal = int64(string_copy(arg0, 0, string_pos("_", arg0) - 1)) - 1;
+/// END
+
+
+/// REPLACE
         show_message($"ERR: Your skin file \"{arg0}\" does not start with a number, and thus cannot be read.");
 /// CODE
         show_message($"ERR: Your skin file \"{arg0}\" does not start with a number or valid key, and thus cannot be read.");

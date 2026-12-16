@@ -158,6 +158,9 @@ function register_preset(data)
 	if (!struct_exists(data, "UnlockCondition")) // can be assigned to a function that locks the challenge behind a certain condition
 		data.UnlockCondition = true;
 
+	if (!struct_exists(data, "Roster"))
+		data.Roster = {};
+	
 	// roster to display when the challenge is selected in the custom night menu
 	// usually the same as the base roster, but a challenge that adds an animatronic partway through the night might want to change this
 	if (!struct_exists(data, "DisplayRoster"))
@@ -182,6 +185,28 @@ function register_preset(data)
 	var category_data = data.Category
 	if (!array_contains(category_data.Presets, data))
 		array_push(category_data.Presets, data)
+
+	/* 
+	//putting an example of an event here cause idk where else to put it
+	Events : [
+		{
+			Time : 1, // Notes what hour to do the event where 0 is equal to 12am. also accepts the string "Step", which runs the event every step. if not defined, but Condition is, the event will run once when the condition is fufilled
+			TimeType : "Interval", // if this is set to "Interval", the event will instead run every Time frames
+			Condition : function() { // if this function is defined, the event will only run if it returns true
+				return global.Tokens >= 50;
+			},
+			Notification: "Event is happening!", // a message that pops up every time the event runs, in the same way as a beartrap message or lockdown protocol
+			SetAi : { // a struct set up the same
+				c_MOD_jake_jr : 20,
+				c_FB3_freddy : 1
+			},
+			Function : function() { // a custom function to do whatever else you might wanna do
+				global.Tokens += 5;
+				audio_play_sound(sfxBitCollect, 1, false);
+			}
+		}
+	]
+	*/
 	
 	internal_register(data)
 }

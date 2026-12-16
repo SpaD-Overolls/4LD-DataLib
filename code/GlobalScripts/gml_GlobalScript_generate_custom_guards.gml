@@ -19,7 +19,7 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 	{
 		file_find_close();
 		var anim_id = string_to_int_before_underscore(arg1);
-		if (is_undefined(DataLib.ID[anim_id]))
+		if (array_length(DataLib.ID) <= anim_id || is_undefined(DataLib.ID[anim_id]))
 			return []
 		arg1 = ""; // clear arg1 so this doesnt conditional doesnt run again
 		folder = file_find_first(working_directory + arg0 + "/" + DataLib.ID[anim_id].Key + "_*", 16);
