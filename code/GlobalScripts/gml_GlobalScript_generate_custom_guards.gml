@@ -15,14 +15,20 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
     var folder = file_find_first(working_directory + arg0 + "/" + arg1, 16);
 /// CODE
 	// i tried to do this with a function so i didnt have to write this twice but trying to a function within a function with local vars involved is just not gonna work cleanly
-	if (folder == "" && arg0 == "skins" && string_digits(arg1) != "")
+	if (arg0 == "skins" && string_digits(arg1) != "")
 	{
-		file_find_close();
 		var anim_id = string_to_int_before_underscore(arg1);
 		if (array_length(DataLib.ID) <= anim_id || is_undefined(DataLib.ID[anim_id]))
+		{
+			file_find_close();
 			return []
-		arg1 = ""; // clear arg1 so this doesnt conditional doesnt run again
-		folder = file_find_first(working_directory + arg0 + "/" + DataLib.ID[anim_id].Key + "_*", 16);
+		}
+		if (folder == "")
+		{
+			file_find_close();
+			arg1 = ""; // clear arg1 so this doesnt conditional doesnt run again
+			folder = file_find_first(working_directory + arg0 + "/" + DataLib.ID[anim_id].Key + "_*", 16);
+		}
 	}
 /// END
 
@@ -75,6 +81,16 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 				return 1
 			}
 		})
+
+		//remove entries that are for invalid animatronics
+		var valid_func = function(element, index) {
+			var id_num = string_to_int_before_underscore(element)
+			if (!is_undefined(id_num) && global.data(id_num))
+				return true;
+			return false;
+		}
+		var last_valid = array_find_index(folders, valid_func, -1, -infinity)
+		array_delete(folders, last_valid + 1, infinity)
 	}
 /// END
 
