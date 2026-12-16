@@ -47,11 +47,22 @@ function get_jumpscares_per_char(arg0)
 if (arg0 >= 0 && instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
+	if (is_undefined(entry))
+		return 0;
 	if (struct_exists(entry, "JumpscareCount"))
 		return value_or_method(entry.JumpscareCount);
 	else
 		return is_nonlethal(arg0, false) ? 0 : 1;
 }
+/// END
+
+
+/// AFTER
+function get_jumpscare_templates(arg0, arg1 = -1, arg2 = [])
+{
+/// CODE
+	if (is_undefined(global.data(arg0)))
+		return [];
 /// END
 
 
@@ -158,4 +169,30 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		continue;
 	}
 }
+/// END
+
+
+
+function generate_extras_descriptions()
+/// REPLACE
+            var JumpscareSpriteNumber = get_jumpscares_per_char(_JumpID);
+/// CODE
+			var JumpscareSpriteNumber = 0
+			if (global.data(_JumpID))
+				JumpscareSpriteNumber = get_jumpscares_per_char(_JumpID);
+			else
+			{
+				/*
+				/// originally i was gonna try to infer the jumpscares based on sprites but that was a lot more troublesome than it was worth
+				var path = working_directory + "skins/" + folders[i] + "/"
+				if (file_exists(path + JumpscareSprites[1]))
+					JumpscareSpriteNumber = 1;
+				else
+				{
+					while (file_exists(path + "jumpscare" + string(JumpscareSpriteNumber + 1) + "_head"))
+						JumpscareSpriteNumber++;
+				}
+				*/
+				JumpscareSpriteNumber = 0;
+			}
 /// END

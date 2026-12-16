@@ -82,15 +82,18 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 			}
 		})
 
-		//remove entries that are for invalid animatronics
-		var valid_func = function(element, index) {
-			var id_num = string_to_int_before_underscore(element)
-			if (!is_undefined(id_num) && global.data(id_num))
-				return true;
-			return false;
+		if (room != Extras)
+		{
+			//remove entries that are for invalid animatronics
+			var valid_func = function(element, index) {
+				var id_num = string_to_int_before_underscore(element)
+				if (!is_undefined(id_num) && global.data(id_num))
+					return true;
+				return false;
+			}
+			var last_valid = array_find_index(folders, valid_func, -1, -infinity)
+			array_delete(folders, last_valid + 1, infinity)
 		}
-		var last_valid = array_find_index(folders, valid_func, -1, -infinity)
-		array_delete(folders, last_valid + 1, infinity)
 	}
 /// END
 
