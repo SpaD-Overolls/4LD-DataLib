@@ -646,10 +646,10 @@ function ListenerList() constructor
 	Objects = []
 }
 
-function Listener(owner, method) constructor
+function Listener(owner, _method) constructor
 {
 	Owner = owner;
-	Method = method;
+	Method = method(owner, _method);
 }
 
 function listener_owner_is_obj(ownerType = undefined)
@@ -665,7 +665,7 @@ function listener_owner_is_obj(ownerType = undefined)
 	return ret;
 }
 
-function set_listener(owner, listenerName, method, listenerType, ownerType = undefined)
+function set_listener(owner, listenerName, _method, listenerType, ownerType = undefined)
 {
 	var is_obj = DataLib.Ready;
 	if (is_string(ownerType))
@@ -685,7 +685,7 @@ function set_listener(owner, listenerName, method, listenerType, ownerType = und
 	if (!struct_exists(listener_type_struct, listenerName))
 		struct_set(listener_type_struct, listenerName, new ListenerList())
 
-	var listener_struct = new Listener(owner, method)
+	var listener_struct = new Listener(owner, _method)
 	var listeners_list = struct_get(listener_type_struct, listenerName)
 
 	if (is_obj)
@@ -707,12 +707,12 @@ function set_listener(owner, listenerName, method, listenerType, ownerType = und
 	}
 }
 
-function register_hook(owner, hookName, method, ownerType = undefined)
+function register_hook(owner, hookName, _method, ownerType = undefined)
 {
-	set_listener(owner, hookName, method, "Hooks", ownerType)
+	set_listener(owner, hookName, _method, "Hooks", ownerType)
 }
 
-function register_signal_listener(owner, signalName, method, ownerType = undefined)
+function register_signal_listener(owner, signalName, _method, ownerType = undefined)
 {
-	set_listener(owner, signalName, method, "SignalListeners", ownerType)
+	set_listener(owner, signalName, _method, "SignalListeners", ownerType)
 }

@@ -49,6 +49,14 @@ for (var i = 0; i < array_length(DataLib.PS); i++)
 /// END
 
 
+/// BEFORE
+    save_permanent_data();
+    instance_destroy(oAnimatronicParent);
+/// CODE
+	emit_signal("BeforeNightEndTransition")
+/// END
+
+
 function anon_name()
 /// REPLACE
 if (global.UnlockedAnimatronics[arg0])

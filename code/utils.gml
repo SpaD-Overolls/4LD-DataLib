@@ -255,22 +255,31 @@ function is_paused()
 	return false;
 }
 
-function emit_signal(signalName, context = {})
+function call_listeners(name, listenerType, context = {})
 {
 	with (DataLib)
 	{
-		var keys = struct_keys(Data)
-		for (var i = 0; i < array_length(keys); i++)
+		var listeners = struct_get(variable_instance_get(id, listenerType), name)
+		if (is_undefined(listeners))
+			exit;
+
+		for (var i = 0; i < array_length(listeners.DataEntries); i++)
 		{
-			var func = struct_get(struct_get(Data, keys[i]), signalName)
-			if (is_method(func))
-				func(context);
+			listeners.DataEntries[i].Method(context)
 		}
-		with (all)
+		for (var i = 0; i < array_length(listeners.Objects); i++)
 		{
-			var func = variable_instance_get(self, signalName)
-			if (is_method(func))
-				func(context);
+			listeners.Objects[i].Method(context)
 		}
 	}
+}
+
+function emit_signal(signalName, context = {})
+{
+	call_listeners(signalName, "SignalListeners", context)
+}
+
+function run_hook(hookName, context = {})
+{
+	call_listeners(hookName, "Hooks", context)
 }
