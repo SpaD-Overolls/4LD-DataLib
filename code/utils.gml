@@ -254,3 +254,23 @@ function is_paused()
 	
 	return false;
 }
+
+function emit_signal(signalName, context = {})
+{
+	with (DataLib)
+	{
+		var keys = struct_keys(Data)
+		for (var i = 0; i < array_length(keys); i++)
+		{
+			var func = struct_get(struct_get(Data, keys[i]), signalName)
+			if (is_method(func))
+				func(context);
+		}
+		with (all)
+		{
+			var func = variable_instance_get(self, signalName)
+			if (is_method(func))
+				func(context);
+		}
+	}
+}

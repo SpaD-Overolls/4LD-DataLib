@@ -42,6 +42,9 @@ Arrays = {
 	Guard: array_create(30, undefined)
 };
 
+Hooks = {}
+SignalListeners = {}
+
 ID = array_create(VanillaCharacters, undefined);
 
 register_mod({ Key: "ADDON", Name: "Addons" });
@@ -380,6 +383,10 @@ for (var category_i = 0; category_i < array_length(chal_menu.CategoryNames); cat
 }
 
 instance_destroy(chal_menu)
+
+var test_struct = { test : 0 }
+var check = variable_instance_exists(test_struct, "test")
+window_set_caption(check)
 
 while (array_length(PS) < array_length(global.ClearedChallenges))
 {
