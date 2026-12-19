@@ -200,7 +200,17 @@ function beartrap_notif(arg0, arg1 = true)
 
 function inventory_space()
 {
-    return has_upgrade(UnknownEnum.Value_50) ? 10 : (has_upgrade(UnknownEnum.Value_49) ? 7 : 5);
+    var space = 5;
+    if (has_upgrade(50))
+        space += 5;
+    else if (has_upgrade(49))
+        space += 2;
+
+    var context = { Space : space }
+    run_hook("InventorySpace", context)
+    space = context.Space;
+
+    return round(max(space, 0));
 }
 
 function has_upgrade(arg0, arg1 = true)

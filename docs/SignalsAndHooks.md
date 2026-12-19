@@ -35,6 +35,13 @@ The following is passed into the context struct:
 - `UpgradeId` (int) - Numeric ID of the upgrade being polled.
 - `ConsiderModifiers` (bool) - If modifiers (such as Eleanor's The Real You challenge) should be factored in. Generally false for things like the Review Upgrades menu, and true for gameplay purposes.
 
+## InventorySpace
+
+Called when the game needs to know how many items the player can hold. Change `context.Space` to modify this.
+
+The following passed into the context struct:
+- `Space` (int) - The number of items the player can hold. After all calculations and hooks, this value will be rounded and then set to 0 if its negative.
+
 ## ModifyTokens & ModifyTokensLate
 
 Called when token count is going to be modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects. ModifyTokens is called before any other calculations, while ModifyTokensLate is called after calculations but before the ModifyTokens signal and before returning.
