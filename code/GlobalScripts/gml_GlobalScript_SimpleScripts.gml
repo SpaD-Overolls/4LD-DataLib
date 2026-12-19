@@ -237,21 +237,30 @@ function immune_to_jumpscares()
 {
     if (global.Cheats[UnknownEnum.Value_5])
         return true;
+
+    if (eleanor_challenge_active(5))
+        return false;
+
+    var immunity = false;
     
     if (instance_exists(oShopItemUltra_GiftBox))
     {
         if (oShopItemUltra_GiftBox.Active)
-            return true;
+            immunity = true;
     }
+
+    var context = { Immunity : immunity }
+    run_hook("ImmuneToJumpscares", context)
+    immunity = context.Immunity;
     
-    return false;
+    return immunity;
 }
 
 function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
 {
     var JumpscareImmune = immune_to_jumpscares();
     
-    if (!eleanor_challenge_active(UnknownEnum.Value_5) && (instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune) && (arg0 != -1 && arg0 != UnknownEnum.Value_119))
+    if ((instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune) && (arg0 != -1 && arg0 != UnknownEnum.Value_119))
     {
         beartrap_notif(arg0, !JumpscareImmune);
         

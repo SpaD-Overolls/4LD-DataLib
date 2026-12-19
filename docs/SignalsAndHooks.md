@@ -35,6 +35,13 @@ The following is passed into the context struct:
 - `UpgradeId` (int) - Numeric ID of the upgrade being polled.
 - `ConsiderModifiers` (bool) - If modifiers (such as Eleanor's The Real You challenge) should be factored in. Generally false for things like the Review Upgrades menu, and true for gameplay purposes.
 
+## ImmuneToJumpscares
+
+Called when the game has to check if jumpscares will be blocked by non-beartrap effects.
+
+The following is passed into the context struct:
+- `Immunity` (bool) - If the player should be considered immune to jumpscares.
+
 ## InventorySpace
 
 Called when the game needs to know how many items the player can hold. Change `context.Space` to modify this.
