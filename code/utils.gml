@@ -286,3 +286,65 @@ function run_hook(hookName, context = {})
 {
 	call_listeners(hookName, "Hooks", context)
 }
+
+function modify_tokens(tokens = 1, tags = [])
+{
+	// all encompasing token modifying function
+	if (room == Office && tokens != 0)
+	{
+		if (is_string(tags))
+			tags = [tags]
+
+		var context = {
+			Tokens : tokens,
+			Tags : tags
+		}
+		
+		run_hook("ModifyTokens", context)
+		tokens = context.Tokens;
+		tags = context.Tags;
+		
+		if (array_contains(tags, "Minigame")) // tokens from minigames
+		{
+			if (guard_ability(7)) // fredsweeper frank ability
+            	tokens *= 1.5;
+			
+			if (guard_ability(19)) // sally ability
+            	oCamera.MinigameCompletionPoints += tokens;
+
+			global.Power += (tokens * global.GuardParameters.minigame_power_gain);
+
+			var upgrade_mult = has_upgrade(5) ? 2 : (has_upgrade(4) ? 1.5 : (has_upgrade(3) ? 1.25 : 1)) //mini multiplier
+
+			tokens *= upgrade_mult;
+
+			if (array_contains(tags, "MinigameSound"))
+				audio_play_sound(sfxBitCollect, 1, false);
+		}
+
+		if (array_contains(tags, "BlockedAnimatronic"))
+		{
+			tokens *= global.GuardParameters.blocked_token_multiplier;
+
+			if (guard_ability(7)) // fredsweeper frank ability
+				tokens *= 0;
+
+			if (guard_ability(18)) // strings ability
+            	global.Temperature += 4;
+
+			var upgrade_mult = has_upgrade(35) ? 2 : (has_upgrade(34) ? 1.5 : 1)
+
+			tokens *= upgrade_mult
+		}
+
+		context.Tokens = tokens;
+		context.Tags = tags;
+		run_hook("ModifyTokensLate", context)
+		tokens = context.Tokens;
+		tags = context.Tags;
+
+		emit_signal("ModifyTokens", context)
+
+		global.Tokens += tokens
+	}
+}

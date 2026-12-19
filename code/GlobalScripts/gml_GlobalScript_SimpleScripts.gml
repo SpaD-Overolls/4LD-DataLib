@@ -730,54 +730,17 @@ function format_as_timer(arg0, arg1 = false)
 
 function add_tokens(arg0)
 {
-    add_tokens_silently(arg0);
-    audio_play_sound(sfxBitCollect, 1, false);
+    modify_tokens(arg0, ["Minigame", "MinigameSound"])
 }
 
 function add_tokens_silently(arg0)
 {
-    if (room == Office)
-    {
-        arg0 *= global.GuardParameters.minigame_token_multiplier;
-        
-        if (guard_ability(UnknownEnum.Value_7))
-            arg0 *= 1.5;
-        
-        if (guard_ability(UnknownEnum.Value_19))
-            oCamera.MinigameCompletionPoints += arg0;
-        
-        global.Power += (arg0 * global.GuardParameters.minigame_power_gain);
-        
-        if (has_upgrade(UnknownEnum.Value_5))
-            global.Tokens += (arg0 * 2);
-        else if (has_upgrade(UnknownEnum.Value_4))
-            global.Tokens += (arg0 * 1.5);
-        else if (has_upgrade(UnknownEnum.Value_3))
-            global.Tokens += (arg0 * 1.25);
-        else
-            global.Tokens += arg0;
-    }
+    modify_tokens(arg0, ["Minigame"])
 }
 
 function block_tokens(arg0 = 1)
 {
-    if (room == Office)
-    {
-        arg0 *= global.GuardParameters.blocked_token_multiplier;
-        
-        if (guard_ability(UnknownEnum.Value_7))
-            exit;
-        
-        if (guard_ability(UnknownEnum.Value_18))
-            global.Temperature += 4;
-        
-        if (has_upgrade(UnknownEnum.Value_35))
-            global.Tokens += (arg0 * 2);
-        else if (has_upgrade(UnknownEnum.Value_34))
-            global.Tokens += (arg0 * 1.5);
-        else
-            global.Tokens += arg0;
-    }
+    modify_tokens(arg0, ["BlockedAnimatronic"])
 }
 
 function drain_power(arg0)
