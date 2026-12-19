@@ -31,12 +31,12 @@ Called when token count is modified during a night. This includes token gains fr
 The following is passed into the context struct:
 - `Tokens` (int) - The number of tokens to be added. Negative values subtract tokens.
 - `Tags` (array of strings) - An array of strings that specify what is causing the token modification. The following tags are used by vanilla effects:
-    -`"Minigame"` - Passed when gaining tokens from a minigame
-    -`"MinigameSound"` - Passed along with `"Minigame"` when it should play the usual sound for getting minigame tokens.
-    -`"BlockedAnimatronics"` - Passed when gaining tokens from blocking/dealing with an animatronic
-    -`"Animatronic"` - Passed when the tokens are a result of an animatronic's attack/effect. Used only by Deedee in vanilla, who also passes `"Deedee"` as a tag.
-    -`"Purchase"` - Passed when paying the cost of a Mendo shop item.
-    -`"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
+    - `"Minigame"` - Passed when gaining tokens from a minigame
+    - `"MinigameSound"` - Passed along with `"Minigame"` when it should play the usual sound for getting minigame tokens.
+    - `"BlockedAnimatronics"` - Passed when gaining tokens from blocking/dealing with an animatronic
+    - `"Animatronic"` - Passed when the tokens are a result of an animatronic's attack/effect. Used only by Deedee in vanilla, who also passes `"Deedee"` as a tag.
+    - `"Purchase"` - Passed when paying the cost of a Mendo shop item.
+    - `"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
 
 
 # Hooks
