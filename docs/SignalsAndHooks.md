@@ -71,3 +71,10 @@ The following passed into the context struct:
 Called when token count is going to be modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects. ModifyTokens is called before any other calculations, while ModifyTokensLate is called after calculations but before the ModifyTokens signal and before returning.
 
 This hook is passed the same context as the [ModifyTokens signal](#modifytokens).
+
+## WearingMask
+
+Called when the game checks if the player should be considered to be wearing the mask.
+
+The following passed into the context struct:
+- `WearingMask` (bool) - If the player should be considered to have the mask up.

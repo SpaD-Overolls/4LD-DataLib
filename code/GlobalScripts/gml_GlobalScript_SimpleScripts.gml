@@ -386,7 +386,13 @@ function numbered_night()
 
 function wearing_mask()
 {
-    return global.MaskDown || instance_exists(oVanniMask);
+    var wearing = global.MaskDown || instance_exists(oVanniMask);
+
+    var context = { WearingMask : wearing }
+    run_hook("WearingMask", context)
+    wearing = context.WearingMask;
+
+    return wearing;
 }
 
 function update_boss_scores()
