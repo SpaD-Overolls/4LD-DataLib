@@ -7,14 +7,36 @@ Called upon succesfully completing any night, after the game has concluded that 
 
 No context is passed to this signal.
 
+## ModifyTokens
+
+Called when token count is modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects.
+
+The following is passed into the context struct:
+- `Tokens` (int) - The number of tokens to be added. Negative values subtract tokens.
+- `Tags` (array of strings) - An array of strings that specify what is causing the token modification. The following tags are used by vanilla effects:
+    -`"Minigame"` - Passed when gaining tokens from a minigame
+    -`"MinigameSound"` - Passed along with `"Minigame"` when it should play the usual sound for getting minigame tokens.
+    -`"BlockedAnimatronics"` - Passed when gaining tokens from blocking/dealing with an animatronic
+    -`"Animatronic"` - Passed when the tokens are a result of an animatronic's attack/effect. Used only by Deedee in vanilla, who also passes `"Deedee"` as a tag.
+    -`"Purchase"` - Passed when paying the cost of a Mendo shop item.
+    -`"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
+
 
 # Hooks
+
 Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`.
 
 ## HasUpgrade & HasUpgradeLate
+
 Called during the `has_upgrade` function, to determine if the player should be considered to have a certain upgrade. HasUpgrade is called before checking for the Eleanor challenge, HasUpgradeLate is called after that but before returning.
 
 The following is passed into the context struct:
 - `Outcome` (bool) - Contains the current return value. Change this to change the outcome of the function.
 - `UpgradeId` (int) - Numeric ID of the upgrade being polled.
 - `ConsiderModifiers` (bool) - If modifiers (such as Eleanor's The Real You challenge) should be factored in. Generally false for things like the Review Upgrades menu, and true for gameplay purposes.
+
+## ModifyTokens & ModifyTokensLate
+
+Called when token count is going to be modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects. ModifyTokens is called before any other calculations, while ModifyTokensLate is called after calculations but before the ModifyTokens signal and before returning.
+
+This hook is passed the same context as the [ModifyTokens signal](#modifytokens).

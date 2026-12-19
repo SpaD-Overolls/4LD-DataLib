@@ -11,3 +11,38 @@
 	Summonables = generate_summon_list();
 	break;
 /// END
+
+
+/// REPLACE
+global.Tokens += 1;
+/// CODE
+modify_tokens(1, ["Item", "KingsPrize"])
+/// END
+
+
+/// REPLACE
+global.Tokens += 5;
+/// CODE
+modify_tokens(5, ["Item", "KingsPrize"])
+/// END
+
+
+/// REPLACE
+global.Tokens += 10;
+/// CODE
+modify_tokens(10, ["Item", "KingsPrize"])
+/// END
+
+
+/// REPLACE
+global.Tokens += 25;
+/// CODE
+modify_tokens(25, ["Item", "KingsPrize"])
+/// END
+
+
+/// REPLACE
+global.Tokens += 50;
+/// CODE
+modify_tokens(50, ["Item", "KingsPrize"])
+/// END
