@@ -320,11 +320,25 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
                     array_push(JumpscareSprites, $"jumpscare{i}_head.png");
                 }
             }
-            
-            Side = arg1;
-            Sprite = skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1);
-            BodyImage = arg2 * 3;
-            HeadImage = (arg2 * 3) + 1;
+
+            var unmodded_sprite = skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1)
+            var hook_context = {
+                AnimatronicID : arg0,
+                Side : arg1,
+                Sprite : unmodded_sprite,
+                JumpscareIndex : arg2,
+                BodyImage : arg2 * 3,
+                HeadImage : (arg2 * 3) + 1,
+                SyncImages : true,
+                SyncSprite : true
+            }
+            run_hook("Jumpscare", hook_context)
+            arg0 = hook_context.AnimatronicID
+
+            Side = hook_context.Side;
+            Sprite = hook_context.SyncSprite ? unmodded_sprite : hook_context.Sprite;
+            BodyImage = hook_context.SyncImages ? arg2 * 3 : hook_context.BodyImage;
+            HeadImage = hook_context.SyncImages ? (arg2 * 3) + 1 : hook_context.HeadImage;
         }
         
         if (arg0 == -1)

@@ -63,8 +63,22 @@ The following is passed into the context struct:
 
 Called when the game needs to know how many items the player can hold. Change `context.Space` to modify this.
 
-The following passed into the context struct:
+The following is passed into the context struct:
 - `Space` (int) - The number of items the player can hold. After all calculations and hooks, this value will be rounded and then set to 0 if its negative.
+
+## Jumpscare
+
+Called when the game is deciding what jumpscare to display for a lethal jumpscare.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the character who's jumpscare to pull.
+- `Side` (int) - The side of the office the jumpscare will be tilted to come from. -1 for left, 0 for center, and 1 for right.
+- `JumpscareIndex` (int) - Index of the jumpscare being triggered, for animatronics with multiple jumpscare sprites such as Funtime Freddy or The Mimic.
+- `SyncSprite` (bool) - Defaults to true. When true, the jumpscare sprite will be automatically pulled based on `AnimatronicID`. When false, you can set `Sprite` to override the sprite.
+- `Sprite` (sprite asset) - Only used if `SyncSprite` is set to false. Defines the sprite asset to use for the jumpscare.
+- `SyncImages` (bool) - Defaults to true. When true, the frames to use from the jumpscare sprite for the head and body are automatically determined based on `JumpscareIndex`. When false, you can set `BodyImage` and `HeadImage` to override the frame indexes.
+- `BodyImage` (int) - Only used if `SyncImages` is set to false. Defines the index of the frame from the sprite to use for the jumpscare body.
+- `BodyImage` (int) - Only used if `SyncImages` is set to false. Defines the index of the frame from the sprite to use for the jumpscare head.
 
 ## ModifyTokens & ModifyTokensLate
 
