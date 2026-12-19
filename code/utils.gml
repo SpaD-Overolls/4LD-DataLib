@@ -269,8 +269,8 @@ function call_listeners(name, listenerType, context = {})
 		{
 			if (is_hooks && global.DataLib_EndHook)
 				break;
-			var context_copy = variable_clone(context, 1)
-			listeners.DataEntries[i].Method(context_copy)
+			var context_to_pass = is_hooks ? context : variable_clone(context, 1)
+			listeners.DataEntries[i].Method(context_to_pass)
 		}
 
 		global.DataLib_EndHook = false;
