@@ -640,6 +640,8 @@ function flush_run_data(flush_chache = true)
 	}
 }
 
+global.DataLib_EndHook = false;
+
 function ListenerList() constructor
 {
 	DataEntries = []

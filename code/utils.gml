@@ -259,18 +259,20 @@ function call_listeners(name, listenerType, context = {})
 {
 	with (DataLib)
 	{
-		var listeners = struct_get(variable_instance_get(id, listenerType), name)
-		if (is_undefined(listeners))
+		var listeners_struct = struct_get(variable_instance_get(id, listenerType), name)
+		if (is_undefined(listeners_struct))
 			exit;
+		var is_hooks = listenerType == "Hooks"
+		listeners_array = array_concat(listeners_struct.DataEntries, listeners_struct.Objects)
 
-		for (var i = 0; i < array_length(listeners.DataEntries); i++)
+		for (var i = 0; i < array_length(listeners_array); i++)
 		{
+			if (is_hooks && global.DataLib_EndHook)
+				break;
 			listeners.DataEntries[i].Method(context)
 		}
-		for (var i = 0; i < array_length(listeners.Objects); i++)
-		{
-			listeners.Objects[i].Method(context)
-		}
+
+		global.DataLib_EndHook = false;
 	}
 }
 
