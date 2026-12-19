@@ -42,6 +42,9 @@ Arrays = {
 	Guard: array_create(30, undefined)
 };
 
+Hooks = {}
+SignalListeners = {}
+
 ID = array_create(VanillaCharacters, undefined);
 
 register_mod({ Key: "ADDON", Name: "Addons" });

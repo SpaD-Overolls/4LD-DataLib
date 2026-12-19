@@ -49,6 +49,14 @@ for (var i = 0; i < array_length(DataLib.PS); i++)
 /// END
 
 
+/// BEFORE
+    save_permanent_data();
+    instance_destroy(oAnimatronicParent);
+/// CODE
+	emit_signal("BeforeNightEndTransition")
+/// END
+
+
 function anon_name()
 /// REPLACE
 if (global.UnlockedAnimatronics[arg0])
@@ -198,4 +206,37 @@ jumpscare()
 instance_create_layer(0, 0, "Room", get_animatronic_object(arg0));
 /// CODE
 DataLib.create_animatronic_object(arg0);
+/// END
+
+
+
+/// REPLACE
+function has_upgrade(arg0, arg1 = true)
+{
+    if (eleanor_challenge_active(UnknownEnum.Value_12) && arg1)
+        return false;
+    
+    return array_contains(global.Upgrades, arg0);
+}
+/// CODE
+function has_upgrade(arg0, arg1 = true)
+{
+	var ret = array_contains(global.Upgrades, arg0);
+	
+	var context = {
+		Outcome : ret,
+		UpgradeId : arg0,
+		ConsiderModifiers : arg1
+	}
+	run_hook("HasUpgrade", context)
+	arg1 = context.ConsiderModifiers
+
+    if (eleanor_challenge_active(UnknownEnum.Value_12) && arg1)
+        ret = false;
+	
+	run_hook("HasUpgradeLate", context)
+	ret = context.Outcome;
+    
+    return ret;
+}
 /// END

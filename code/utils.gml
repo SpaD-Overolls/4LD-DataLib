@@ -254,3 +254,35 @@ function is_paused()
 	
 	return false;
 }
+
+function call_listeners(name, listenerType, context = {})
+{
+	with (DataLib)
+	{
+		var listeners_struct = struct_get(variable_instance_get(id, listenerType), name)
+		if (is_undefined(listeners_struct))
+			exit;
+		var is_hooks = listenerType == "Hooks"
+		listeners_array = array_concat(listeners_struct.DataEntries, listeners_struct.Objects)
+
+		for (var i = 0; i < array_length(listeners_array); i++)
+		{
+			if (is_hooks && global.DataLib_EndHook)
+				break;
+			listeners.DataEntries[i].Method(context)
+		}
+
+		global.DataLib_EndHook = false;
+	}
+}
+
+function emit_signal(signalName, context = {})
+{
+	context = variable_clone(context, 1)
+	call_listeners(signalName, "SignalListeners", context)
+}
+
+function run_hook(hookName, context = {})
+{
+	call_listeners(hookName, "Hooks", context)
+}

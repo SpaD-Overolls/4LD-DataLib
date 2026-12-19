@@ -309,6 +309,12 @@ function internal_register_early(data, class, prefix = "")
 	
 	if (!struct_exists(data, "Stats"))
 		data.Stats = {};
+
+	if (!struct_exists(data, "Hooks"))
+		data.Hooks = {};
+
+	if (!struct_exists(data, "SignalListeners"))
+		data.SignalListeners = {};
 	
 	data.Class = class;
 	return data;
@@ -329,6 +335,26 @@ function internal_register(data)
 	
 	if (struct_exists(data, "Mod"))
 		struct_set(struct_get(Mod, data.Mod).Data, data.Key, data);
+
+	if (struct_exists(data, "Hooks"))
+	{
+		var hook_names = struct_keys(data.Hooks)
+		for (var i = 0; i < array_length(hook_names); i++)
+		{
+			var this_hook = struct_get(data.Hooks, hook_names[i])
+			register_hook(data, hook_names[i], is_method(this_hook) ? this_hook : this_hook.Method)
+		}
+	}
+
+	if (struct_exists(data, "SignalListeners"))
+	{
+		var signal_names = struct_keys(data.SignalListeners)
+		for (var i = 0; i < array_length(signal_names); i++)
+		{
+			var this_listener = struct_get(data.SignalListeners, signal_names[i])
+			register_signal_listener(data, signal_names[i], is_method(this_listener) ? this_listener : this_listener.Method)
+		}
+	}
 }
 
 function register_to_group(data, group)
@@ -612,4 +638,83 @@ function flush_run_data(flush_chache = true)
 		if (struct_exists(entry, "RunData"))
 			variable_struct_remove(entry, "RunData");
 	}
+}
+
+global.DataLib_EndHook = false;
+
+function ListenerList() constructor
+{
+	DataEntries = []
+	Objects = []
+}
+
+function Listener(owner, _method) constructor
+{
+	Owner = owner;
+	Method = method(owner, _method);
+}
+
+function listener_owner_is_obj(ownerType = undefined)
+{
+	var ret = DataLib.Ready;
+	if (is_string(ownerType))
+	{
+		if (ownerType == "Object")
+			ret = true;
+		else
+			ret = false;
+	}
+	return ret;
+}
+
+function set_listener(owner, listenerName, _method, listenerType, ownerType = undefined)
+{
+	var is_obj = DataLib.Ready;
+	if (is_string(ownerType))
+	{
+		if (ownerType == "Object")
+			ret = true;
+		else
+			ret = false;
+	}
+
+	if (!is_obj)
+		owner = global.data(owner, ownerType)
+
+	var listener_type_struct = variable_instance_get(id, listenerType)
+
+	// initialize the listener list if it doesnt exist yet
+	if (!struct_exists(listener_type_struct, listenerName))
+		struct_set(listener_type_struct, listenerName, new ListenerList())
+
+	var listener_struct = new Listener(owner, _method)
+	var listeners_list = struct_get(listener_type_struct, listenerName)
+
+	if (is_obj)
+	{
+		array_push(listeners_list.Objects, listener_struct)
+		with (owner)
+		{
+			if (!variable_instance_exists(id, listenerType))
+				variable_instance_set(id, listenerType, {});
+			struct_set(variable_instance_get(id, listenerType), listenerName, listener_struct);
+		}
+	}
+	else
+	{
+		array_push(listeners_list.DataEntries, listener_struct)
+		if (!struct_exists(owner, listenerType))
+			struct_set(owner, listenerType, {})
+		struct_set(struct_get(owner, listenerType), listenerName, listener_struct);
+	}
+}
+
+function register_hook(owner, hookName, _method, ownerType = undefined)
+{
+	set_listener(owner, hookName, _method, "Hooks", ownerType)
+}
+
+function register_signal_listener(owner, signalName, _method, ownerType = undefined)
+{
+	set_listener(owner, signalName, _method, "SignalListeners", ownerType)
 }
