@@ -7,6 +7,23 @@ Called upon succesfully completing any night, after the game has concluded that 
 
 No context is passed to this signal.
 
+## Jumpscare
+
+Called when a lethal jumpscare is triggered (aka not from The Phantoms).
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic that was blocked.
+- `JumpscareIndex` (int) - Index of the jumpscare being triggered, for animatronics with multiple jumpscare sprites such as Funtime Freddy or The Mimic.
+- `Side` (int) - The side of the office the jumpscare is tilted to come from. -1 for left, 0 for center, and 1 for right.
+
+## JumpscareBlocked
+
+Called when a jumpscare is blocked, either due to a beartrap or other form of immunity.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic that was blocked.
+- `JumpscareImmunity` (bool) - If the animatronic was blocked due to jumpscare immunity. Generally false if the block was from a beartrap/ultra beatrap, and true otherwise.
+
 ## ModifyTokens
 
 Called when token count is modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects.

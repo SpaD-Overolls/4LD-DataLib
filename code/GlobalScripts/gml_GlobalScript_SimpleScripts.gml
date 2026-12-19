@@ -278,6 +278,9 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
         
         with (oCamera)
             play_deathcoin_voiceline(arg0);
+
+        var context = { AnimatronicID : arg0, JumpscareImmunity : JumpscareImmune }
+        emit_signal("JumpscareBlocked", context)
     }
     else
     {
@@ -332,6 +335,9 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
         
         if (arg4)
             count_jumpscare(arg0);
+
+        var context = { AnimatronicID : arg0, JumpscareIndex : arg2, Side : arg1 }
+        emit_signal("Jumpscare", context)
         
         save_permanent_data();
     }
