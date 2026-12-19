@@ -276,6 +276,7 @@ function call_listeners(name, listenerType, context = {})
 
 function emit_signal(signalName, context = {})
 {
+	context = variable_clone(context, 1)
 	call_listeners(signalName, "SignalListeners", context)
 }
 
