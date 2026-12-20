@@ -46,3 +46,17 @@ global.Tokens += 50;
 /// CODE
 modify_tokens(50, ["Item", "KingsPrize"])
 /// END
+
+
+/// REPLACE
+global.AILevels[other.AnimatronicToSummon] = 10;
+/// CODE
+oCamera.ai_set(other.AnimatronicToSummon, 10, true);
+/// END
+
+
+/// REPLACE
+global.AILevels[UnknownEnum.Value_118] = 20;
+/// CODE
+oCamera.ai_set(other.AnimatronicToSummon, 20, true);
+/// END
