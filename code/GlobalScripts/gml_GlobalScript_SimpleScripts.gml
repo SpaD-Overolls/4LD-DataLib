@@ -1227,8 +1227,20 @@ function calc_price(arg0)
     
     if (guard_ability(UnknownEnum.Value_25))
         GuardDiscount = 1.8;
+
+    var difficulty_multiplier = (guard_ability(UnknownEnum.Value_12) ? 1 : (((global.Difficulty - 1) * 0.25) + 1))
+
+    var context = {
+        Price : arg0,
+        GuardMultiplier : GuardDiscount,
+        DifficultyMultiplier : difficulty_multiplier
+    }
+    run_hook("ShopPrice", context)
+    arg0 = context.Price;
+    GuardDiscount = context.GuardMultiplier;
+    difficulty_multiplier = context.DifficultyMultiplier;
     
-    return round(2 * arg0 * (guard_ability(UnknownEnum.Value_12) ? 1 : (((global.Difficulty - 1) * 0.25) + 1)) * GuardDiscount) / 2;
+    return round(2 * arg0 * difficulty_multiplier * GuardDiscount) / 2;
 }
 
 function get_heal_price(arg0 = 1)

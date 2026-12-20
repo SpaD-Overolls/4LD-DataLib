@@ -86,6 +86,15 @@ Called when token count is going to be modified during a night. This includes to
 
 This hook is passed the same context as the [ModifyTokens signal](#modifytokens).
 
+## ShopPrice
+
+Called when the game needs to calculate price modifiers for between-night shops.
+
+The following is passed into the context struct:
+- `Price` (float) - The price of the item, before factoring in guard abilities and difficulty modifiers. After all calculations, will be rounded to the nearest $0.50.
+- `GuardMultiplier` (float) - Multiplier to the price based on guard ability.
+- `DifficultyMultiplier` (float) - Multiplier to the price based on difficulty. If using Edwin's ability, this is set to 1, otherwise is set to 0.75/1.00/1.25/1.50/1.75 based on difficulty. 
+
 ## WearingMask
 
 Called when the game checks if the player should be considered to be wearing the mask.
