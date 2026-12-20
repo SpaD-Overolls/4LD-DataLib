@@ -321,11 +321,10 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
                 }
             }
 
-            var unmodded_sprite = skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1)
             var hook_context = {
                 AnimatronicID : arg0,
                 Side : arg1,
-                Sprite : unmodded_sprite,
+                Sprite : skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1),
                 JumpscareIndex : arg2,
                 BodyImage : arg2 * 3,
                 HeadImage : (arg2 * 3) + 1,
@@ -336,7 +335,7 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
             arg0 = hook_context.AnimatronicID
 
             Side = hook_context.Side;
-            Sprite = hook_context.SyncSprite ? unmodded_sprite : hook_context.Sprite;
+            Sprite = hook_context.SyncSprite ? skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1) : hook_context.Sprite;
             BodyImage = hook_context.SyncImages ? arg2 * 3 : hook_context.BodyImage;
             HeadImage = hook_context.SyncImages ? (arg2 * 3) + 1 : hook_context.HeadImage;
         }
