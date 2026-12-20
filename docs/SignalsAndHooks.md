@@ -38,6 +38,15 @@ The following is passed into the context struct:
     - `"Purchase"` - Passed when paying the cost of a Mendo shop item.
     - `"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
 
+## SetAI
+
+Called after animatronic AI levels are changed during a night. You can change `global.AILevels` here to change the final resulting AI.
+
+The following is passed into the context struct:
+- `Animatronics` (array of ints) - An array containing numeric IDs of every animatronic having its AI level changed.
+- `Level` (int) - The base level to passed to set the AI of the `Animatronic`s to. This may not match what the AI level actually ended up as; check `global.AILevels` for that.
+- `IgnoreModifiers` (bool) - If the AI level skipped being passed through the modifiers of the current gamemode. For both base game and endless, this includes clamping the AI level between 0 and 20.
+
 
 # Hooks
 
@@ -85,6 +94,15 @@ The following is passed into the context struct:
 Called when token count is going to be modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects. ModifyTokens is called before any other calculations, while ModifyTokensLate is called after calculations but before the ModifyTokens signal and before returning.
 
 This hook is passed the same context as the [ModifyTokens signal](#modifytokens).
+
+## SetAI
+
+Called when changing an animatronic's AI value during a night, before doing any modifiers such as difficulty multipliers or clamping.
+
+The following is passed into the context struct:
+- `Animatronics` (array of ints) - An array containing numeric IDs of every animatronic to have its AI level changed.
+- `Level` (int) - The level to set the AI of the `Animatronic`s to
+- `IgnoreModifiers` (bool) - If the AI level should skip being passed through the modifiers of the current gamemode. For both base game and endless, this includes clamping the AI level between 0 and 20. If this is set to true, the AI will be set strictly to `Level` with no modification.
 
 ## ShopPrice
 

@@ -271,6 +271,16 @@ function ai_set(arg0, arg1, ignoreModifiers = false)
 
     for (var j = 0; j < array_length(arg0); j++)
         arg0[j] = is_string(arg0[j]) ? global.data(arg0[j]).ID : arg0[j]
+
+    var context = {
+        Animatronics : arg0,
+        Level : arg1,
+        IgnoreModifiers : ignoreModifiers
+    }
+    run_hook("SetAI", context)
+    arg0 = context.Animatronics;
+    arg1 = context.Level;
+    ignoreModifiers = context.IgnoreModifiers;
     
     if (global.Night == "Custom" || ignoreModifiers)
     {
@@ -309,6 +319,13 @@ function ai_set(arg0, arg1, ignoreModifiers = false)
         }
         
     }
+
+    context = {
+        Animatronics : arg0,
+        Level : arg1,
+        IgnoreModifiers : ignoreModifiers
+    }
+    emit_signal("SetAI", context)
 }
 
 NewAnimatronics = [];
