@@ -18,10 +18,9 @@ if (global.Night == "Custom" && global.Challenge != undefined)
         for (var i = 0; i < array_length(ais_to_set); i++)
         {
             var key = ais_to_set[i]
-            var num_id = global.data(key).ID
             var lvl = struct_get(preset_data.Roster, key)
             lvl = lvl == "SP" ? 21 : lvl
-            global.AILevels[num_id] = lvl;
+            ai_set(key, lvl)
         }
     }
 }
@@ -72,7 +71,7 @@ for (var i = 0; i < array_length(Events); i++)
                 
                 var lvl = struct_get(ais, key)
                 lvl = lvl == "SP" ? 21 : lvl
-                global.AILevels[anim_data.ID] = lvl
+                ai_set(anim_data.ID, lvl)
             }
         }
 
@@ -86,4 +85,40 @@ for (var i = 0; i < array_length(Events); i++)
             array_push(EventsToIgnore, i)
     }
 }
+/// END
+
+
+/// REPLACE
+    if (StartOfNight || HeadStart || HeadStartPlus || LateStart)
+    {
+        var StarterLevel = lerp(8, 12, global.Difficulty / 4);
+        var Round10Level = StarterLevel + 5;
+        var DiffFactor = lerp(StarterLevel, Round10Level, global.EndlessRound / 10);
+        DiffFactor += max(0, 5 - global.EndlessRound);
+        DiffFactor -= (global.DeathsThisRound * 2);
+        DiffFactor *= ((1 + guard_ability(UnknownEnum.Value_10)) * AggroMultiplier);
+        
+        if (instance_exists(oFredbear))
+            DiffFactor *= 0.66;
+        
+        DiffFactor = clamp(DiffFactor, 0, 20);
+        var Array = (get_time() < Hour) ? ActivationsBeforeStart : array_concat(ActivationsBeforeStart, ActivationsAtStart);
+        
+        for (var i = 0; i < array_length(Array); i++)
+        {
+            if (array_contains(global.EndlessInventory.WhackedChars, Array[i]) && global.AILevels[Array[i]] == 0)
+                notification($"{global.Descriptions[Array[i]][0]} has been reactivated!", 2);
+            
+            global.AILevels[Array[i]] = clamp(DiffFactor, 1, 20);
+        }
+    }
+/// CODE
+    if (StartOfNight || HeadStart || HeadStartPlus || LateStart)
+    {
+        var StarterLevel = lerp(8, 12, global.Difficulty / 4);
+        var Round10Level = StarterLevel + 5;
+
+        var Array = (get_time() < Hour) ? ActivationsBeforeStart : array_concat(ActivationsBeforeStart, ActivationsAtStart);
+        ai_set(Array, lerp(StarterLevel, Round10Level, global.EndlessRound / 10))
+    }
 /// END
