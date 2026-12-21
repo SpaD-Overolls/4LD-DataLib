@@ -47,6 +47,18 @@ The following is passed into the context struct:
 - `Level` (int) - The base level to passed to set the AI of the `Animatronic`s to. This may not match what the AI level actually ended up as; check `global.AILevels` for that.
 - `IgnoreModifiers` (bool) - If the AI level skipped being passed through the modifiers of the current gamemode. For both base game and endless, this includes clamping the AI level between 0 and 20.
 
+## StarterItems
+
+Called to give the player items and tokens at the start of the night. Used for things like upgrades or guard abilities.
+
+No context is passed to this signal.
+
+## StartNight
+
+Called after oCamera has done all of its initial setup.
+
+No context is passed to this signal.
+
 
 # Hooks
 

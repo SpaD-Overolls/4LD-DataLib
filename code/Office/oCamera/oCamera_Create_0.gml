@@ -473,6 +473,8 @@ function spawn_starter_items()
     {
         global.Tokens += speedup_tokens(5);
     }
+
+    emit_signal("StarterItems")
     
     alarm[0] = 30;
 }
@@ -766,6 +768,8 @@ if (UpsideDown)
 }
 
 DataLib.setUpOfficeAnimatronics();
+
+emit_signal("StartNight")
 
 enum UnknownEnum
 {
