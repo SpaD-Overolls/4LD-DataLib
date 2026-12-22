@@ -200,7 +200,17 @@ function beartrap_notif(arg0, arg1 = true)
 
 function inventory_space()
 {
-    return has_upgrade(UnknownEnum.Value_50) ? 10 : (has_upgrade(UnknownEnum.Value_49) ? 7 : 5);
+    var space = 5;
+    if (has_upgrade(50))
+        space += 5;
+    else if (has_upgrade(49))
+        space += 2;
+
+    var context = { Space : space }
+    run_hook("InventorySpace", context)
+    space = context.Space;
+
+    return round(max(space, 0));
 }
 
 function has_upgrade(arg0, arg1 = true)
@@ -227,21 +237,30 @@ function immune_to_jumpscares()
 {
     if (global.Cheats[UnknownEnum.Value_5])
         return true;
+
+    if (eleanor_challenge_active(5))
+        return false;
+
+    var immunity = false;
     
     if (instance_exists(oShopItemUltra_GiftBox))
     {
         if (oShopItemUltra_GiftBox.Active)
-            return true;
+            immunity = true;
     }
+
+    var context = { Immunity : immunity }
+    run_hook("ImmuneToJumpscares", context)
+    immunity = context.Immunity;
     
-    return false;
+    return immunity;
 }
 
 function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
 {
     var JumpscareImmune = immune_to_jumpscares();
     
-    if (!eleanor_challenge_active(UnknownEnum.Value_5) && (instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune) && (arg0 != -1 && arg0 != UnknownEnum.Value_119))
+    if ((instance_exists(oShopItem_Beartrap) || instance_exists(oShopItemUltra_Beartrap) || JumpscareImmune) && (arg0 != -1 && arg0 != UnknownEnum.Value_119))
     {
         beartrap_notif(arg0, !JumpscareImmune);
         
@@ -259,6 +278,9 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
         
         with (oCamera)
             play_deathcoin_voiceline(arg0);
+
+        var context = { AnimatronicID : arg0, JumpscareImmunity : JumpscareImmune }
+        emit_signal("JumpscareBlocked", context)
     }
     else
     {
@@ -298,11 +320,24 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
                     array_push(JumpscareSprites, $"jumpscare{i}_head.png");
                 }
             }
-            
-            Side = arg1;
-            Sprite = skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1);
-            BodyImage = arg2 * 3;
-            HeadImage = (arg2 * 3) + 1;
+
+            var hook_context = {
+                AnimatronicID : arg0,
+                Side : arg1,
+                Sprite : skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1),
+                JumpscareIndex : arg2,
+                BodyImage : arg2 * 3,
+                HeadImage : (arg2 * 3) + 1,
+                SyncImages : true,
+                SyncSprite : true
+            }
+            run_hook("Jumpscare", hook_context)
+            arg0 = hook_context.AnimatronicID
+
+            Side = hook_context.Side;
+            Sprite = hook_context.SyncSprite ? skin_sprite(get_jumpscare(arg0), arg0, JumpscareSprites, 1) : hook_context.Sprite;
+            BodyImage = hook_context.SyncImages ? arg2 * 3 : hook_context.BodyImage;
+            HeadImage = hook_context.SyncImages ? (arg2 * 3) + 1 : hook_context.HeadImage;
         }
         
         if (arg0 == -1)
@@ -313,6 +348,9 @@ function jumpscare(arg0, arg1 = 0, arg2 = 0, arg3 = true, arg4 = true)
         
         if (arg4)
             count_jumpscare(arg0);
+
+        var context = { AnimatronicID : arg0, JumpscareIndex : arg2, Side : arg1 }
+        emit_signal("Jumpscare", context)
         
         save_permanent_data();
     }
@@ -361,7 +399,13 @@ function numbered_night()
 
 function wearing_mask()
 {
-    return global.MaskDown || instance_exists(oVanniMask);
+    var wearing = global.MaskDown || instance_exists(oVanniMask);
+
+    var context = { WearingMask : wearing }
+    run_hook("WearingMask", context)
+    wearing = context.WearingMask;
+
+    return wearing;
 }
 
 function update_boss_scores()
@@ -1183,8 +1227,20 @@ function calc_price(arg0)
     
     if (guard_ability(UnknownEnum.Value_25))
         GuardDiscount = 1.8;
+
+    var difficulty_multiplier = (guard_ability(UnknownEnum.Value_12) ? 1 : (((global.Difficulty - 1) * 0.25) + 1))
+
+    var context = {
+        Price : arg0,
+        GuardMultiplier : GuardDiscount,
+        DifficultyMultiplier : difficulty_multiplier
+    }
+    run_hook("ShopPrice", context)
+    arg0 = context.Price;
+    GuardDiscount = context.GuardMultiplier;
+    difficulty_multiplier = context.DifficultyMultiplier;
     
-    return round(2 * arg0 * (guard_ability(UnknownEnum.Value_12) ? 1 : (((global.Difficulty - 1) * 0.25) + 1)) * GuardDiscount) / 2;
+    return round(2 * arg0 * difficulty_multiplier * GuardDiscount) / 2;
 }
 
 function get_heal_price(arg0 = 1)

@@ -7,6 +7,23 @@ Called upon succesfully completing any night, after the game has concluded that 
 
 No context is passed to this signal.
 
+## Jumpscare
+
+Called when a lethal jumpscare is triggered (aka not from The Phantoms).
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic that was blocked.
+- `JumpscareIndex` (int) - Index of the jumpscare being triggered, for animatronics with multiple jumpscare sprites such as Funtime Freddy or The Mimic.
+- `Side` (int) - The side of the office the jumpscare is tilted to come from. -1 for left, 0 for center, and 1 for right.
+
+## JumpscareBlocked
+
+Called when a jumpscare is blocked, either due to a beartrap or other form of immunity.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic that was blocked.
+- `JumpscareImmunity` (bool) - If the animatronic was blocked due to jumpscare immunity. Generally false if the block was from a beartrap/ultra beatrap, and true otherwise.
+
 ## ModifyTokens
 
 Called when token count is modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects.
@@ -14,12 +31,33 @@ Called when token count is modified during a night. This includes token gains fr
 The following is passed into the context struct:
 - `Tokens` (int) - The number of tokens to be added. Negative values subtract tokens.
 - `Tags` (array of strings) - An array of strings that specify what is causing the token modification. The following tags are used by vanilla effects:
-    -`"Minigame"` - Passed when gaining tokens from a minigame
-    -`"MinigameSound"` - Passed along with `"Minigame"` when it should play the usual sound for getting minigame tokens.
-    -`"BlockedAnimatronics"` - Passed when gaining tokens from blocking/dealing with an animatronic
-    -`"Animatronic"` - Passed when the tokens are a result of an animatronic's attack/effect. Used only by Deedee in vanilla, who also passes `"Deedee"` as a tag.
-    -`"Purchase"` - Passed when paying the cost of a Mendo shop item.
-    -`"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
+    - `"Minigame"` - Passed when gaining tokens from a minigame
+    - `"MinigameSound"` - Passed along with `"Minigame"` when it should play the usual sound for getting minigame tokens.
+    - `"BlockedAnimatronics"` - Passed when gaining tokens from blocking/dealing with an animatronic
+    - `"Animatronic"` - Passed when the tokens are a result of an animatronic's attack/effect. Used only by Deedee in vanilla, who also passes `"Deedee"` as a tag.
+    - `"Purchase"` - Passed when paying the cost of a Mendo shop item.
+    - `"Item"` - Passed when an item modifies token count. Passed in vanilla by Golden Cupcakes, Ultra Cupcakes, and Kings Prizes, who also pass `"GoldenCupcake"`, `"UltraCupcake"`, and `"KingsPrize"`, respectively.
+
+## SetAI
+
+Called after animatronic AI levels are changed during a night. You can change `global.AILevels` here to change the final resulting AI.
+
+The following is passed into the context struct:
+- `Animatronics` (array of ints) - An array containing numeric IDs of every animatronic having its AI level changed.
+- `Level` (int) - The base level to passed to set the AI of the `Animatronic`s to. This may not match what the AI level actually ended up as; check `global.AILevels` for that.
+- `IgnoreModifiers` (bool) - If the AI level skipped being passed through the modifiers of the current gamemode. For both base game and endless, this includes clamping the AI level between 0 and 20.
+
+## StarterItems
+
+Called to give the player items and tokens at the start of the night. Used for things like upgrades or guard abilities.
+
+No context is passed to this signal.
+
+## StartNight
+
+Called after oCamera has done all of its initial setup.
+
+No context is passed to this signal.
 
 
 # Hooks
@@ -35,8 +73,61 @@ The following is passed into the context struct:
 - `UpgradeId` (int) - Numeric ID of the upgrade being polled.
 - `ConsiderModifiers` (bool) - If modifiers (such as Eleanor's The Real You challenge) should be factored in. Generally false for things like the Review Upgrades menu, and true for gameplay purposes.
 
+## ImmuneToJumpscares
+
+Called when the game has to check if jumpscares will be blocked by non-beartrap effects.
+
+The following is passed into the context struct:
+- `Immunity` (bool) - If the player should be considered immune to jumpscares.
+
+## InventorySpace
+
+Called when the game needs to know how many items the player can hold. Change `context.Space` to modify this.
+
+The following is passed into the context struct:
+- `Space` (int) - The number of items the player can hold. After all calculations and hooks, this value will be rounded and then set to 0 if its negative.
+
+## Jumpscare
+
+Called when the game is deciding what jumpscare to display for a lethal jumpscare.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the character who's jumpscare to pull.
+- `Side` (int) - The side of the office the jumpscare will be tilted to come from. -1 for left, 0 for center, and 1 for right.
+- `JumpscareIndex` (int) - Index of the jumpscare being triggered, for animatronics with multiple jumpscare sprites such as Funtime Freddy or The Mimic.
+- `SyncSprite` (bool) - Defaults to true. When true, the jumpscare sprite will be automatically pulled based on `AnimatronicID`. When false, you can set `Sprite` to override the sprite.
+- `Sprite` (sprite asset) - Only used if `SyncSprite` is set to false. Defines the sprite asset to use for the jumpscare.
+- `SyncImages` (bool) - Defaults to true. When true, the frames to use from the jumpscare sprite for the head and body are automatically determined based on `JumpscareIndex`. When false, you can set `BodyImage` and `HeadImage` to override the frame indexes.
+- `BodyImage` (int) - Only used if `SyncImages` is set to false. Defines the index of the frame from the sprite to use for the jumpscare body.
+- `BodyImage` (int) - Only used if `SyncImages` is set to false. Defines the index of the frame from the sprite to use for the jumpscare head.
+
 ## ModifyTokens & ModifyTokensLate
 
 Called when token count is going to be modified during a night. This includes token gains from winning minigames or blocking animatronics, and token losses from stuff like Deedee or purchasing shop items. Use `context.Tags` to narrow down your effects. ModifyTokens is called before any other calculations, while ModifyTokensLate is called after calculations but before the ModifyTokens signal and before returning.
 
 This hook is passed the same context as the [ModifyTokens signal](#modifytokens).
+
+## SetAI
+
+Called when changing an animatronic's AI value during a night, before doing any modifiers such as difficulty multipliers or clamping.
+
+The following is passed into the context struct:
+- `Animatronics` (array of ints) - An array containing numeric IDs of every animatronic to have its AI level changed.
+- `Level` (int) - The level to set the AI of the `Animatronic`s to
+- `IgnoreModifiers` (bool) - If the AI level should skip being passed through the modifiers of the current gamemode. For both base game and endless, this includes clamping the AI level between 0 and 20. If this is set to true, the AI will be set strictly to `Level` with no modification.
+
+## ShopPrice
+
+Called when the game needs to calculate price modifiers for between-night shops.
+
+The following is passed into the context struct:
+- `Price` (float) - The price of the item, before factoring in guard abilities and difficulty modifiers. After all calculations, will be rounded to the nearest $0.50.
+- `GuardMultiplier` (float) - Multiplier to the price based on guard ability.
+- `DifficultyMultiplier` (float) - Multiplier to the price based on difficulty. If using Edwin's ability, this is set to 1, otherwise is set to 0.75/1.00/1.25/1.50/1.75 based on difficulty. 
+
+## WearingMask
+
+Called when the game checks if the player should be considered to be wearing the mask.
+
+The following passed into the context struct:
+- `WearingMask` (bool) - If the player should be considered to have the mask up.

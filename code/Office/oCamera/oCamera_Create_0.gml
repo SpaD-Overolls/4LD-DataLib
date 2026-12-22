@@ -264,16 +264,68 @@ if (BossMode == UnknownEnum.Value_1)
 if (BossMode == UnknownEnum.Value_2)
     instance_create_depth(0, 0, 0, oSalvageOpener_Manager);
 
-function ai_set(arg0, arg1)
+function ai_set(arg0, arg1, ignoreModifiers = false)
 {
-    if (is_string(arg0))
-        arg0 = global.data(arg0).ID;
+    if (!is_array(arg0))
+        arg0 = [arg0]
+
+    for (var j = 0; j < array_length(arg0); j++)
+        arg0[j] = is_string(arg0[j]) ? global.data(arg0[j]).ID : arg0[j]
+
+    var context = {
+        Animatronics : arg0,
+        Level : arg1,
+        IgnoreModifiers : ignoreModifiers
+    }
+    run_hook("SetAI", context)
+    arg0 = context.Animatronics;
+    arg1 = context.Level;
+    ignoreModifiers = context.IgnoreModifiers;
     
-    if (array_contains(global.AllTimeSalvages, arg0) || global.Night == "Custom" || global.Night == "Endless")
+    if (global.Night == "Custom" || ignoreModifiers)
+    {
+        for (var i = 0; i < array_length(arg0); i++)
+            global.AILevels[arg0[i]] = arg1;
+    }
+    else if (global.Night == "Endless")
+    {
+        var DiffFactor = arg1;
+        DiffFactor += max(0, 5 - global.EndlessRound);
+        DiffFactor -= (global.DeathsThisRound * 2);
+        DiffFactor *= ((1 + guard_ability(UnknownEnum.Value_10)) * AggroMultiplier);
+
+        if (instance_exists(oFredbear))
+            DiffFactor *= 0.66;
+
+        DiffFactor = clamp(DiffFactor, 0, 20);
+
+        for (var i = 0; i < array_length(arg0); i++)
+        {
+            var anim_id = arg0[i]
+            if (array_contains(global.EndlessInventory.WhackedChars, anim_id) && global.AILevels[Array[i]] == 0)
+                notification($"{global.Descriptions[anim_id][0]} has been reactivated!", 2);
+
+            global.AILevels[anim_id] = clamp(DiffFactor, 1, 20);
+        }
+    }
+    else
     {
         var DiffFactor = 1 + ((global.Difficulty - 1) * 0.5);
-        global.AILevels[arg0] = max(global.AILevels[arg0], clamp(round(arg1 * DiffFactor), global.AILevels[arg0], 20));
+        for (var i = 0; i < array_length(arg0); i++)
+        {
+            var anim_id = arg0[i]
+            if (array_contains(global.AllTimeSalvages, anim_id))
+                global.AILevels[anim_id] = max(global.AILevels[anim_id], clamp(round(arg1 * DiffFactor), global.AILevels[anim_id], 20));
+        }
+        
     }
+
+    context = {
+        Animatronics : arg0,
+        Level : arg1,
+        IgnoreModifiers : ignoreModifiers
+    }
+    emit_signal("SetAI", context)
 }
 
 NewAnimatronics = [];
@@ -421,6 +473,8 @@ function spawn_starter_items()
     {
         global.Tokens += speedup_tokens(5);
     }
+
+    emit_signal("StarterItems")
     
     alarm[0] = 30;
 }
@@ -714,6 +768,8 @@ if (UpsideDown)
 }
 
 DataLib.setUpOfficeAnimatronics();
+
+emit_signal("StartNight")
 
 enum UnknownEnum
 {

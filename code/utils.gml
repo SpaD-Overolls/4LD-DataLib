@@ -269,7 +269,8 @@ function call_listeners(name, listenerType, context = {})
 		{
 			if (is_hooks && global.DataLib_EndHook)
 				break;
-			listeners.DataEntries[i].Method(context)
+			var context_to_pass = is_hooks ? context : variable_clone(context, 1)
+			listeners.DataEntries[i].Method(context_to_pass)
 		}
 
 		global.DataLib_EndHook = false;
@@ -278,7 +279,6 @@ function call_listeners(name, listenerType, context = {})
 
 function emit_signal(signalName, context = {})
 {
-	context = variable_clone(context, 1)
 	call_listeners(signalName, "SignalListeners", context)
 }
 
