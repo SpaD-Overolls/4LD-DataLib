@@ -85,10 +85,16 @@ function generate_shuffle_array(arg0 = true)
 	if (instance_exists(DataLib) && DataLib.Ready)
 	{
 		_animatronics = [];
+		_minigames = [];
 		var _anim_data_array = DataLib.Arrays.Animatronic
 		for (var i = 0; i < array_length(_anim_data_array); i++)
 			array_push(_animatronics, _anim_data_array[i].AnimID)
-    	_minigames = countup_array(array_length(DataLib.MG) - 1);
+		for (var 1 = 0; i < array_length(DataLib.MG); i++)
+		{
+			var minigame = DataLib.MG[i]
+			if (!array_contains(minigame.Tags, "ExcludeFromShuffler"))
+				array_push(_minigames, minigame.ID)
+		}
 	}
 	else
 	{
