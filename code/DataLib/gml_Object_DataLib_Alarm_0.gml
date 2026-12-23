@@ -12,5 +12,7 @@ until (array_length(global.Skins) >= array_length(ID));
 
 global.SkinsFunctional = array_create(array_length(DataLib.ID), -1);
 
+emit_signal("AfterInitialization");
+
 generate_face_tiles();
 generate_voicelines();

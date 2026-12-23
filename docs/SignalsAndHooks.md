@@ -1,6 +1,12 @@
 # Signals
 Signals are designed to run code when certain events happen, such as the night ending.
 
+## AfterInitialization
+
+Called after DataLib has fully initialized itself.
+
+No context is passed to this signal.
+
 ## BeforeNightEndTransition
 
 Called upon succesfully completing any night, after the game has concluded that you've won.
