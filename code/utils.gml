@@ -5,22 +5,15 @@ function struct_exists(struct, key)
 	return variable_struct_exists(struct, key);
 }
 
-function struct_set(struct, key, value)
-{
-	return variable_struct_set(struct, key, value);
-}
-
 function struct_keys(struct)
 {
 	return variable_struct_get_names(struct);
 }
 
-function struct_get(struct, key, fallback = undefined)
+function struct_get_with_fallback(struct, key, fallback = undefined)
 {
-	if (!struct_exists(struct, key))
-		return fallback;
-	
-	return variable_struct_get(struct, key);
+	var ret = struct_get(struct, key)
+	return is_undefined(ret) ? fallback : ret
 }
 
 function value_or_method(value)
@@ -122,11 +115,11 @@ function sticker_set(data, value, class = "Character")
 	stat_set(data, "EndlessStickers", value, class);
 	
 	// tell vanilla about the new stickers if relevant
-	if (struct_get(data, "GuardID", 999) < 30)
+	if (struct_get_with_fallback(data, "GuardID", 999) < 30)
 		global.EndlessGuardStickers[data.GuardID] = value;
 	else
 	{
-		var anim_id = struct_get(data, "AnimID", 999)
+		var anim_id = struct_get_with_fallback(data, "AnimID", 999)
 		if (anim_id < array_length(global.EndlessStickers))
 			global.EndlessStickers[data.AnimID] = value;
 	}
@@ -167,14 +160,14 @@ function is_unlocked(data, class = "Character")
 	if (struct_exists(data, "UnlockCondition"))
 		return (value_or_method(data.UnlockCondition));
 	
-	return struct_get(data, "Unlocked", false);
+	return struct_get_with_fallback(data, "Unlocked", false);
 }
 
 function unlock(data, class = "Character")
 {
 	data = global.data(data, class);
 	
-	if (value_or_method(struct_get(data, "UnlockCondition", true)))
+	if (value_or_method(struct_get_with_fallback(data, "UnlockCondition", true)))
 		data.Unlocked = true;
 }
 

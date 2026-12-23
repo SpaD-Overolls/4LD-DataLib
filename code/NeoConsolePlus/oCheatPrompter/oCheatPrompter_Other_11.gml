@@ -130,12 +130,12 @@ CommandIndex.view_stats = {
 						{
 							var vanilla_value = 0;
 							var globvar_name = stats[ii];
-							var effective_id = struct_get(entry, "AnimID", 999);
+							var effective_id = struct_get_with_fallback(entry, "AnimID", 999);
 							var globvar = variable_global_get(stats[ii]);
 							
 							if (globvar_name == "EndlessStickers")
 							{
-								if (struct_get(entry, "GuardID", 999) < 30)
+								if (struct_get_with_fallback(entry, "GuardID", 999) < 30)
 								{
 									globvar_name = "EndlessGuardStickers";
 									effective_id = entry.GuardID;

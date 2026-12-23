@@ -189,7 +189,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 			else
 				continue;
 		}
-		else if (stat_name == "EndlessStickers" && struct_get(data, "GuardID", 999) < 30)
+		else if (stat_name == "EndlessStickers" && struct_get_with_fallback(data, "GuardID", 999) < 30)
 		{
 			continue;
 		}

@@ -39,7 +39,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 global.data = function(input, class = "Character")
 {
 	if (is_string(input)) 
-		return struct_get(DataLib.Data, input, undefined);
+		return struct_get(DataLib.Data, input);
 	
 	if (!is_struct(input)) 
 	{

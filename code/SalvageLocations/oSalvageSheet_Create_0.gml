@@ -3,7 +3,7 @@
 /// REPLACE
 var SalvageValue = get_animatronic_data(ID).SalvageValue;
 /// CODE
-var SalvageValue = struct_get(get_animatronic_data(ID), "SalvageValue", 4.04);
+var SalvageValue = struct_get_with_fallback(get_animatronic_data(ID), "SalvageValue", 4.04);
 /// END
 
 /// REPLACE

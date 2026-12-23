@@ -7,7 +7,7 @@ function get_tips(arg0, arg1 = -1)
 if (instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
-	var tips = struct_get(entry, "Tips", [""]);
+	var tips = struct_get_with_fallback(entry, "Tips", [""]);
 	
 	if (arg1 == -99)
 	{

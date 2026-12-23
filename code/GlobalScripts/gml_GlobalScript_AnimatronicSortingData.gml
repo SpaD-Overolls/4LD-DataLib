@@ -72,7 +72,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 	if (!is_struct(data))
 		return {Name: "", Year: -1};
 	
-	return struct_get(data, "Debut", {Name: "", Year: -1});
+	return struct_get_with_fallback(data, "Debut", {Name: "", Year: -1});
 }
 /// END
 

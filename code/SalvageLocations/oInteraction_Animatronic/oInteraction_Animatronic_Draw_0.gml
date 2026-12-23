@@ -4,9 +4,9 @@
 /// BEFORE
 ImageApplied = true;
 /// CODE
-else if (is_struct(DataLib.ID[AnimatronicID]) && struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1) != -1)
+else if (is_struct(DataLib.ID[AnimatronicID]) && struct_get_with_fallback(DataLib.ID[AnimatronicID], "SalvageSprite", -1) != -1)
 {
-	StandaloneSprite = struct_get(DataLib.ID[AnimatronicID], "SalvageSprite", -1);
+	StandaloneSprite = struct_get_with_fallback(DataLib.ID[AnimatronicID], "SalvageSprite", -1);
 }
 /// END
 
