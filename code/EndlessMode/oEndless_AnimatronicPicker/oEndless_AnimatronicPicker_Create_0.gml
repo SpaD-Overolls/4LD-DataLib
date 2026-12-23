@@ -18,18 +18,58 @@ function pick_choices()
 			continue;
 /// END
 
-function ability_check()
-Michael's ability
-/// REPLACE
-if (guard_ability(UnknownEnum.Value_4) && arg0 <= UnknownEnum.Value_46)
-/// CODE
-if (guard_ability(UnknownEnum.Value_4) && DataLib.ID[arg0].Mod == "FB3")
-/// END
 
-function ability_check()
-Vannabelle's ability
 /// REPLACE
-if (guard_ability(UnknownEnum.Value_5) && arg0 > UnknownEnum.Value_46)
+function ability_check(arg0)
+{
+    var CharData = get_animatronic_data(arg0);
+    
+    if (array_contains(UltraPickerChar, arg0))
+        return 99;
+    
+    if (guard_ability(UnknownEnum.Value_0) && CharData.SalvageValue <= 1000)
+        return 1;
+    
+    if (guard_ability(UnknownEnum.Value_2) && CharData.SalvageValue >= 1800)
+        return 1;
+    
+    if (guard_ability(UnknownEnum.Value_4) && arg0 <= UnknownEnum.Value_46)
+        return 2;
+    
+    if (guard_ability(UnknownEnum.Value_5) && arg0 > UnknownEnum.Value_46)
+        return 2;
+    
+    return 0;
+}
 /// CODE
-if (guard_ability(UnknownEnum.Value_5) && DataLib.ID[arg0].Mod == "4LD")
+function ability_check(arg0)
+{
+    var CharData = get_animatronic_data(arg0);
+
+	var bonus = 0;
+    
+    if (array_contains(UltraPickerChar, arg0))
+        bonus += 99;
+    
+    if (guard_ability(UnknownEnum.Value_0) && CharData.SalvageValue <= 1000)
+        bonus += 1;
+    
+    if (guard_ability(UnknownEnum.Value_2) && CharData.SalvageValue >= 1800)
+        bonus += 1;
+    
+    if (guard_ability(UnknownEnum.Value_4) && DataLib.ID[arg0].Mod == "FB3")
+        bonus += 2;
+    
+    if (guard_ability(UnknownEnum.Value_5) && DataLib.ID[arg0].Mod == "4LD")
+        bonus += 2;
+
+	context = {
+		Animatronic : arg0,
+		Bonus : bonus
+	}
+	run_hook("EndlessAnimatronicBoost", context);
+	bonus = context.Bonus;
+    
+    return bonus;
+}
 /// END

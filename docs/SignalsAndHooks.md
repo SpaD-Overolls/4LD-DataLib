@@ -80,6 +80,13 @@ The following is passed into the context struct:
     - `Priority` (int) - Animatronics with higher priority are summoned first. Generally, each animatronic is given a random priority from 0-3, then +1 if they're one of the base game's extra characters and `FullPool` is false, then +1 if the character hasn't been unlocked yet (if this applies to the first or second characters in the array, they instead get +3 or +2, respectively).
 - `FullPool` (bool) - If the pool of animatronics should contain every possible animatronic. If false, the array will generally contain only the seven base game extra characters, plus any animatronics from previous salvage locations. This value is set to true if either the Backdoor Trading Pool setting is set to Extended, *or* if currently playing Shuffler Mode. This value is not passed back into the function if changed in this hook.
 
+## EndlessAnimatronicBoost
+
+Called to get priority bonuses for animatronics to be offered in Endless mode. Used particularly for guard abilities such as Jeremy's or Vanabelle's, but could be used for basically any other affect to boost animatronic likelyhood.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic being polled.
+- `Bonus` (int) - Current priority bonus to apply to this animatronic. Add to this value to increase their likelyhood of appearing, and likewise subtract to make them less likely. Individual effects would usually only add/subtract 1 or 2, unless you want to nearly guarentee they do/don't show up, in which case you would change it by much more.
 
 ## HasUpgrade & HasUpgradeLate
 
