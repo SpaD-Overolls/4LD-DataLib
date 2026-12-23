@@ -68,7 +68,7 @@ No context is passed to this signal.
 
 # Hooks
 
-Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`.
+Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`. Note that this means **your hooks are not guarenteed to run every time**, so you should avoid putting important code like variable declaration in them.
 
 ## BackdoorRandomization
 
