@@ -5,8 +5,7 @@ function randomize_animatronics()
 PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
 /// CODE
 {
-	var keys = struct_keys(DataLib.Character);
-	global.output(string(array_length(keys)))
+	var keys = struct_keys(DataLib.Animatronic);
 	for (var i = 0; i < array_length(keys); i++)
 	{
 		var entry = global.data(keys[i]);
@@ -32,11 +31,4 @@ if (!global.UnlockedAnimatronics[CurID])
 /// CODE
 // priority boost should apply only to characters that use standard unlock conditions
 if (!is_unlocked(CurID) && (!is_method(struct_get_with_fallback(DataLib.ID[CurID], "Unlocked", false))) || array_contains(DataLib.ID[CurID].Tags, "BoostBackdoorChanceIfNotUnLocked"))
-/// END
-
-
-/// AFTER
-var FullPool = global.ShuffleMode || global.Settings[3][UnknownEnum.Value_5];
-/// CODE
-global.output(string(FullPool))
 /// END
