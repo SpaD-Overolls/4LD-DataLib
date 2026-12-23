@@ -25,9 +25,9 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		{
 			var data = global.data(g, "ShopMinigame");
 			array_push(ret_array, {
-						Name: value_or_method(struct_get(data, "Cartridge", string("{0} Cartridge", data.Key))),
-						Desc: value_or_method(struct_get(data, "CartridgeDesc", string("Lets you play {0} from the Games menu.", data.Name))),
-						Price: value_or_method(struct_get(data, "Price", 15)),
+						Name: value_or_method(struct_get_with_fallback(data, "Cartridge", string("{0} Cartridge", data.Key))),
+						Desc: value_or_method(struct_get_with_fallback(data, "CartridgeDesc", string("Lets you play {0} from the Games menu.", data.Name))),
+						Price: value_or_method(struct_get_with_fallback(data, "Price", 15)),
 					});
 		}
 		return ret_array;
@@ -38,9 +38,9 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		if (in_group(data, "ShopMinigame"))
 		{
 			return {
-				Name: value_or_method(struct_get(data, "Cartridge", string("{0} Cartridge", data.Key))),
-				Desc: value_or_method(struct_get(data, "CartridgeDesc", string("Lets you play {0} from the Games menu.", data.Name))),
-				Price: value_or_method(struct_get(data, "Price", 15)),
+				Name: value_or_method(struct_get_with_fallback(data, "Cartridge", string("{0} Cartridge", data.Key))),
+				Desc: value_or_method(struct_get_with_fallback(data, "CartridgeDesc", string("Lets you play {0} from the Games menu.", data.Name))),
+				Price: value_or_method(struct_get_with_fallback(data, "Price", 15)),
 			};
 		}
 		else

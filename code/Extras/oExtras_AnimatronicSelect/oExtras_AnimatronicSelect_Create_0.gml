@@ -10,7 +10,7 @@ for (var i = 0; i < array_length(DataLib.ID); i++)
 	if (!is_struct(entry))
 		continue;
 		
-	var tags = struct_get(entry, "Tags", []);
+	var tags = struct_get_with_fallback(entry, "Tags", []);
 	var unlocked = is_unlocked(i);
 	
 	if (!array_contains(tags, "HideFromExtras") && (!array_contains(tags, "HideFromExtrasUntilUnlocked") || unlocked))

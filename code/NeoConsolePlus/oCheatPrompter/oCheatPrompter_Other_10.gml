@@ -30,7 +30,7 @@ CommandIndex.unlock = {
 					var entry = global.data(SplitLine[1]);
 					entry.Unlocked = true;
 					
-					return [string("\"{0}\" unlocked!", struct_get(entry, "Name", SplitLine[1])), c_lime];
+					return [string("\"{0}\" unlocked!", struct_get_with_fallback(entry, "Name", SplitLine[1])), c_lime];
 				}
 				
 				return [string("ERR: \"{0}\" is not a valid unlock target.", SplitLine[1]), c_red];

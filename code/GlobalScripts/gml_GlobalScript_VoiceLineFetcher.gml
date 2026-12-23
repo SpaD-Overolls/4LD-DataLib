@@ -8,7 +8,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 {
 	var entry = global.data(arg0);
 	if (is_struct(entry))
-		return value_or_method(struct_get(entry, "Voicelines", {}));
+		return value_or_method(struct_get_with_fallback(entry, "Voicelines", {}));
 	else
 		return {};
 }

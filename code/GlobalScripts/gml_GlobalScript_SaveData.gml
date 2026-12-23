@@ -61,7 +61,7 @@ function load_endless_data()
 /// AFTER
 global.EndlessInventory = _LoadData._EndlessInventory;
 /// CODE
-global.DataLibRunData = struct_get(_LoadData, "_DataLibRunData", {});
+global.DataLibRunData = struct_get_with_fallback(_LoadData, "_DataLibRunData", {});
 with(DataLib)
 	load_run_data();
 /// END
@@ -70,7 +70,7 @@ function load_save()
 /// BEFORE
 global.ShuffleMode = _LoadData._ShuffleMode;
 /// CODE
-global.DataLibRunData = struct_get(_LoadData, "_DataLibRunData", {});
+global.DataLibRunData = struct_get_with_fallback(_LoadData, "_DataLibRunData", {});
 with(DataLib)
 	load_run_data();
 /// END

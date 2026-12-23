@@ -39,7 +39,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 global.data = function(input, class = "Character")
 {
 	if (is_string(input)) 
-		return struct_get(DataLib.Data, input, undefined);
+		return struct_get(DataLib.Data, input);
 	
 	if (!is_struct(input)) 
 	{
@@ -70,4 +70,35 @@ global.data = function(input, class = "Character")
 	
 	return input;
 }
+/// END
+
+
+/// REPLACE
+function generate_shuffle_array(arg0 = true)
+{
+    var _animatronics = countup_array(90);
+    var _minigames = countup_array(15);
+/// CODE
+function generate_shuffle_array(arg0 = true)
+{
+	var _animatronics, _minigames
+	if (instance_exists(DataLib) && DataLib.Ready)
+	{
+		_animatronics = [];
+		_minigames = [];
+		var _anim_data_array = DataLib.Arrays.Animatronic
+		for (var i = 0; i < array_length(_anim_data_array); i++)
+			array_push(_animatronics, _anim_data_array[i].AnimID)
+		for (var 1 = 0; i < array_length(DataLib.MG); i++)
+		{
+			var minigame = DataLib.MG[i]
+			if (!array_contains(minigame.Tags, "ExcludeFromShuffler"))
+				array_push(_minigames, minigame.ID)
+		}
+	}
+	else
+	{
+		_animatronics = countup_array(90);
+		_minigames = countup_array(15);
+	}
 /// END

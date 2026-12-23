@@ -23,7 +23,7 @@ function create_mod_singletons()
 	var keys = struct_keys(Mod);
 	for (var k = 0; k < array_length(keys); k++)
 	{
-		var entry = struct_get(Mod, keys[k], {})
+		var entry = struct_get_with_fallback(Mod, keys[k], {})
 		
 		if (object_exists(entry.Object))
 		{
@@ -537,17 +537,17 @@ function load_permanent_data_modded()
 		buffer_delete(_buffer);
 		var _LoadData = json_parse(_string);
 		
-		var unlock = struct_get(_LoadData, "Unlocked", []);
+		var unlock = struct_get_with_fallback(_LoadData, "Unlocked", []);
 		for (var i = 0; i < array_length(unlock); i++)
 		{
 			if (struct_exists(DataLib.Data, unlock[i]))
 			{
-				var entry = struct_get(DataLib.Data, unlock[i], {});
+				var entry = struct_get_with_fallback(DataLib.Data, unlock[i], {});
 				entry.Unlocked = true;
 			}
 		}
 		
-		var stats = struct_get(_LoadData, "Stats", {});
+		var stats = struct_get_with_fallback(_LoadData, "Stats", {});
 		var stat_types = struct_keys(stats);
 		
 		for (var s = 0; s < array_length(stat_types); s++)
@@ -567,7 +567,7 @@ function load_permanent_data_modded()
 			}
 		}
 		
-		var permdata = struct_get(_LoadData, "PermData", {});
+		var permdata = struct_get_with_fallback(_LoadData, "PermData", {});
 		var permdata_keys = struct_keys(permdata);
 		
 		for (var p = 0; p < array_length(permdata_keys); p++)
@@ -577,7 +577,7 @@ function load_permanent_data_modded()
 				var entry = struct_get(Data, permdata_keys[p]);
 				if (is_undefined(entry))
 					continue;
-				entry.PermData = struct_get(permdata, entry.Key, {});
+				entry.PermData = struct_get_with_fallback(permdata, entry.Key, {});
 			} 
 		}
 	}
