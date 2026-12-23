@@ -140,10 +140,10 @@ function regimen_check(arg0, arg1)
             return CharData.SalvageValue >= 2000;
         
         case UnknownEnum.Value_14:
-            return arg0 <= UnknownEnum.Value_46;
+            return CharData.Mod == "FB3";
         
         case UnknownEnum.Value_15:
-            return arg0 > UnknownEnum.Value_46;
+            return CharData.Mod == "4LD";
         
         case UnknownEnum.Value_20:
             return array_contains(get_animatronic_colors(arg0), "Green");
