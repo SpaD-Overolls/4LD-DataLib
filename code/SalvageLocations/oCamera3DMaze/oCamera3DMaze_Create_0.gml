@@ -86,8 +86,22 @@ PossibleAnimatronics = countup_array(90, UnknownEnum.Value_40);
         
         PossibleAnimatronics[i] = 
         {
-            ID: PossibleAnimatronics[i],
-            Priority: PriorityVal
+            ID: CurID,
+            Priority: PriorityVal,
+            Index : PossibleAnimatronics[i]
         };
     }
+
+    var context = {
+        PossibleAnimatronics : PossibleAnimatronics,
+        FullPool : FullPool
+    }
+    run_hook("BackdoorRandomization", context)
+/// END
+
+
+/// REPLACE
+AnimatronicID = Shufflers[PossibleAnimatronics[i].ID];
+/// CODE
+AnimatronicID = Shufflers[PossibleAnimatronics[i].Index];
 /// END

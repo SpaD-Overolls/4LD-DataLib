@@ -70,6 +70,17 @@ No context is passed to this signal.
 
 Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`.
 
+## BackdoorRandomization
+
+Called when the game is deciding which animatronics to summon from Backdoor Trading in the main game. Each possible animatronic is given a priority value, and the animatronics with highest priority are summoned.
+
+The following is passed into the context struct:
+- `PossibleAnimatronics` (array of structs) - An array containing some data about each animatronic in contention to be summoned. Each struct in the array contains the following:
+    - `ID` (int) - Numeric ID of the animatronic
+    - `Priority` (int) - Animatronics with higher priority are summoned first. Generally, each animatronic is given a random priority from 0-3, then +1 if they're one of the base game's extra characters and `FullPool` is false, then +1 if the character hasn't been unlocked yet (if this applies to the first or second characters in the array, they instead get +3 or +2, respectively).
+- `FullPool` (bool) - If the pool of animatronics should contain every possible animatronic. If false, the array will generally contain only the seven base game extra characters, plus any animatronics from previous salvage locations. This value is set to true if either the Backdoor Trading Pool setting is set to Extended, *or* if currently playing Shuffler Mode. This value is not passed back into the function if changed in this hook.
+
+
 ## HasUpgrade & HasUpgradeLate
 
 Called during the `has_upgrade` function, to determine if the player should be considered to have a certain upgrade. HasUpgrade is called before checking for the Eleanor challenge, HasUpgradeLate is called after that but before returning.
