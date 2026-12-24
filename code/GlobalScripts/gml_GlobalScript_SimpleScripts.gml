@@ -215,6 +215,7 @@ function inventory_space()
 
 function has_upgrade(arg0, arg1 = true)
 {
+    arg0 = global.data(arg0, "Upgrade").ID
     var ret = array_contains(global.Upgrades, arg0);
     var context = 
     {
