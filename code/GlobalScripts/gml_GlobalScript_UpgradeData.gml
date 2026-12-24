@@ -16,3 +16,12 @@ function get_upgrades(arg0 = -1)
         }
     }
 /// END
+
+
+/// REPLACE
+global.UpgradeRecord[arg0]++;
+/// CODE
+if (arg0 <= 65)
+    global.UpgradeRecord[arg0]++;
+stat_add(arg0, "TimesBought", 1, "Upgrade")
+/// END

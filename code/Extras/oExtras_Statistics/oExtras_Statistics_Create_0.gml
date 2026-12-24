@@ -145,23 +145,27 @@ function get_stats(arg0)
             }
             
             var MostPlayed = Tie ? "---" : string("{0} - {1} {2} Earned", get_minigame_data(RecordHolder).Name, global.TokensPerMinigame[RecordHolder], (global.TokensPerMinigame[RecordHolder] == 1) ? "Token" : "Tokens");
-            RecordHolder = 0;
+            RecordHolder = {};
             Tie = false;
             
-            for (var i = 1; i < array_length(global.UpgradeRecord); i++)
+            for (var i = 1; i < array_length(DataLib.UG); i++)
             {
-                if (global.UpgradeRecord[i] > global.UpgradeRecord[RecordHolder])
+                var this_upgrade = DataLib.UG[i]
+                var this_bought = stat_get(this_upgrade, "TimesBought")
+                var record_bought = stat_get(RecordHolder, "TimesBought")
+                if (this_bought > record_bought)
                 {
-                    RecordHolder = i;
+                    RecordHolder = this_upgrade;
                     Tie = false;
                 }
-                else if (global.UpgradeRecord[i] == global.UpgradeRecord[RecordHolder])
+                else if (this_bought == record_bought)
                 {
                     Tie = true;
                 }
             }
             
-            var MostBought = Tie ? "---" : string("{0} - Purchased {1} {2}", get_upgrades(RecordHolder).Name, global.UpgradeRecord[RecordHolder], (global.UpgradeRecord[RecordHolder] == 1) ? "Time" : "Times");
+            var upgrade_record_num = stat_get(RecordHolder, "TimesBought")
+            var MostBought = Tie ? "---" : string("{0} - Purchased {1} {2}", value_or_method(RecordHolder.Name), upgrade_record_num, (upgrade_record_num == 1) ? "Time" : "Times");
             RecordHolder = 0;
             Tie = false;
             
@@ -296,7 +300,7 @@ function get_stats(arg0)
             for (var i = 0; i < UnknownEnum.Value_66; i++)
             {
                 var CharValue = i;
-                var Value = global.UpgradeRecord[i];
+                var Value = stat_get(Upgrades[i], "TimesBought");
                 
                 if (Value > MaxValue)
                     MaxValue = Value;
@@ -304,7 +308,7 @@ function get_stats(arg0)
                 array_push(StatsArray, 
                 {
                     CharID: i,
-                    Name: Upgrades[i].Name,
+                    Name: value_or_method(Upgrades[i].Name),
                     Tokens: Value,
                     Hide: Value == 0,
                     Sprite: Upgrades[i].Sprite,

@@ -463,6 +463,7 @@ for (var i = 0; i < array_length(vanilla_upgrades); i++)
 			break;
 	}
 
+	stat_set(data, "TimesBought", global.UpgradeRecord[i])
 	register_upgrade(data)
 }
 
