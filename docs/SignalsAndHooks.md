@@ -1,9 +1,21 @@
 # Signals
 Signals are designed to run code when certain events happen, such as the night ending.
 
+## AfterInitialization
+
+Called after DataLib has fully initialized itself.
+
+No context is passed to this signal.
+
 ## BeforeNightEndTransition
 
 Called upon succesfully completing any night, after the game has concluded that you've won.
+
+No context is passed to this signal.
+
+## CamRadar
+
+Called to check which cam radar sprites to draw and where. Generally, to add cam radar functionality, you would check if your character is active, then call `radar_draw(sprite, cam_number)`. Note that DataLib will automatically draw cam radar sprites for any animatronic object if they have variables called both `Cam` and `SPRITE_CamRadar`, unless that animatronic has the tag `"DisableAutoCamRadar"`.
 
 No context is passed to this signal.
 
@@ -62,7 +74,25 @@ No context is passed to this signal.
 
 # Hooks
 
-Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`.
+Hooks are for changing the outcome of certain functions. Unlike signals, the context struct is intended to be modified by hook functions and that will affect the parent function. Hooks can also cancel subsequent hooks by setting `global.DataLib_EndHook = true`. Note that this means **your hooks are not guarenteed to run every time**, so you should avoid putting important code like variable declaration in them.
+
+## BackdoorRandomization
+
+Called when the game is deciding which animatronics to summon from Backdoor Trading in the main game. Each possible animatronic is given a priority value, and the animatronics with highest priority are summoned.
+
+The following is passed into the context struct:
+- `PossibleAnimatronics` (array of structs) - An array containing some data about each animatronic in contention to be summoned. Each struct in the array contains the following:
+    - `ID` (int) - Numeric ID of the animatronic
+    - `Priority` (int) - Animatronics with higher priority are summoned first. Generally, each animatronic is given a random priority from 0-3, then +1 if they're one of the base game's extra characters and `FullPool` is false, then +1 if the character hasn't been unlocked yet (if this applies to the first or second characters in the array, they instead get +3 or +2, respectively).
+- `FullPool` (bool) - If the pool of animatronics should contain every possible animatronic. If false, the array will generally contain only the seven base game extra characters, plus any animatronics from previous salvage locations. This value is set to true if either the Backdoor Trading Pool setting is set to Extended, *or* if currently playing Shuffler Mode. This value is not passed back into the function if changed in this hook.
+
+## EndlessAnimatronicPriority
+
+Called to get priority bonuses for animatronics to be offered in Endless mode. Increment or decrement the `Priority` field to make the animatronic more or less likely.
+
+The following is passed into the context struct:
+- `AnimatronicID` (int) - Numeric ID of the animatronic being polled.
+- `Priority` (int) - Current priority bonus to apply to this animatronic. Add to this value to increase their likelyhood of appearing, and likewise subtract to make them less likely. Individual effects would usually only add/subtract 1 or 2, unless you want to nearly guarentee they do/don't show up, in which case you would change it by much more.
 
 ## HasUpgrade & HasUpgradeLate
 
