@@ -211,6 +211,16 @@ function register_preset(data)
 	internal_register(data)
 }
 
+function register_upgrade(data)
+{
+	data = internal_register_early(data, "Upgrade", "ug")
+
+	if (!struct_exists(data, "Sprite"))
+		data.Sprite = sShopItemSalvageIcons;
+
+	internal_register(data)
+}
+
 // Handles key processing and class-level registration
 function internal_register_early(data, class, prefix = "")
 {

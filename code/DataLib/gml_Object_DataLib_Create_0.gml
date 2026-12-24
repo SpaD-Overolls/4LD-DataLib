@@ -389,6 +389,84 @@ while (array_length(PS) < array_length(global.ClearedChallenges))
 	array_push(PS, undefined)
 }
 
+// UPGRADES
+
+var vanilla_upgrades = get_upgrades()
+
+for (var i = 0; i < array_length(vanilla_upgrades); i++)
+{
+	var data = get_upgrades(i)
+	if (i <= 41)
+		data.Mod = "FB3"
+	else
+		data.Mod = "4LD"
+	data.ID = i;
+	data.Key = name_into_key(data.Name);
+	if (string_ends_with(data.Name, "++"))
+		data.Key += "_plus_plus"
+	else if (string_ends_with(data.Name, "+"))
+		data.Key += "_plus"
+
+	// kind of annoying but we need to rewrite any modifiable descriptions as functions
+	switch (i)
+	{
+		case 2: 
+			data.Desc = method(data, function() {return $"You have unlimited power for the first {speedup_seconds_string(60, false, false, true)} of the night. Replaces Overcharge."}); break;
+		case 8:
+		case 9:
+		case 10:
+			data.Desc = method(data, function() {
+				var num = ["one", "two", "three"];
+				return $"All {(global.Night == "Endless") ? "rounds" : "salvage locations"} will have {num[self.ID - 8]} additional animatronic{self.ID == 8 ? "" : "s"} to pick from.";
+			})
+			break;
+		case 13:
+		case 14:
+			data.Desc = method(data, function() {
+				var signif = self.ID == 13 ? "" : "significantly "
+				return guard_ability(18) ? "Looking out the window cools you down " + signif + "faster." : "The fan cools down the office " + signif + "faster.";
+			})
+			break;
+		case 15:
+		case 16:
+			data.Desc = method(data, function() {return $"Animatronics will not activate until {speedup_seconds_string(self.ID == 15 ? 15 : 30)} into the night."}); break;
+		case 17:
+			data.Desc = method(data, function() {return $"Start the night at {get_starting_AM()}:{speedup_seconds(30, true)} AM. Replaces Head Start."}); break;
+		case 20:
+		case 21:
+		case 22:
+			data.Desc = method(data, function() {
+				var investment = [5, 15, 30]
+				return $"Start each night with {speedup_tokens(investment[self.ID - 20])} tokens.";
+			})
+			break;
+		case 24:
+		case 25:
+			data.Desc = method(data, function() {return $"You can go up to {speedup_tokens(self.ID == 24 ? 15 : 30)} tokens into debt, but will be jumpscared if you end the night with a negative token balance."}); break;
+		case 27:
+		case 28:
+		case 29:
+			data.Name = method(data, function() { return get_shop_minigames(global.ShuffleData.Minigames[self.ID - 19]).Name })
+			data.Desc = method(data, function() { return get_shop_minigames(global.ShuffleData.Minigames[self.ID - 19]).Desc })
+			break;
+		case 30:
+			data.Desc = method(data, function() {return $"Initial rerolls at {(global.Night == "Endless") ? "Rockstar Freddy" : "Upgrade Cadet"}'s shop are free."}); break;
+		case 31:
+			data.Desc = method(data, function() {return $"{(global.Night == "Endless") ? "Rockstar Freddy" : "Upgrade Cadet"}'s entire inventory is available, but you can no longer reroll. Replaces Fuzzy Dice."}); break;
+		case 57:
+		case 58:
+		case 59:
+			data.Desc = method(data, function() {
+				var seconds = [15, 30, 60]
+				return $"Both doorways are blocked off during the last {speedup_seconds_string(seconds[self.ID - 57])} of the night.";
+			})
+			break;
+	}
+
+	register_upgrade(data)
+}
+
+
 // reverse mod list 
 Mods = array_reverse(Mods);
 // all mod injections go here
