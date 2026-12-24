@@ -41,3 +41,10 @@ if (!context.InPool)
 if (!value_or_method(UpgradeList[i].InPool))
     continue;
 /// END
+
+
+/// REPLACE
+var NextStep = UpgradeList[NextStepID];
+/// CODE
+var NextStep = global.data(NextStepID, "Upgrade");
+/// END
