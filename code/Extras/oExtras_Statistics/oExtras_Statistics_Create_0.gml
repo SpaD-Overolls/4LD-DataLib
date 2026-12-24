@@ -306,7 +306,9 @@ function get_stats(arg0)
                     CharID: i,
                     Name: Upgrades[i].Name,
                     Tokens: Value,
-                    Hide: Value == 0
+                    Hide: Value == 0,
+                    Sprite: Upgrades[i].Sprite,
+                    ImageIndex: Upgrades[i].ImageIndex
                 });
             }
             

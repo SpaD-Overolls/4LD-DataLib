@@ -6,7 +6,7 @@ function get_upgrades(arg0 = -1)
 /// CODE
     if (instance_exists(DataLib) && DataLib.Ready)
     {
-        if (arg0 >= 0)
+        if (!is_numeric(arg0) || arg0 >= 0)
 	        return global.data(arg0, "Upgrade")
         else
         {

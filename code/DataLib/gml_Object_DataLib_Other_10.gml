@@ -218,6 +218,9 @@ function register_upgrade(data)
 	if (!struct_exists(data, "Sprite"))
 		data.Sprite = sShopItemSalvageIcons;
 
+	if (!struct_exists(data, "ImageIndex"))
+		data.ImageIndex = data.ID;
+
 	internal_register(data)
 }
 
