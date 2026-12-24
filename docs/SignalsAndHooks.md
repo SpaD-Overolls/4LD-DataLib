@@ -19,6 +19,18 @@ Called to check which cam radar sprites to draw and where. Generally, to add cam
 
 No context is passed to this signal.
 
+## FanStep
+
+Called each frame while the fan is on, immediately after the fan applies its temperature decrease.
+
+No context is passed to this signal.
+
+## HeaterStep
+
+Called each frame while the heater is on, immediately after the heater applies its temperature increase.
+
+No context is passed to this signal.
+
 ## Jumpscare
 
 Called when a lethal jumpscare is triggered (aka not from The Phantoms).
