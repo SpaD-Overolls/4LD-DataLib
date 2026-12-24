@@ -106,6 +106,19 @@ The following is passed into the context struct:
 - `AnimatronicID` (int) - Numeric ID of the animatronic being polled.
 - `Priority` (int) - Current priority bonus to apply to this animatronic. Add to this value to increase their likelyhood of appearing, and likewise subtract to make them less likely. Individual effects would usually only add/subtract 1 or 2, unless you want to nearly guarentee they do/don't show up, in which case you would change it by much more.
 
+## GetShopInventory
+
+Called to get what to offer the player at any given between-night shop. Use `global.Shop` to know which shop is being evaluated. Following this hook, the inventory array will be sorted by price (if applicable), then the reroll option (if applicable) and back option will be added.
+
+The following is passed into the context struct:
+- `ShopInventory` (array of structs) - Contains data on each shop item on offer. Each entry typically contains the following:
+    - `Name` (string) - Name of the item, as displayed in the shop menu.
+    - `Desc` (string) - A short description of the item shown when it's hovered over.
+    - `Price` (float) - Cost to purchase the item. You should typically run the value through `calc_price(value)`.
+    - `ID` (int) - Numeric ID of the item on offer. What this means is dependant on the shop.
+- `RerollsAvaialble` (bool) - If the reroll option should be added to the shop. In vanilla, this is only true for the upgrade shop.
+- `SortByPrice` (bool) - If the inventory should be sorted by price.
+
 ## HasUpgrade & HasUpgradeLate
 
 Called during the `has_upgrade` function, to determine if the player should be considered to have a certain upgrade. HasUpgrade is called before checking for the Eleanor challenge, HasUpgradeLate is called after that but before returning.
