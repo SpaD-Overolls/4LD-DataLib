@@ -406,6 +406,8 @@ for (var i = 0; i < array_length(vanilla_upgrades); i++)
 		data.Key += "_plus_plus"
 	else if (string_ends_with(data.Name, "+"))
 		data.Key += "_plus"
+	else if (data.Name == "")
+		data.Key = "unused_drawing_upgrade"
 
 	// kind of annoying but we need to rewrite any modifiable descriptions as functions
 	switch (i)
