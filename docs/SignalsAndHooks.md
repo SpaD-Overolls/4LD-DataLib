@@ -119,6 +119,14 @@ The following is passed into the context struct:
 - `RerollsAvaialble` (bool) - If the reroll option should be added to the shop. In vanilla, this is only true for the upgrade shop.
 - `SortByPrice` (bool) - If the inventory should be sorted by price.
 
+## GetShopLikliehood
+
+Called in endless mode to decide which shops to offer the player between rounds. The three shops with the highest Likelihood are offered. Increment or decrement the value to make a shop more or less likely to show up.
+
+The following is passed into the context struct:
+- `CurrentShop` (int) - Numeric ID of the shop being evaluated.
+- `Likelihood` (int) - Current likelihood of the shop.
+
 ## HasUpgrade & HasUpgradeLate
 
 Called during the `has_upgrade` function, to determine if the player should be considered to have a certain upgrade. HasUpgrade is called before checking for the Eleanor challenge, HasUpgradeLate is called after that but before returning.
