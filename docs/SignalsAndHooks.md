@@ -188,6 +188,14 @@ The following is passed into the context struct:
 - `GuardMultiplier` (float) - Multiplier to the price based on guard ability.
 - `DifficultyMultiplier` (float) - Multiplier to the price based on difficulty. If using Edwin's ability, this is set to 1, otherwise is set to 0.75/1.00/1.25/1.50/1.75 based on difficulty. 
 
+## UpgradeInPool
+
+Called to determine if an upgrade should be available in shops. The hook is called before any vanilla checks, and vanilla checks like if the prequisite upgrade is owned are still run for modded upgrades. Note that you can also define a `InPool` function for your upgrade, and it will automatically be called to check if the upgrade is available.
+
+The following is passed into the context struct:
+- `Upgrade` (data entry struct) - The data entry for the upgrade being evaluated.
+- `InPool` (bool) - If this is false after the hook is completed, the upgrade will not be placed in the pool.
+
 ## WearingMask
 
 Called when the game checks if the player should be considered to be wearing the mask.

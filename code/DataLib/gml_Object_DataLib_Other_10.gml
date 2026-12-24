@@ -221,6 +221,9 @@ function register_upgrade(data)
 	if (!struct_exists(data, "ImageIndex"))
 		data.ImageIndex = data.ID;
 
+	if (!struct_exists(data, "InPool"))
+		data.InPool = true;
+
 	internal_register(data)
 }
 

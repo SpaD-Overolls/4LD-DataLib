@@ -25,3 +25,19 @@ if (arg0 <= 65)
     global.UpgradeRecord[arg0]++;
 stat_add(arg0, "TimesBought", 1, "Upgrade")
 /// END
+
+
+/// BEFORE
+if (UpgradeList[i].Name == "")
+/// CODE
+var context = {
+    Upgrade : UpgradeList[i],
+    InPool : true
+}
+run_hook("UpgradeInPool", context)
+if (!context.InPool)
+    continue;
+
+if (!value_or_method(UpgradeList[i].InPool))
+    continue;
+/// END
