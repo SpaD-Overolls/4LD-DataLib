@@ -224,6 +224,19 @@ function register_upgrade(data)
 	if (!struct_exists(data, "InPool"))
 		data.InPool = true;
 
+	if (!struct_exists(data, "StepUp"))
+		data.StepUp = [];
+	else if (!is_array(data.StepUp))
+		data.StepUp = [data.StepUp];
+
+	if (!struct_exists(data, "StepDown"))
+		data.StepDown = [];
+	else if (!is_array(data.StepDown))
+		data.StepDown = [data.StepDown];
+
+	if (!struct_exists(data, "Price"))
+		data.Price = 1;
+
 	internal_register(data)
 }
 
