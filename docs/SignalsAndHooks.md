@@ -13,6 +13,12 @@ Called upon succesfully completing any night, after the game has concluded that 
 
 No context is passed to this signal.
 
+## CamRadar
+
+Called to check which cam radar sprites to draw and where. Generally, to add cam radar functionality, you would check if your character is active, then call `radar_draw(sprite, cam_number)`. Note that DataLib will automatically draw cam radar sprites for any animatronic object if they have variables called both `Cam` and `SPRITE_CamRadar`, unless that animatronic has the tag `"DisableAutoCamRadar"`.
+
+No context is passed to this signal.
+
 ## Jumpscare
 
 Called when a lethal jumpscare is triggered (aka not from The Phantoms).
