@@ -409,6 +409,8 @@ for (var i = 0; i < array_length(vanilla_upgrades); i++)
 	else if (data.Name == "")
 		data.Key = "unused_drawing_upgrade"
 
+	data.ImageIndex = i;
+
 	// kind of annoying but we need to rewrite any modifiable descriptions as functions
 	switch (i)
 	{

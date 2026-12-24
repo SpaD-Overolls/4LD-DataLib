@@ -219,7 +219,7 @@ function register_upgrade(data)
 		data.Sprite = sShopItemSalvageIcons;
 
 	if (!struct_exists(data, "ImageIndex"))
-		data.ImageIndex = data.ID;
+		data.ImageIndex = 0;
 
 	if (!struct_exists(data, "InPool"))
 		data.InPool = true;
