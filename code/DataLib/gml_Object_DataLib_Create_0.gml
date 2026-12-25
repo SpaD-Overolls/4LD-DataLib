@@ -89,6 +89,7 @@ for (var i = 0; i < VanillaCharacters; i++)
 	data.Colors = get_animatronic_colors(i);
 	data.Gender = get_animatronic_gender(i);
 	data.Debut = get_animatronic_debut(i);
+	data.Debut.Year = get_date_from_debut_name(data.Debut.Name)
 	data.VA = get_animatronic_va(i);
 	data.AnimatronicSet = get_animatronic_set(i);
 	data.Scream = get_animatronic_scream(i, 0);
