@@ -27,6 +27,22 @@ stat_add(arg0, "TimesBought", 1, "Upgrade")
 /// END
 
 
+/// REPLACE
+    for (var i = 0; i < array_length(global.Upgrades); i++)
+    {
+        if (array_contains(ItemDowngrades, global.Upgrades[i]))
+            array_delete(global.Upgrades, i, 1);
+    }
+/// CODE
+    for (var i = 0; i < array_length(ItemDowngrades); i++)
+    {
+        var downg_ind = array_get_index(global.Upgrades, global.data(ItemDowngrades[i], "Upgrade").ID)
+        if (downg_ind != -1)
+            array_delete(global.Upgrades, downg_ind, 1)
+    }
+/// END
+
+
 /// BEFORE
 if (UpgradeList[i].Name == "")
 /// CODE
