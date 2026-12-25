@@ -60,7 +60,17 @@ if (!value_or_method(UpgradeList[i].InPool))
 
 
 /// REPLACE
-var NextStep = UpgradeList[NextStepID];
+                var NextStepID = Upgrade.StepUp[irandom(array_length(Upgrade.StepUp) - 1)];
+                var NextStep = UpgradeList[NextStepID];
 /// CODE
-var NextStep = global.data(NextStepID, "Upgrade");
+                var NextStepIndex = Upgrade.StepUp[irandom(array_length(Upgrade.StepUp) - 1)]
+                var NextStep = global.data(NextStepIndex, "Upgrade");
+                var NextStepID = NextStep.ID;
+/// END
+
+
+/// REPLACE
+var StepUpStepUpArray = UpgradeList[StepUpArray[n]].StepUp;
+/// CODE
+var StepUpStepUpArray = global.data(StepUpArray[n], "Upgrade").StepUp;
 /// END
