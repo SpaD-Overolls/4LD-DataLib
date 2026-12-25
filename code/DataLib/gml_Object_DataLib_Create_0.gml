@@ -395,7 +395,7 @@ var vanilla_upgrades = get_upgrades()
 
 for (var i = 0; i < array_length(vanilla_upgrades); i++)
 {
-	var data = get_upgrades(i)
+	var data = vanilla_upgrades[i];
 	if (i <= 41)
 		data.Mod = "FB3"
 	else
