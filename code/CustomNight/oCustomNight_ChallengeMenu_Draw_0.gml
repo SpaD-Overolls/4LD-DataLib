@@ -49,3 +49,18 @@ for (c = 0; c < stop_point; c++)
 /// CODE
         var ButtY = (22 * c) - ChallengeButtonOffset;
 /// END
+
+
+/// REPLACE
+draw_sprite(sShopItemSalvageIcons, ThisField[i], ItemX + 18, ItemY + 18);
+/// CODE
+var data = DataLib.UG[ThisField[i]]
+draw_sprite(data.Sprite, data.ImageIndex, ItemX + 18, ItemY + 18);
+/// END
+
+
+/// REPLACE
+draw_mechanic_box(Upgrade.Name + ": " + Upgrade.Desc);
+/// CODE
+draw_mechanic_box(value_or_method(Upgrade.Name) + ": " + value_or_method(Upgrade.Desc));
+/// END

@@ -19,6 +19,18 @@ Called to check which cam radar sprites to draw and where. Generally, to add cam
 
 No context is passed to this signal.
 
+## FanStep
+
+Called each frame while the fan is on, immediately after the fan applies its temperature decrease.
+
+No context is passed to this signal.
+
+## HeaterStep
+
+Called each frame while the heater is on, immediately after the heater applies its temperature increase.
+
+No context is passed to this signal.
+
 ## Jumpscare
 
 Called when a lethal jumpscare is triggered (aka not from The Phantoms).
@@ -94,6 +106,27 @@ The following is passed into the context struct:
 - `AnimatronicID` (int) - Numeric ID of the animatronic being polled.
 - `Priority` (int) - Current priority bonus to apply to this animatronic. Add to this value to increase their likelyhood of appearing, and likewise subtract to make them less likely. Individual effects would usually only add/subtract 1 or 2, unless you want to nearly guarentee they do/don't show up, in which case you would change it by much more.
 
+## GetShopInventory
+
+Called to get what to offer the player at any given between-night shop. Use `global.Shop` to know which shop is being evaluated. Following this hook, the inventory array will be sorted by price (if applicable), then the reroll option (if applicable) and back option will be added.
+
+The following is passed into the context struct:
+- `ShopInventory` (array of structs) - Contains data on each shop item on offer. Each entry typically contains the following:
+    - `Name` (string) - Name of the item, as displayed in the shop menu.
+    - `Desc` (string) - A short description of the item shown when it's hovered over.
+    - `Price` (float) - Cost to purchase the item. You should typically run the value through `calc_price(value)`.
+    - `ID` (int) - Numeric ID of the item on offer. What this means is dependant on the shop.
+- `RerollsAvaialble` (bool) - If the reroll option should be added to the shop. In vanilla, this is only true for the upgrade shop.
+- `SortByPrice` (bool) - If the inventory should be sorted by price.
+
+## GetShopLikliehood
+
+Called in endless mode to decide which shops to offer the player between rounds. The three shops with the highest Likelihood are offered. Increment or decrement the value to make a shop more or less likely to show up.
+
+The following is passed into the context struct:
+- `CurrentShop` (int) - Numeric ID of the shop being evaluated.
+- `Likelihood` (int) - Current likelihood of the shop.
+
 ## HasUpgrade & HasUpgradeLate
 
 Called during the `has_upgrade` function, to determine if the player should be considered to have a certain upgrade. HasUpgrade is called before checking for the Eleanor challenge, HasUpgradeLate is called after that but before returning.
@@ -154,6 +187,14 @@ The following is passed into the context struct:
 - `Price` (float) - The price of the item, before factoring in guard abilities and difficulty modifiers. After all calculations, will be rounded to the nearest $0.50.
 - `GuardMultiplier` (float) - Multiplier to the price based on guard ability.
 - `DifficultyMultiplier` (float) - Multiplier to the price based on difficulty. If using Edwin's ability, this is set to 1, otherwise is set to 0.75/1.00/1.25/1.50/1.75 based on difficulty. 
+
+## UpgradeInPool
+
+Called to determine if an upgrade should be available in shops. The hook is called before any vanilla checks, and vanilla checks like if the prequisite upgrade is owned are still run for modded upgrades. Note that you can also define a `InPool` function for your upgrade, and it will automatically be called to check if the upgrade is available.
+
+The following is passed into the context struct:
+- `Upgrade` (data entry struct) - The data entry for the upgrade being evaluated.
+- `InPool` (bool) - If this is false after the hook is completed, the upgrade will not be placed in the pool.
 
 ## WearingMask
 

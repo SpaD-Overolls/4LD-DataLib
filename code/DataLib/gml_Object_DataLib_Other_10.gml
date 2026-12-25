@@ -211,6 +211,59 @@ function register_preset(data)
 	internal_register(data)
 }
 
+function register_upgrade(data)
+{
+	data = internal_register_early(data, "Upgrade", "ug")
+
+	if (!struct_exists(data, "Sprite"))
+		data.Sprite = sShopItemSalvageIcons;
+
+	if (!struct_exists(data, "ImageIndex"))
+		data.ImageIndex = 0;
+
+	if (!struct_exists(data, "InPool"))
+		data.InPool = true;
+
+	if (!struct_exists(data, "StepUp"))
+		data.StepUp = [];
+	else if (!is_array(data.StepUp))
+		data.StepUp = [data.StepUp];
+
+	for (var i = 0; i < array_length(data.StepUp); i++)
+	{
+		var step = global.data(data.StepUp[i], "Upgrade")
+		if (is_undefined(step))
+			continue;
+
+		if (array_contains(step.StepDown, data.Key) || array_contains(step.StepDown, data.ID))
+			continue;
+		
+		array_push(step.StepDown, data.Key)
+	}
+
+	if (!struct_exists(data, "StepDown"))
+		data.StepDown = [];
+	else if (!is_array(data.StepDown))
+		data.StepDown = [data.StepDown];
+
+	for (var i = 0; i < array_length(data.StepDown); i++)
+	{
+		var step = global.data(data.StepDown[i], "Upgrade")
+		if (is_undefined(step))
+			continue;
+
+		if (array_contains(step.StepUp, data.Key) || array_contains(step.StepUp, data.ID))
+			continue;
+		
+		array_push(step.StepUp, data.Key)
+	}
+
+	if (!struct_exists(data, "Price"))
+		data.Price = 1;
+
+	internal_register(data)
+}
+
 // Handles key processing and class-level registration
 function internal_register_early(data, class, prefix = "")
 {
