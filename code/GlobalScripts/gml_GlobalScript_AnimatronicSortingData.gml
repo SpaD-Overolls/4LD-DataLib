@@ -1,5 +1,6 @@
 /// PATCH
 
+
 /// AFTER
 function get_animatronic_role(arg0)
 {
@@ -70,9 +71,9 @@ if (instance_exists(DataLib) && DataLib.Ready)
 {
 	var data = global.data(arg0);
 	if (!is_struct(data))
-		return {Name: "", Year: -1};
+		return {Name: "", Year: infinity};
 	
-	return struct_get_with_fallback(data, "Debut", {Name: "", Year: -1});
+	return struct_get_with_fallback(data, "Debut", {Name: "", Year: infinity});
 }
 /// END
 
