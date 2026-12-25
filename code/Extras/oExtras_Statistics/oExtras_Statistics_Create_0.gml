@@ -297,7 +297,7 @@ function get_stats(arg0)
             var Upgrades = get_upgrades();
             MaxValue = 1;
             
-            for (var i = 0; i < UnknownEnum.Value_66; i++)
+            for (var i = 0; i < array_length(Upgrades); i++)
             {
                 var CharValue = i;
                 var Value = stat_get(Upgrades[i], "TimesBought");
