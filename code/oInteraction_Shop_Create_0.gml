@@ -15,6 +15,9 @@
 
 
 /// REPLACE
+                var UpgradeID = AvailableUpgrades[i];
+                var Upgrade = UpgradeList[UpgradeID];
+                
                 if (array_contains(arg0, UpgradeID) || UpgradeID == UnknownEnum.Value_41)
                     continue;
                 
@@ -26,6 +29,9 @@
                     ID: UpgradeID
                 });
 /// CODE
+                var Upgrade = global.data(AvailableUpgrades[i], "Upgrade");
+                var UpgradeID = Upgrade.ID;
+                
                 if (array_contains(arg0, UpgradeID) || UpgradeID == UnknownEnum.Value_41)
                     continue;
                 
