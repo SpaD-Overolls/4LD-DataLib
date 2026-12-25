@@ -229,10 +229,34 @@ function register_upgrade(data)
 	else if (!is_array(data.StepUp))
 		data.StepUp = [data.StepUp];
 
+	for (var i = 0; i < array_length(data.StepUp); i++)
+	{
+		var step = global.data(data.StepUp[i], "Upgrade")
+		if (is_undefined(step))
+			continue;
+
+		if (array_contains(step.StepDown, data.Key) || array_contains(step.StepDown, data.ID))
+			continue;
+		
+		array_push(step.StepDown, data.Key)
+	}
+
 	if (!struct_exists(data, "StepDown"))
 		data.StepDown = [];
 	else if (!is_array(data.StepDown))
 		data.StepDown = [data.StepDown];
+
+	for (var i = 0; i < array_length(data.StepDown); i++)
+	{
+		var step = global.data(data.StepDown[i], "Upgrade")
+		if (is_undefined(step))
+			continue;
+
+		if (array_contains(step.StepUp, data.Key) || array_contains(step.StepUp, data.ID))
+			continue;
+		
+		array_push(step.StepUp, data.Key)
+	}
 
 	if (!struct_exists(data, "Price"))
 		data.Price = 1;
