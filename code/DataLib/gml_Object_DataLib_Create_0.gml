@@ -47,10 +47,10 @@ SignalListeners = {}
 
 ID = array_create(VanillaCharacters, undefined);
 
-register_mod({ Key: "ADDON", Name: "Addons" });
-register_mod({ Key: "DL" , Name: "DataLib" });
-register_mod({ Key: "4LD", Name: "Four Layers Down" });
-register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3" });
+register_mod({ Key: "ADDON", Name: "Addons", Tile: sTile_Grike });
+register_mod({ Key: "DL" , Name: "DataLib",  Tile: sTile_DataLib });
+register_mod({ Key: "4LD", Name: "Four Layers Down", Tile: sTile_Ennard });
+register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3", Tile: sTile_Freddy });
 
 // cache vanilla end of night killers and sp characters
 var eonk = end_of_night_killers();
