@@ -538,7 +538,7 @@ function save_permanent_data_modded()
 		if (struct_exists(entry, "Tags") && array_contains(entry.Tags, "DontSave"))
 			continue;
 		
-		if (is_unlocked(entry))
+		if (is_unlocked(entry) && !array_contains(_SaveStuff.Unlocked, key))
 			array_push(_SaveStuff.Unlocked, key);
 		
 		if (struct_exists(entry, "Stats"))
