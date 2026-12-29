@@ -264,6 +264,87 @@ function register_upgrade(data)
 	internal_register(data)
 }
 
+// mirror for music
+function register_song(data)
+{
+    register_music(data);
+}
+
+function register_music(data)
+{
+    if (!struct_exists(data, "File"))
+    {
+        // TODO: add error logging
+        exit;
+    }
+    
+    data.Key = audio_get_name(data.File);
+    
+    data = internal_register_early(data, "Music", "mus");
+    
+    if (!struct_exists(data, "Loop"))
+    {
+        if (struct_exists(data, "LoopStart") || struct_exists(data, "LoopEnd"))
+            data.Loop = true;
+        else
+            data.Loop = false;
+    }
+    
+    if (struct_exists(data, "CN") && !in_group("CustomNightMusic"))
+        array_push(data.Groups, "CustomNightMusic")
+    
+    if (string_starts_with(data.Name, "Shop:") && !has_tag(data, "ShopTheme"))
+        array_push(data.Tags, "ShopTheme");
+    
+    if (string_starts_with(data.Name, "Salvage Location") && !has_tag(data, "SalvageLocationTheme"))
+        array_push(data.Tags, "SalvageLocationTheme");
+    
+    internal_register(data);
+}
+
+// used to automatically tie unlock condition of something else to character unlocks
+UnlockConditionRequiredCharacter = function()
+{
+    return is_unlocked(value_or_method(self.RequiredCharacter));
+}
+
+// used to automatically tie unlock condition to challenge completion
+UnlockConditionRequiredChallenge = function()
+{
+    var target_chal = "";
+    var target_completion = 1;
+    
+    if (struct_exists(self, "RequiredChallenge"))
+    {
+        target_chal = value_or_method(self.RequiredChallenge);
+    }
+    else if (struct_exists(self, "RequiredChallengeNDC"))
+    {
+        target_chal = value_or_method(self.RequiredChallengeNDC);
+        target_completion = 2;
+    }
+    else if (struct_exists(self, "RequiredChallengeNPU"))
+    {
+        target_chal = value_or_method(self.RequiredChallengeNPU);
+        target_completion = 3;
+    }
+    else
+    {
+        return false;
+    }
+    
+    if (!struct_exists(DataLib.Data, target_chal))
+        return false;
+    else
+        return (stat_get(target_chal, "CompletedChallenges") >= target_completion);
+}
+
+UnlockConditionRequiredTrophy = function()
+{
+    // TODO: TROPHY STUFF
+    return global.UnlockedTrophies[self.RequiredTrophy];
+}
+
 // Handles key processing and class-level registration
 function internal_register_early(data, class, prefix = "")
 {
@@ -307,7 +388,8 @@ function internal_register_early(data, class, prefix = "")
 		}
 	}
 	
-	if (!string_starts_with(data.Key, prefix + "_"))
+    // music is an edgecase bcos it uses filename
+	if (!string_starts_with(data.Key, prefix + "_") && prefix != "mus")
 		data.Key = prefix + "_" + target_mod + "_" + data.Key;
 	
 	// retrieve class struct
@@ -408,6 +490,23 @@ function internal_register(data)
 			register_signal_listener(data, signal_names[i], is_method(this_listener) ? this_listener : this_listener.Method)
 		}
 	}
+    
+    // automatic unlock conditions
+    if (!struct_exists(data, "UnlockCondition"))
+    {
+        if (struct_exists(data, "RequiredCharacter"))
+        {
+            data.UnlockCondition = method(data, UnlockConditionRequiredCharacter);
+        }
+        else if (struct_exists(data, "RequiredChallenge") || struct_exists(data, "RequiredChallengeNDC") || struct_exists(data, "RequiredChallengeNPU"))
+        {
+            data.UnlockCondition = method(data, UnlockConditionRequiredChallenge);
+        }
+        else if (struct_exists(data, "RequiredTrophy"))
+        {
+            data.UnlockCondition = method(data, UnlockConditionRequiredTrophy);
+        }
+    }
 }
 
 function register_to_group(data, group)

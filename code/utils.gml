@@ -341,3 +341,8 @@ function modify_tokens(tokens = 1, tags = [])
 		global.Tokens += tokens
 	}
 }
+
+function string_contains(str, substr)
+{
+    return (string_pos(substr, str) > 0);
+}
