@@ -473,6 +473,7 @@ for (var i = 0; i < array_length(vanilla_upgrades); i++)
 }
 
 
+/// MUSIC
 
 define_music_loops();
 var music_player = instance_create_depth(0, 0, 16001, oExtras_MusicPlayer) //create a dummy instance of the music player to get data from
