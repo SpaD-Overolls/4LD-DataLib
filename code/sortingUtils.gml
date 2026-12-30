@@ -255,10 +255,13 @@ function game_specific_sort(current, next, game, sort_type)
             return sort_by_defined_array(current, next, order)
             break;
         case "Five Nights at Freddy's: Secret of the Mimic":
-            if (current.Key == "c_4LD_nurse_dollie" && next.ID >= DataLib.Data.c_4LD_white_tiger.ID)
-                return -1
-            if (next.Key == "c_4LD_nurse_dollie" && current.ID >= DataLib.Data.c_4LD_white_tiger.ID)
-                return 1
+            if (sort_type == "By Game")
+            {
+                if (current.Key == "c_4LD_nurse_dollie" && next.ID >= DataLib.Data.c_4LD_white_tiger.ID)
+                    return -1
+                if (next.Key == "c_4LD_nurse_dollie" && current.ID >= DataLib.Data.c_4LD_white_tiger.ID)
+                    return 1
+            }
             break;
     }
     return 0;
@@ -339,7 +342,7 @@ function default_sort(current, next) {
 	}
 
     if (current.Type == "Guard")
-        array_push(tests, [current, next, function(n) {array_contains(["c_FB3_jeremy_fitzgerald", "c_FB3_fritz_smith", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley"], n.Key)}])
+        array_push(tests, [current, next, function(n) { return array_contains(["c_FB3_jeremy_fitzgerald", "c_FB3_fritz_smith", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley"], n.Key)}])
 
     // give some animatronics "effective debuts" to sort them properly
     var effective_debuts = [current.Debut, next.Debut]
@@ -379,11 +382,11 @@ function default_sort(current, next) {
             array_push(tests, [current, next, function(n) { return string_starts_with(n.Key, "c_FB3_nightmare") }])
             break;
         case "Jumpscarer":
-            array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_endo_chaser" }])
+            array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_endo_chaser" }])
             break;
         case "Shop":
             array_push(tests, [current, next, function(n) { return n.Mod == "FB3" }])
-            array_push(tests, [current, next, function(n) { return n.Name == "Freddy Fazbear's Pizzeria Simulator" }])
+            array_push(tests, [effective_debuts[0], effective_debuts[1], function(n) { return n.Name == "Freddy Fazbear's Pizzeria Simulator" }, function(n, m) {return sign(n.Year - m.Year)}])
             break;
         case "Other":
             array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_phone_guys" }])
