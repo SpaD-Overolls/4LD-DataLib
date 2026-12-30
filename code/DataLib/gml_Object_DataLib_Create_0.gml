@@ -116,6 +116,10 @@ for (var i = 0; i < VanillaCharacters; i++)
 		data.Type = "Guard";
 		data.GuardID = i - 159;
 	}
+	else if (i == 129 || i == 130)
+	{
+		data.Type = "Shop"
+	}
 	else if (i >= 131 && i <= 143)
 	{
 		data.Type = "Shop";
@@ -208,6 +212,28 @@ for (var i = 0; i < VanillaCharacters; i++)
 	// in vanilla, all animatronics support skins
 	if (data.Type == "Animatronic")
 		array_push(data.Tags, "SupportsSkins");
+
+	// data for default sorting
+	if (debut_is_official_game(data.Debut))
+	{
+		if (data.Name == "Ralph") //the mimic and ralph are special ig
+			array_push(data.Tags, "FromOfficialBook")
+		else
+			array_push(data.Tags, "FromOfficialGame")
+	}
+	else if (debut_is_official_book(data.Debut))
+	{
+		if (array_contains(["The Mimic", "Edwin Murray", "Fiona Murray", "Henry Emily"], data.Name))
+			array_push(data.Tags, "FromOfficialGame")
+		else
+			array_push(data.Tags, "FromOfficialBook")
+	}
+	else if (data.Debut.Name == "Five Nights at Freddy's (Film)")
+		array_push(data.Tags, "FromOfficialMovie")
+	else if (debut_is_scott_game(data.Debut))
+		array_push(data.Tags, "FromScottGames")
+	else if (debut_is_fanverse(data.Debut))
+		array_push(data.Tags, "FanverseAffiliated")
 	
 	register_character(data);
 }
