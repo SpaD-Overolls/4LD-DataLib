@@ -174,15 +174,8 @@ function sort_xor_test(current, next, eval, invert = false, if_both = undefined)
             return ret
         return -ret
     }
-    if (!is_undefined(if_both))
-    {
-        global.output("test")
-        if (current_test)
-        {
-            global.output("inner " + current.Key + " vs. " + next.Key)
-            return if_both(current, next)
-        }
-    }
+    if (current_test && !is_undefined(if_both))
+        return if_both(current, next)
     return 0
 }
 
