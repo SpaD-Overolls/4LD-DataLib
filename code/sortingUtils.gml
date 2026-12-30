@@ -188,7 +188,15 @@ function game_specific_sort(current, next, game, sort_type)
     {
         case "Five Nights at Freddy's":
             array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_the_missing_children" }])
-            array_push(tests, [next, current, function(n) { return n.Type == "Other" }])
+            if (sort_type == "By Debut Date")
+            {
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_mike_schmidt" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_the_fan" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_ralph" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_phone_guys" }])
+            }
+            else
+                array_push(tests, [next, current, function(n) { return n.Type == "Other" }])
             break;
         case "Five Nights at Freddy's 2":
             var withered_test = function(n) { return string_starts_with(n.Key, "c_FB3_withered") }
@@ -201,8 +209,12 @@ function game_specific_sort(current, next, game, sort_type)
                 test_order = [withered_test, toy_test]
             
             array_push(tests, [current, next, test_order[0]])
+            if (sort_type == "By Debut Date")
+                array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_bb" }])
             array_push(tests, [current, next, test_order[1]])
             array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_marionette" }])
+            if (sort_type == "By Debut Date")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_william_afton" }])
             array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_charlie_emily" }])
             break;
         case "Five Nights at Freddy's 4":
@@ -212,9 +224,15 @@ function game_specific_sort(current, next, game, sort_type)
             array_push(tests, [current, next, function(n) { return n.Mod == "4LD" }])
             break;
         case "Five Nights at Frickbear's":
-            if (sort_type == "By Game")
+            if (sort_type != "Default")
                 array_push(tests, [current, next, function(n) { return n.Key == "c_4LD_billy_mcdudesman" }])
+        case "Five Nights at Freddy's: Security Breach":
+            if (sort_type == "By Debut Date")
+                array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_vanny" }])
             break;
+        case "Five Nights at Frickbear's 3":
+            if (sort_type == "By Debut Date")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_vannabelle_dewlap" }])
     }
 
     for (var i = 0; i < array_length(tests); i++)
@@ -226,13 +244,25 @@ function game_specific_sort(current, next, game, sort_type)
 
     switch (game)
     {
+        case "Five Nights at Freddy's 3":
+        case "Five Nights at Freddy's AR: Special Delivery":
+        case "Five Nights at Freddy's: Security Breach - RUIN":
+            if (sort_type == "By Debut Date")
+                return sign(next.ID - current.ID);
+            break;
         case "FNAF World":
             if (sort_type != "Default")
             {
-                var order = [
-                    "c_4LD_deedee", "c_FB3_lolbit", "c_FB3_mendo", "c_4LD_endoplush",
-                    "c_4LD_old_man_consequences", "c_4LD_the_angel", "c_4LD_browboy"
-                ]
+                // drives me up a wall that i have to do it like this
+                var order = ["c_FB3_lolbit", "c_FB3_mendo", "c_4LD_endoplush", "c_4LD_old_man_consequences", "c_4LD_the_angel"];
+                var insert_remaining;
+                switch (sort_type)
+                {
+                    case "By Game": insert_remaining = [0, -1]; break;
+                    case "By Debut Date": insert_remaining = [2, 4]; break;
+                }
+                array_insert(order, insert_remaining[0], "c_4LD_deedee")
+                array_insert(order, insert_remaining[1], "c_4LD_browboy")
                 return sort_by_defined_array(current, next, order)
             }
         case "FNAF World - Update 2":
@@ -248,14 +278,14 @@ function game_specific_sort(current, next, game, sort_type)
         case "Freddy Fazbear's Pizzeria Simulator": // i think we're gonna have to hardcode this guy, steven
             var order = [
                 "c_FB3_helpy", "c_FB3_molten_freddy", "c_4LD_scraptrap", "c_FB3_scrap_baby", "c_FB3_lefty", "c_4LD_trash_gang", "c_4LD_mr_hugs",
-                "c_4LD_rockstar_freddy", "c_4LD_rockstar_bonnie", "c_4LD_rockstar_chica", "c_4LD_rockstar_foxy",
                 "c_4LD_happy_frog", "c_FB3_mr_hippo", "c_4LD_pigpatch", "c_4LD_nedd_bear", "c_4LD_orville", "c_FB3_music_man",
                 "c_4LD_el_chip", "c_FB3_funtime_chica", "c_FB3_upgrade_cadet", "c_FB3_henry_emily"
             ]
+            array_insert(order, sort_type == "By Debut Date" ? 12 : 7, "c_4LD_rockstar_freddy", "c_4LD_rockstar_bonnie", "c_4LD_rockstar_chica", "c_4LD_rockstar_foxy")
             return sort_by_defined_array(current, next, order)
             break;
         case "Five Nights at Freddy's: Secret of the Mimic":
-            if (sort_type == "By Game")
+            if (sort_type != "Default")
             {
                 if (current.Key == "c_4LD_nurse_dollie" && next.ID >= DataLib.Data.c_4LD_white_tiger.ID)
                     return -1
@@ -576,10 +606,12 @@ function by_date_sort(current, next)
     for (var i = 0; i <= 1; i++)
     {
         if (n[i].Key == "c_FB3_endoskeleton")
-        {
             effective_debuts[i] = { Name : "Five Nights at Freddy's 2", Year: 2014.1110 }
-            continue;
-        }
+        /*
+        // this would replicate the vanilla bug where phony isnt sorted
+        else if (n[i].Key == "c_4LD_phony_boss")
+            effective_debuts[i] = { Name : "Five Nights at Frickbear's 3", Year: infinity }
+        */
     }
 
     var date_dif = sign(effective_debuts[0].Year - effective_debuts[1].Year)
