@@ -47,10 +47,10 @@ SignalListeners = {}
 
 ID = array_create(VanillaCharacters, undefined);
 
-register_mod({ Key: "ADDON", Name: "Addons" });
-register_mod({ Key: "DL" , Name: "DataLib" });
-register_mod({ Key: "4LD", Name: "Four Layers Down" });
-register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3" });
+register_mod({ Key: "ADDON", Name: "Addons", Tile: sTile_Grike });
+register_mod({ Key: "DL" , Name: "DataLib",  Tile: sTile_DataLib });
+register_mod({ Key: "4LD", Name: "Four Layers Down", Tile: sTile_Ennard });
+register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3", Tile: sTile_Freddy });
 
 // cache vanilla end of night killers and sp characters
 var eonk = end_of_night_killers();
@@ -498,6 +498,238 @@ for (var i = 0; i < array_length(vanilla_upgrades); i++)
 	register_upgrade(data)
 }
 
+
+/// MUSIC
+
+define_music_loops();
+var music_player = instance_create_depth(0, 0, 16001, oExtras_MusicPlayer) //create a dummy instance of the music player to get data from
+var music_list = music_player.MusicList;
+var _4ld_songs = ["sfxFoxyEXECountdown", "mus_CMRChallenge", "mus_Carnie", "mus_AngelsSanctum", "mus_Angel", "mus_ModMenu", "mus_MyWay"];
+
+// this has to start at 1 bcos music player's first entry is empty
+for (var i = 1; i < array_length(music_list); i++)
+{
+    var data = music_list[i];
+    data.Key = audio_get_name(data.File);
+    data.Groups = [];
+    data.Tags = [];
+    
+    data.LoopStart = audio_sound_get_loop_start(data.File);
+    data.LoopEnd = audio_sound_get_loop_end(data.File);
+    
+    data.Mod = "FB3";
+    
+    if (string_starts_with(data.Key, "musNight"))
+    {
+        var str_num = string_digits(string_char_at(data.Key, string_length(data.Key)));
+        if (string_length(str_num) > 0)
+        {
+            if (string_contains(data.Key, "Custom"))
+            {
+                data.CN = "Custom " + chr(ord("A") + real(str_num) - 1);
+                array_push(data.Tags, "CustomNightTheme");
+            }
+            else
+            {
+                data.CN = "Night " + str_num;
+                array_push(data.Tags, "NightTheme");
+            }
+        }
+    }
+    
+    if (string_starts_with(data.Key, "musMinigame"))
+        array_push(data.Tags, "SalvageLocationTheme");
+    
+    if (array_contains(_4ld_songs, data.Key) || string_contains(data.Key, "4LD") || string_contains(data.Key, "Endless") || string_contains(data.Key, "Shop"))
+    {
+        data.Mod = "4LD";
+    }
+    
+    switch(data.Key)
+    {   
+        case "musTitleScreen":
+        case "musGuardOpening":
+            array_push(data.Tags, "FB3OpeningTheme");
+            break;
+            
+        case "sfxWarioLose":
+            array_push(data.Tags, "GameOverTheme");
+            break;
+        
+        case "sfxWarioWinDeluxe":
+        case "sfxWarioWin":
+            array_push(data.Tags, "VictoryTheme");
+            break;
+        
+        case "sfxWarioWinUltimate":
+            array_push(data.Tags, "VictoryTheme");
+        case "musNight6":
+        case "musMinigameE":
+            data.RequiredCharacter = "c_FB3_the_boss"; 
+            break;
+        
+        case "musMidnight_TheBoss":
+            array_push(data.Tags, "StoryTheme");
+            break;
+        
+        case "musMidnight_Michael":
+            data.RequiredCharacter = "c_FB3_michael_afton";
+            array_push(data.Tags, "StoryTheme");
+            break;
+        
+        case "musMidnight_Vanny":
+            data.RequiredCharacter = "c_FB3_vanny";
+            array_push(data.Tags, "StoryTheme");
+            break;
+        
+        case "musMidnight_MissingChild":
+        case "mus_MCICutscene":
+            array_push(data.Tags, "StoryTheme");
+        case "mus_Cassidy":
+            data.RequiredCharacter = "c_FB3_the_missing_children"; 
+            if (data.Key == "mus_Cassidy")
+                array_push(data.Tags, "BossTheme");
+            break;
+        
+        case "mus_CandyCadetStory":
+            data.RequiredCharacter = "c_FB3_upgrade_cadet";
+        case "sfxAntonballIntermission":
+            array_push(data.Tags, "SalvageLocationTheme");
+            break;
+        
+        case "musMusicMan":
+            data.RequiredCharacter = "c_FB3_music_man"; 
+            array_push(data.Tags, "AnimatronicTheme");
+            break;
+        
+        case "mus_LolzHax":
+            data.RequiredCharacter = "c_FB3_lolzhax"; 
+            array_push(data.Tags, "AnimatronicTheme");
+            break;
+        
+        case "mus_Animdude":
+            data.RequiredCharacter = "c_FB3_animdude"; 
+            array_push(data.Tags, "AnimatronicTheme");
+            break;
+        
+        case "sfxFoxyEXECountdown":
+            data.RequiredCharacter = "c_4LD_foxyexe"; 
+            array_push(data.Tags, "AnimatronicTheme");
+            break;
+        
+        case "mus_BossNightmare_Main":
+            data.CN = "Nightmare";
+        case "mus_BossNightmare_Cutscene":
+        case "mus_BossNightmare_Opening":
+        case "mus_BossNightmare_MainAlt":
+        case "mus_BossNightmare_FinalAlt":
+        case "mus_BossNightmare_Final":
+        case "mus_BossNightmare_Ending":
+            array_push(data.Tags, "BossTheme");
+            data.RequiredCharacter = "c_FB3_nightmare";
+            break;
+        
+        case "mus_BossSalvage":
+            data.CN = "Salvage";
+        case "mus_BossSalvage_Opening":
+            data.RequiredCharacter = "c_FB3_salvage";
+            array_push(data.Tags, "BossTheme");
+            break;
+        
+        case "mus_BossFredbear":
+            data.CN = "Fredbear";
+        case "musFredbearIntro":
+            data.RequiredCharacter = "c_FB3_psycho_foe_fredbear";
+            array_push(data.Tags, "BossTheme");
+            break;
+        
+        case "musCredits":
+            array_push(data.Tags, "FB3CreditsTheme");
+            break;
+        
+        case "mus_CMRChallenge":
+            data.RequiredChallenge = "ps_4LD_embodiment_of_scarlet_rainbow";
+        case "musCustomNight":
+            array_push(data.Tags, "CustomNightTheme");
+            break;
+        
+        case "musExtras":
+            array_push(data.Tags, "ExtrasTheme");
+            break;
+        
+        case "mus_4LDOpening":
+        case  "mus_4LDTitle":
+        case "mus_EndlessSelectNEW":
+        case "mus_EndlessSelect":
+        case "musEndlessWin":
+            array_push(data.Tags, "Main4LDTheme");
+        case "mus_AngelsSanctum":
+            data.RequiredTrophy = 47; // TODO: Trophy stuff
+            
+            if (data.Key == "mus_AngelsSanctum")
+                array_push(data.Tags, "Late4LDTheme");
+            
+            break;
+        
+        case "musShop_Basic":
+            data.RequiredCharacter = "c_4LD_rockstar_freddy";
+            break;
+        
+        case "musShop_Cool":
+            data.RequiredCharacter = "c_4LD_rockstar_bonnie";
+            break;
+        
+        case "musShop_Chill":
+            data.RequiredCharacter = "c_4LD_rockstar_chica";
+            break;
+        
+        case "musShop_Seedy":
+            data.RequiredCharacter = "c_4LD_browboy";
+            break;
+        
+        case "musNightEleanor":
+            data.CN = "Eleanor";
+            array_push(data.Tags, "Late4LDTheme");
+        case "musShop_Creepy":
+            data.RequiredCharacter = "c_4LD_eleanor";
+            break;
+        
+        case "mus_Carnie":
+            data.RequiredCharacter = "c_4LD_carnie";
+            break;
+        
+        case "mus_BossPhony":
+            data.RequiredCharacter = "c_4LD_phony_boss";
+            data.CN = "Phony Boss";
+            array_push(data.Tags, "BossTheme");
+            array_push(data.Tags, "Late4LDTheme");
+            break;
+        
+        case "mus_Angel":
+        case "mus_Credits4LD":
+            data.RequiredCharacter = "c_4LD_the_angel";
+            array_push(data.Tags, "Late4LDTheme");
+            break;
+        
+        case "mus_ModMenu":
+            array_push(data.Tags, "ModTheme");
+            break;
+        
+        case "mus_MyWay":
+            array_push(data.Tags, "DontSave"); // to prevent devmode from permanently saving it
+            array_push(data.Tags, "RewardTheme");
+            data.UnlockCondition = function()
+            {
+                return (global.UnlockedTrophies[42] || global.DevMode);
+            }
+            break;
+    }
+    
+    register_music(data);
+    
+}
+
+instance_destroy(music_player);
 
 // reverse mod list 
 Mods = array_reverse(Mods);

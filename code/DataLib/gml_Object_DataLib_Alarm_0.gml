@@ -14,5 +14,6 @@ global.SkinsFunctional = array_create(array_length(DataLib.ID), -1);
 
 emit_signal("AfterInitialization");
 
+define_music_loops();
 generate_face_tiles();
 generate_voicelines();
