@@ -45,6 +45,8 @@ Arrays = {
 Hooks = {}
 SignalListeners = {}
 
+Species = get_species_lists()
+
 ID = array_create(VanillaCharacters, undefined);
 
 register_mod({ Key: "ADDON", Name: "Addons", Tile: sTile_Grike });
@@ -236,6 +238,16 @@ for (var i = 0; i < VanillaCharacters; i++)
 		array_push(data.Tags, "FanverseAffiliated")
 	
 	register_character(data);
+
+	for (var spec_i = 0; spec_i < array_length(Species.MetaOrder); spec_i++)
+	{
+		var spec_array = struct_get(Species, Species.MetaOrder[spec_i])
+		if (array_contains(spec_array, data.Key))
+		{
+			data.Species = Species.MetaOrder[spec_i]
+			break;
+		}
+	}
 }
 
 array_push(ID[14].Tags, "NonlethalWithLethalJumpscare");

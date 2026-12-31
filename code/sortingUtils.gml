@@ -55,6 +55,104 @@ function get_date_from_debut_name(name)
 	return undefined;
 }
 
+function get_species_lists()
+{
+    var ret = {
+        MetaOrder : [
+            "Bear", "Rabbit", "Chicken", "Bird", "Fox", "Wolf", "Dog", "Beaver", "Hippo", "Pig", "Elephant", "Tiger", "Cat", "Weasel", "Mole", "Alligator",
+            "Crocodile", "Dinosaur", "Reptile", "Frog", "Amphibian", "Shark", "Fish", "Robot", "Object", "Endoskeleton", "BB", "Marionette", "Clown",
+            "Humanoid", "CelestialBody", "MusicMan", "Alien", "HigherBeing", "Other", "Human"
+        ],
+        Bear : [
+            "c_FB3_freddy", "c_FB3_withered_freddy", "c_FB3_toy_freddy", "c_FB3_nightmare_freddy", "c_4LD_rockstar_freddy", "c_4LD_glamrock_freddy", "c_4LD_ignited_freddy",
+            "c_FB3_funtime_freddy", "c_4LD_yenndo", "c_FB3_helpy", "c_FB3_molten_freddy", "c_FB3_dreadbear", "c_4LD_freddy_frostbear", "c_FB3_golden_freddy",
+            "c_FB3_nightmare_fredbear", "c_FB3_psychic_friend_fredbear", "c_FB3_psycho_foe_fredbear", "c_FB3_shadow_freddy", "c_FB3_nightmare", "c_FB3_lefty", "c_4LD_carnie",
+            "c_4LD_nedd_bear", "c_4LD_archie"
+        ],
+        Rabbit : [
+            "c_FB3_bonnie", "c_FB3_withered_bonnie", "c_FB3_toy_bonnie", "c_FB3_nightmare_bonnie", "c_4LD_jackobonnie", "c_4LD_rockstar_bonnie", "c_FB3_springtrap",
+            "c_FB3_plushtrap", "c_4LD_scraptrap", "c_FB3_malhare", "c_4LD_springbonnie", "c_FB3_salvage", "c_4LD_mxes", "c_FB3_rwqfsfasxc", "c_4LD_bonnet", "c_FB3_vanny", "c_4LD_bon"
+        ],
+        Chicken : [
+            "c_FB3_chica", "c_FB3_withered_chica", "c_FB3_toy_chica", "c_FB3_nightmare_chica", "c_4LD_jackochica", "c_4LD_rockstar_chica", "c_FB3_funtime_chica",
+            "c_4LD_glamrock_chica", "c_4LD_ralph", "c_4LD_tipsy_bird"
+        ],
+        Bird : [ "c_FB3_rodney" ],
+        Fox : [
+            "c_FB3_foxy", "c_FB3_withered_foxy", "c_FB3_nightmare_foxy", "c_4LD_rockstar_foxy", "c_4LD_grimm_foxy", "c_4LD_foxyexe", "c_FB3_mangle", "c_4LD_nightmare_mangle",
+            "c_FB3_funtime_foxy", "c_FB3_lolbit"
+        ],
+        Wolf : [ "c_FB3_twisted_wolf", "c_4LD_roxanne_wolf" ],
+        Dog : [ "c_4LD_captain_cobalt", "c_FB3_sparky", "c_4LD_sally_poodle" ],
+        Beaver : [ "c_FB3_chipper", "c_4LD_el_chip" ],
+        Hippo : [ "c_FB3_mr_hippo" ],
+        Pig : [ "c_4LD_pigpatch", "c_4LD_very_informative_pig" ],
+        Elephant : [ "c_4LD_orville" ],
+        Tiger : [ "c_4LD_white_tiger" ],
+        Cat : [ "c_FB3_candy" ],
+        Weasel : [ "c_FB3_popgoes" ],
+        Mole : [ "c_4LD_morse_the_mole" ],
+        Alligator : [ "c_4LD_montgomery_gator" ],
+        Crocodile : [ "c_4LD_old_man_consequences" ],
+        Dinosaur : [ "c_4LD_doofas" ],
+        Reptile : [],
+        Frog : [ "c_4LD_happy_frog" ],
+        Amphibian : [],
+        Shark : [ "c_FB3_felix" ],
+        Fish : [],
+        Robot : [ "c_4LD_security", "c_FB3_upgrade_cadet", "c_FB3_lolzhax", "c_4LD_strings" ],
+        Object : [ "c_4LD_trash_gang", "c_4LD_mr_hugs", "c_FB3_coffee", "c_FB3_phone_guys", "c_FB3_the_fan", "c_4LD_chicas_magic_rainbow" ],
+        Endoskeleton : [ "c_FB3_endoskeleton", "c_4LD_endoplush", "c_4LD_the_mimic", "c_FB3_mendo", "c_FB3_endo_chaser" ],
+        BB : [ "c_FB3_bb", "c_FB3_jj", "c_FB3_nightmare_bb", "c_4LD_deedee", "c_4LD_browboy" ],
+        Marionette : [ "c_FB3_marionette", "c_FB3_nightmarionne" ],
+        Clown : [ "c_FB3_circus_baby", "c_FB3_scrap_baby", "c_4LD_eleanor", "c_4LD_jackie", "c_4LD_ennard" ],
+        Humanoid : [ "c_FB3_ballora", "c_4LD_electrobab", "c_4LD_nurse_dollie", "c_4LD_the_reagent", "c_4LD_blank" ],
+        CelestialBody : [ "c_4LD_sun_moon", "c_4LD_sleepy_moon" ],
+        MusicMan : [ "c_FB3_music_man", "c_4LD_dj_music_man", "c_4LD_big_top" ],
+        Alien : [ "c_4LD_the_bobbiedots" ],
+        HigherBeing : [ "c_FB3_animdude", "c_4LD_the_angel" ],
+        Other : [ "c_FB3_the_phantoms", "c_4LD_vlad_clara", "c_4LD_phony_boss" ],
+        Human : [
+            "c_4LD_fazent_representative", "c_FB3_the_missing_children", "c_FB3_charlie_emily", "c_FB3_jeremy_fitzgerald", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley",
+            "c_FB3_fritz_smith", "c_FB3_michael_afton", "c_4LD_vannabelle_dewlap", "c_4LD_clark_fixy", "c_4LD_fredsweeper_frank", "c_FB3_the_boss", "c_4LD_billy_mcdudesman",
+            "c_4LD_henry_emily", "c_4LD_william_afton", "c_4LD_edwin_murray", "c_4LD_fiona_murray", "c_4LD_elizabeth_afton", "c_4LD_cassie", "c_4LD_hudson_foster", "c_4LD_mary_schmidt"
+        ],
+        Unknown : []
+    }
+
+    for (var mod_i = 0; mod_i < array_length(DataLib.Mods); mod_i++)
+    {
+        var _mod = DataLib.Mods[mod_i]
+        if (array_contains(["FB3", "4LD"], _mod.Key) || !struct_exists(_mod, "C"))
+            continue;
+        
+        for (var char_i = 0; char_i < array_length(_mod.C); char_i++)
+        {
+            var _char = _mod.C[_char]
+            if (struct_exists(_char, "Species"))
+            {
+                var effective_species = string_letters(_char.Species)
+                if (!array_contains(ret.MetaOrder, effective_species))
+                {
+                    if (effective_species != "Unknown")
+                        array_push(ret.MetaOrder, effective_species)
+                    struct_set(ret, effective_species, [ _char.Key ])
+                }
+                else
+                    array_push(struct_get(ret, effective_species), _char.Key)
+            }
+            else
+                array_push(ret.Unknown, _char.Key)
+        }
+    }
+    array_push(ret.MetaOrder, "Unknown")
+
+    var context = { Lists : ret }
+    run_hook("SpeciesLists", context)
+
+    return ret
+}
+
 function debut_is_official_game(debut)
 {
 	if (is_struct(debut))
@@ -174,15 +272,8 @@ function sort_xor_test(current, next, eval, invert = false, if_both = undefined)
             return ret
         return -ret
     }
-    if (!is_undefined(if_both))
-    {
-        global.output("test")
-        if (current_test)
-        {
-            global.output("inner " + current.Key + " vs. " + next.Key)
-            return if_both(current, next)
-        }
-    }
+    if (current_test && !is_undefined(if_both))
+        return if_both(current, next)
     return 0
 }
 
@@ -195,7 +286,15 @@ function game_specific_sort(current, next, game, sort_type)
     {
         case "Five Nights at Freddy's":
             array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_the_missing_children" }])
-            array_push(tests, [next, current, function(n) { return n.Type == "Other" }])
+            if (sort_type == "By Debut Date")
+            {
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_mike_schmidt" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_the_fan" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_ralph" }])
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_phone_guys" }])
+            }
+            else
+                array_push(tests, [next, current, function(n) { return n.Type == "Other" }])
             break;
         case "Five Nights at Freddy's 2":
             var withered_test = function(n) { return string_starts_with(n.Key, "c_FB3_withered") }
@@ -208,8 +307,12 @@ function game_specific_sort(current, next, game, sort_type)
                 test_order = [withered_test, toy_test]
             
             array_push(tests, [current, next, test_order[0]])
+            if (sort_type == "By Debut Date")
+                array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_bb" }])
             array_push(tests, [current, next, test_order[1]])
             array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_marionette" }])
+            if (sort_type == "By Debut Date")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_william_afton" }])
             array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_charlie_emily" }])
             break;
         case "Five Nights at Freddy's 4":
@@ -219,8 +322,17 @@ function game_specific_sort(current, next, game, sort_type)
             array_push(tests, [current, next, function(n) { return n.Mod == "4LD" }])
             break;
         case "Five Nights at Frickbear's":
-            if (sort_type == "By Game")
+            if (sort_type != "Default")
                 array_push(tests, [current, next, function(n) { return n.Key == "c_4LD_billy_mcdudesman" }])
+        case "Five Nights at Freddy's: Security Breach":
+            if (sort_type == "By Debut Date")
+                array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_vanny" }])
+            else if (sort_type == "By Game")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_vanny" }])
+            break;
+        case "Five Nights at Frickbear's 3":
+            if (sort_type == "By Debut Date")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_vannabelle_dewlap" }])
             break;
     }
 
@@ -233,13 +345,25 @@ function game_specific_sort(current, next, game, sort_type)
 
     switch (game)
     {
+        case "Five Nights at Freddy's 3":
+        case "Five Nights at Freddy's AR: Special Delivery":
+        case "Five Nights at Freddy's: Security Breach - RUIN":
+            if (sort_type == "By Debut Date")
+                return sign(next.ID - current.ID);
+            break;
         case "FNAF World":
             if (sort_type != "Default")
             {
-                var order = [
-                    "c_4LD_deedee", "c_FB3_lolbit", "c_FB3_mendo", "c_4LD_endoplush",
-                    "c_4LD_old_man_consequences", "c_4LD_the_angel", "c_4LD_browboy"
-                ]
+                // drives me up a wall that i have to do it like this
+                var order = ["c_FB3_lolbit", "c_FB3_mendo", "c_4LD_endoplush", "c_4LD_old_man_consequences", "c_4LD_the_angel"];
+                var insert_remaining;
+                switch (sort_type)
+                {
+                    case "By Game": insert_remaining = [0, -1]; break;
+                    case "By Debut Date": insert_remaining = [2, 4]; break;
+                }
+                array_insert(order, insert_remaining[0], "c_4LD_deedee")
+                array_insert(order, insert_remaining[1], "c_4LD_browboy")
                 return sort_by_defined_array(current, next, order)
             }
         case "FNAF World - Update 2":
@@ -255,17 +379,20 @@ function game_specific_sort(current, next, game, sort_type)
         case "Freddy Fazbear's Pizzeria Simulator": // i think we're gonna have to hardcode this guy, steven
             var order = [
                 "c_FB3_helpy", "c_FB3_molten_freddy", "c_4LD_scraptrap", "c_FB3_scrap_baby", "c_FB3_lefty", "c_4LD_trash_gang", "c_4LD_mr_hugs",
-                "c_4LD_rockstar_freddy", "c_4LD_rockstar_bonnie", "c_4LD_rockstar_chica", "c_4LD_rockstar_foxy",
                 "c_4LD_happy_frog", "c_FB3_mr_hippo", "c_4LD_pigpatch", "c_4LD_nedd_bear", "c_4LD_orville", "c_FB3_music_man",
                 "c_4LD_el_chip", "c_FB3_funtime_chica", "c_FB3_upgrade_cadet", "c_FB3_henry_emily"
             ]
+            array_insert(order, sort_type == "By Debut Date" ? 12 : 7, "c_4LD_rockstar_freddy", "c_4LD_rockstar_bonnie", "c_4LD_rockstar_chica", "c_4LD_rockstar_foxy")
             return sort_by_defined_array(current, next, order)
             break;
         case "Five Nights at Freddy's: Secret of the Mimic":
-            if (current.Key == "c_4LD_nurse_dollie" && next.ID >= DataLib.Data.c_4LD_white_tiger.ID)
-                return -1
-            if (next.Key == "c_4LD_nurse_dollie" && current.ID >= DataLib.Data.c_4LD_white_tiger.ID)
-                return 1
+            if (sort_type != "Default")
+            {
+                if (current.Key == "c_4LD_nurse_dollie" && next.ID >= DataLib.Data.c_4LD_white_tiger.ID)
+                    return -1
+                if (next.Key == "c_4LD_nurse_dollie" && current.ID >= DataLib.Data.c_4LD_white_tiger.ID)
+                    return 1
+            }
             break;
     }
     return 0;
@@ -346,7 +473,7 @@ function default_sort(current, next) {
 	}
 
     if (current.Type == "Guard")
-        array_push(tests, [current, next, function(n) {array_contains(["c_FB3_jeremy_fitzgerald", "c_FB3_fritz_smith", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley"], n.Key)}])
+        array_push(tests, [current, next, function(n) { return array_contains(["c_FB3_jeremy_fitzgerald", "c_FB3_fritz_smith", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley"], n.Key)}])
 
     // give some animatronics "effective debuts" to sort them properly
     var effective_debuts = [current.Debut, next.Debut]
@@ -386,11 +513,11 @@ function default_sort(current, next) {
             array_push(tests, [current, next, function(n) { return string_starts_with(n.Key, "c_FB3_nightmare") }])
             break;
         case "Jumpscarer":
-            array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_endo_chaser" }])
+            array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_endo_chaser" }])
             break;
         case "Shop":
-            array_push(tests, [current, next, function(n) { return n.Mod == "FB3" }])
-            array_push(tests, [current, next, function(n) { return n.Name == "Freddy Fazbear's Pizzeria Simulator" }])
+            array_push(tests, [current, next, function(n) { return n.Mod == "FB3" }, function(n, m) {return sign(n.ID - m.ID)}])
+            array_push(tests, [effective_debuts[0], effective_debuts[1], function(n) { return n.Name == "Freddy Fazbear's Pizzeria Simulator" }, function(n, m) {return sign(n.Year - m.Year)}])
             break;
         case "Other":
             array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_phone_guys" }])
@@ -580,10 +707,12 @@ function by_date_sort(current, next)
     for (var i = 0; i <= 1; i++)
     {
         if (n[i].Key == "c_FB3_endoskeleton")
-        {
             effective_debuts[i] = { Name : "Five Nights at Freddy's 2", Year: 2014.1110 }
-            continue;
-        }
+        /*
+        // this would replicate the vanilla bug where phony isnt sorted
+        else if (n[i].Key == "c_4LD_phony_boss")
+            effective_debuts[i] = { Name : "Five Nights at Frickbear's 3", Year: infinity }
+        */
     }
 
     var date_dif = sign(effective_debuts[0].Year - effective_debuts[1].Year)
@@ -600,5 +729,68 @@ function by_date_sort(current, next)
     if (game_spec != 0)
         return game_spec
     
+    return sign(current.ID - next.ID)
+}
+
+function by_species_sort(current, next)
+{
+    var current_species = struct_exists(current, "Species") ? current.Species : "Unknown";
+    var next_species = struct_exists(next, "Species") ? next.Species : "Unknown";
+
+    if (current_species == next_species)
+    {
+        var order = struct_get(DataLib.Species, current_species)
+        return sort_by_defined_array(current, next, order)
+    }
+    else
+    {
+        var marionette_index = array_get_index(DataLib.Species.MetaOrder, "Marionette")
+        for (var i = 0; i < array_length(DataLib.Species.MetaOrder); i++)
+        {
+            if (current.Key == "c_FB3_the_phantoms" && i > marionette_index)
+                return -1;
+            if (next.Key == "c_FB3_the_phantoms" && i > marionette_index)
+                return 1;
+
+            if (current_species == DataLib.Species.MetaOrder[i])
+                return -1;
+            if (next_species == DataLib.Species.MetaOrder[i])
+                return 1;
+        }
+    }
+
+    return sign(current.ID - next.ID)
+}
+
+function by_color_sort(current, next)
+{
+    var color_order = [ "Red", "Brown", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "White", "Silver", "Black" ]
+    var test;
+
+    for (var i = 0; i < array_length(current.Colors) && i < array_length(next.Colors); i++)
+    {
+        var current_col = current.Colors[i]
+        var next_col = next.Colors[i]
+
+        test = sort_xor_test(current_col, next_col, function(n) { return n == "Unknown" }, true)
+        if (test != 0)
+            return test
+
+        var current_col_ind = array_get_index(color_order, current_col)
+        var next_col_ind = array_get_index(color_order, next_col)
+
+        test = sort_xor_test(current_col_ind, next_col_ind, function(n) { return n == -1 }, true)
+        if (test != 0)
+            return test
+
+        test = sign(current_col_ind - next_col_ind)
+        if (test != 0)
+            return test
+    }
+
+    test = sign(array_length(current.Colors) - array_length(next.Colors))
+    if (test != 0)
+        return test
+
     return sign(current.ID - next.ID)
 }

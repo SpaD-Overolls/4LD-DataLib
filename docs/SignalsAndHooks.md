@@ -188,6 +188,15 @@ The following is passed into the context struct:
 - `GuardMultiplier` (float) - Multiplier to the price based on guard ability.
 - `DifficultyMultiplier` (float) - Multiplier to the price based on difficulty. If using Edwin's ability, this is set to 1, otherwise is set to 0.75/1.00/1.25/1.50/1.75 based on difficulty. 
 
+## SpeciesLists
+
+Called when the game needs to get the lists of species and what characters are in them. Modded characters and species are added to these lists automatically, but you may want to use this hook if you want to change the order the species are listed in, or the ordering within a species.
+
+The following is passed into the context struct:
+- `Lists` (struct) - A struct for the species data, which contains:
+    - `MetaOrder` (array of strings) - Contains the name of each species, in the order that they will be sorted in.
+    - `[species name]` (arrays of strings) - Each species has an entry in the `Lists` struct, which is an ordered array of keys of animatronics of that species.
+
 ## UpgradeInPool
 
 Called to determine if an upgrade should be available in shops. The hook is called before any vanilla checks, and vanilla checks like if the prequisite upgrade is owned are still run for modded upgrades. Note that you can also define a `InPool` function for your upgrade, and it will automatically be called to check if the upgrade is available.
