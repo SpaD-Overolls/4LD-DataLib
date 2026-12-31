@@ -45,6 +45,8 @@ Arrays = {
 Hooks = {}
 SignalListeners = {}
 
+Species = get_species_lists()
+
 ID = array_create(VanillaCharacters, undefined);
 
 register_mod({ Key: "ADDON", Name: "Addons", Tile: sTile_Grike });
@@ -55,7 +57,6 @@ register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3", Tile: sTile_Fre
 // cache vanilla end of night killers and sp characters
 var eonk = end_of_night_killers();
 var has_sp = [6, 14, 17, 19, 31, 37, 39, 42, 41, 40, 52, 80, 81, 51, 59];
-var spec_info = get_species_lists()
 
 // register vanilla things
 for (var i = 0; i < VanillaCharacters; i++)
@@ -238,12 +239,12 @@ for (var i = 0; i < VanillaCharacters; i++)
 	
 	register_character(data);
 
-	for (var spec_i = 0; spec_i < array_length(spec_info.MetaOrder); spec_i++)
+	for (var spec_i = 0; spec_i < array_length(Species.MetaOrder); spec_i++)
 	{
-		var spec_array = struct_get(spec_info, spec_info.MetaOrder[spec_i])
+		var spec_array = struct_get(Species, Species.MetaOrder[spec_i])
 		if (array_contains(spec_array, data.Key))
 		{
-			data.Species = spec_info.MetaOrder[spec_i]
+			data.Species = Species.MetaOrder[spec_i]
 			break;
 		}
 	}

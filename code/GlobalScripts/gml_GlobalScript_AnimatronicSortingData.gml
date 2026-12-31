@@ -20,6 +20,7 @@ if (instance_exists(DataLib) && DataLib.Ready)
 		case 1: array_sort(sort_array, by_game_sort); break;
 		case 3: array_sort(sort_array, by_location_sort); break;
 		case 4: array_sort(sort_array, by_date_sort); break;
+		case 5: array_sort(sort_array, by_species_sort); break;
 	}
 		
 

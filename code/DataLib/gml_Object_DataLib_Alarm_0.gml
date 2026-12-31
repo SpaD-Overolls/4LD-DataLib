@@ -1,4 +1,5 @@
 /// IMPORT
+Species = get_species_lists();
 Ready = true;
 reset_ai_levels();
 self.reset_descriptions();

@@ -101,7 +101,7 @@ function get_species_lists()
         Shark : [ "c_FB3_felix" ],
         Fish : [],
         Robot : [ "c_4LD_security", "c_FB3_upgrade_cadet", "c_FB3_lolzhax", "c_4LD_strings" ],
-        Object : [ "c_4LD_trash_gang", "c_4LD_mr_hugs", "c_4LD_coffee", "c_FB3_phone_guys", "c_FB3_the_fan", "c_4LD_chicas_magic_rainbow" ],
+        Object : [ "c_4LD_trash_gang", "c_4LD_mr_hugs", "c_FB3_coffee", "c_FB3_phone_guys", "c_FB3_the_fan", "c_4LD_chicas_magic_rainbow" ],
         Endoskeleton : [ "c_FB3_endoskeleton", "c_4LD_endoplush", "c_4LD_the_mimic", "c_FB3_mendo", "c_FB3_endo_chaser" ],
         BB : [ "c_FB3_bb", "c_FB3_jj", "c_FB3_nightmare_bb", "c_4LD_deedee", "c_4LD_browboy" ],
         Marionette : [ "c_FB3_marionette", "c_FB3_nightmarionne" ],
@@ -111,10 +111,10 @@ function get_species_lists()
         MusicMan : [ "c_FB3_music_man", "c_4LD_dj_music_man", "c_4LD_big_top" ],
         Alien : [ "c_4LD_the_bobbiedots" ],
         HigherBeing : [ "c_FB3_animdude", "c_4LD_the_angel" ],
-        Other : [ "c_4LD_vlad_clara", "c_4LD_phony_boss" ],
+        Other : [ "c_FB3_the_phantoms", "c_4LD_vlad_clara", "c_4LD_phony_boss" ],
         Human : [
             "c_4LD_fazent_representative", "c_FB3_the_missing_children", "c_FB3_charlie_emily", "c_FB3_jeremy_fitzgerald", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley",
-            "c_FB3_fritz_smith", "c_FB3_micheal_afton", "c_4LD_vannabelle_dewlap", "c_4LD_clark_fixy", "c_4LD_fredsweeper_frank", "c_FB3_the_boss", "c_4LD_billy_mcdudesman",
+            "c_FB3_fritz_smith", "c_FB3_michael_afton", "c_4LD_vannabelle_dewlap", "c_4LD_clark_fixy", "c_4LD_fredsweeper_frank", "c_FB3_the_boss", "c_4LD_billy_mcdudesman",
             "c_4LD_henry_emily", "c_4LD_william_afton", "c_4LD_edwin_murray", "c_4LD_fiona_murray", "c_4LD_elizabeth_afton", "c_4LD_cassie", "c_4LD_hudson_foster", "c_4LD_mary_schmidt"
         ],
         Unknown : []
@@ -727,4 +727,32 @@ function by_date_sort(current, next)
         return game_spec
     
     return sign(current.ID - next.ID)
+}
+
+function by_species_sort(current, next)
+{
+    var current_species = struct_exists(current, "Species") ? current.Species : "Unknown";
+    var next_species = struct_exists(next, "Species") ? next.Species : "Unknown";
+
+    if (current_species == next_species)
+    {
+        var order = struct_get(DataLib.Species, current_species)
+        return sort_by_defined_array(current, next, order)
+    }
+    else
+    {
+        var marionette_index = array_get_index(DataLib.Species.MetaOrder, "Marionette")
+        for (var i = 0; i < array_length(DataLib.Species.MetaOrder); i++)
+        {
+            if (current.Key == "c_FB3_the_phantoms" && i > marionette_index)
+                return -1;
+            if (next.Key == "c_FB3_the_phantoms" && i > marionette_index)
+                return 1;
+
+            if (current_species == DataLib.Species.MetaOrder[i])
+                return -1;
+            if (next_species == DataLib.Species.MetaOrder[i])
+                return 1;
+        }
+    }
 }
