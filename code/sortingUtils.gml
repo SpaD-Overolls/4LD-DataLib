@@ -755,4 +755,39 @@ function by_species_sort(current, next)
                 return 1;
         }
     }
+
+    return sign(current.ID - next.ID)
+}
+
+function by_color_sort(current, next)
+{
+    var color_order = [ "Red", "Brown", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "White", "Silver", "Black" ]
+    var test;
+
+    for (var i = 0; i < array_length(current.Colors) && i < array_length(next.Colors); i++)
+    {
+        var current_col = current.Colors[i]
+        var next_col = next.Colors[i]
+
+        test = sort_xor_test(current_col, next_col, function(n) { return n == "Unknown" }, true)
+        if (test != 0)
+            return test
+
+        var current_col_ind = array_get_index(color_order, current_col)
+        var next_col_ind = array_get_index(color_order, next_col)
+
+        test = sort_xor_test(current_col_ind, next_col_ind, function(n) { return n == -1 }, true)
+        if (test != 0)
+            return test
+
+        test = sign(current_col_ind - next_col_ind)
+        if (test != 0)
+            return test
+    }
+
+    test = sign(array_length(current.Colors) - array_length(next.Colors))
+    if (test != 0)
+        return test
+
+    return sign(current.ID - next.ID)
 }
