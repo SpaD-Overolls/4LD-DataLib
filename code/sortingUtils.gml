@@ -55,6 +55,104 @@ function get_date_from_debut_name(name)
 	return undefined;
 }
 
+function get_species_lists()
+{
+    var ret = {
+        MetaOrder : [
+            "Bear", "Rabbit", "Chicken", "Bird", "Fox", "Wolf", "Dog", "Beaver", "Hippo", "Pig", "Elephant", "Tiger", "Cat", "Weasel", "Mole", "Alligator",
+            "Crocodile", "Dinosaur", "Reptile", "Frog", "Amphibian", "Shark", "Fish", "Robot", "Object", "Endoskeleton", "BB", "Marionette", "Clown",
+            "Humanoid", "CelestialBody", "MusicMan", "Alien", "HigherBeing", "Other", "Human"
+        ],
+        Bear : [
+            "c_FB3_freddy", "c_FB3_withered_freddy", "c_FB3_toy_freddy", "c_FB3_nightmare_freddy", "c_4LD_rockstar_freddy", "c_4LD_glamrock_freddy", "c_4LD_ignited_freddy",
+            "c_FB3_funtime_freddy", "c_4LD_yenndo", "c_FB3_helpy", "c_FB3_molten_freddy", "c_FB3_dreadbear", "c_4LD_freddy_frostbear", "c_FB3_golden_freddy",
+            "c_FB3_nightmare_fredbear", "c_FB3_psychic_friend_fredbear", "c_FB3_psycho_foe_fredbear", "c_FB3_shadow_freddy", "c_FB3_nightmare", "c_FB3_lefty", "c_4LD_carnie",
+            "c_4LD_nedd_bear", "c_4LD_archie"
+        ],
+        Rabbit : [
+            "c_FB3_bonnie", "c_FB3_withered_bonnie", "c_FB3_toy_bonnie", "c_FB3_nightmare_bonnie", "c_4LD_jackobonnie", "c_4LD_rockstar_bonnie", "c_FB3_springtrap",
+            "c_FB3_plushtrap", "c_4LD_scraptrap", "c_FB3_malhare", "c_4LD_springbonnie", "c_FB3_salvage", "c_4LD_mxes", "c_FB3_rwqfsfasxc", "c_4LD_bonnet", "c_FB3_vanny", "c_4LD_bon"
+        ],
+        Chicken : [
+            "c_FB3_chica", "c_FB3_withered_chica", "c_FB3_toy_chica", "c_FB3_nightmare_chica", "c_4LD_jackochica", "c_4LD_rockstar_chica", "c_FB3_funtime_chica",
+            "c_4LD_glamrock_chica", "c_4LD_ralph", "c_4LD_tipsy_bird"
+        ],
+        Bird : [ "c_FB3_rodney" ],
+        Fox : [
+            "c_FB3_foxy", "c_FB3_withered_foxy", "c_FB3_nightmare_foxy", "c_4LD_rockstar_foxy", "c_4LD_grimm_foxy", "c_4LD_foxyexe", "c_FB3_mangle", "c_4LD_nightmare_mangle",
+            "c_FB3_funtime_foxy", "c_FB3_lolbit"
+        ],
+        Wolf : [ "c_FB3_twisted_wolf", "c_4LD_roxanne_wolf" ],
+        Dog : [ "c_4LD_captain_cobalt", "c_FB3_sparky", "c_4LD_sally_poodle" ],
+        Beaver : [ "c_FB3_chipper", "c_4LD_el_chip" ],
+        Hippo : [ "c_FB3_mr_hippo" ],
+        Pig : [ "c_4LD_pigpatch", "c_4LD_very_informative_pig" ],
+        Elephant : [ "c_4LD_orville" ],
+        Tiger : [ "c_4LD_white_tiger" ],
+        Cat : [ "c_FB3_candy" ],
+        Weasel : [ "c_FB3_popgoes" ],
+        Mole : [ "c_4LD_morse_the_mole" ],
+        Alligator : [ "c_4LD_montgomery_gator" ],
+        Crocodile : [ "c_4LD_old_man_consequences" ],
+        Dinosaur : [ "c_4LD_doofas" ],
+        Reptile : [],
+        Frog : [ "c_4LD_happy_frog" ],
+        Amphibian : [],
+        Shark : [ "c_FB3_felix" ],
+        Fish : [],
+        Robot : [ "c_4LD_security", "c_FB3_upgrade_cadet", "c_FB3_lolzhax", "c_4LD_strings" ],
+        Object : [ "c_4LD_trash_gang", "c_4LD_mr_hugs", "c_4LD_coffee", "c_FB3_phone_guys", "c_FB3_the_fan", "c_4LD_chicas_magic_rainbow" ],
+        Endoskeleton : [ "c_FB3_endoskeleton", "c_4LD_endoplush", "c_4LD_the_mimic", "c_FB3_mendo", "c_FB3_endo_chaser" ],
+        BB : [ "c_FB3_bb", "c_FB3_jj", "c_FB3_nightmare_bb", "c_4LD_deedee", "c_4LD_browboy" ],
+        Marionette : [ "c_FB3_marionette", "c_FB3_nightmarionne" ],
+        Clown : [ "c_FB3_circus_baby", "c_FB3_scrap_baby", "c_4LD_eleanor", "c_4LD_jackie", "c_4LD_ennard" ],
+        Humanoid : [ "c_FB3_ballora", "c_4LD_electrobab", "c_4LD_nurse_dollie", "c_4LD_the_reagent", "c_4LD_blank" ],
+        CelestialBody : [ "c_4LD_sun_moon", "c_4LD_sleepy_moon" ],
+        MusicMan : [ "c_FB3_music_man", "c_4LD_dj_music_man", "c_4LD_big_top" ],
+        Alien : [ "c_4LD_the_bobbiedots" ],
+        HigherBeing : [ "c_FB3_animdude", "c_4LD_the_angel" ],
+        Other : [ "c_4LD_vlad_clara", "c_4LD_phony_boss" ],
+        Human : [
+            "c_4LD_fazent_representative", "c_FB3_the_missing_children", "c_FB3_charlie_emily", "c_FB3_jeremy_fitzgerald", "c_FB3_mike_schmidt", "c_FB3_vanessa_shelley",
+            "c_FB3_fritz_smith", "c_FB3_micheal_afton", "c_4LD_vannabelle_dewlap", "c_4LD_clark_fixy", "c_4LD_fredsweeper_frank", "c_FB3_the_boss", "c_4LD_billy_mcdudesman",
+            "c_4LD_henry_emily", "c_4LD_william_afton", "c_4LD_edwin_murray", "c_4LD_fiona_murray", "c_4LD_elizabeth_afton", "c_4LD_cassie", "c_4LD_hudson_foster", "c_4LD_mary_schmidt"
+        ],
+        Unknown : []
+    }
+
+    for (var mod_i = 0; mod_i < array_length(DataLib.Mods); mod_i++)
+    {
+        var _mod = DataLib.Mods[mod_i]
+        if (array_contains(["FB3", "4LD"], _mod.Key) || !struct_exists(_mod, "C"))
+            continue;
+        
+        for (var char_i = 0; char_i < array_length(_mod.C); char_i++)
+        {
+            var _char = _mod.C[_char]
+            if (struct_exists(_char, "Species"))
+            {
+                var effective_species = string_letters(_char.Species)
+                if (!array_contains(ret.MetaOrder, effective_species))
+                {
+                    if (effective_species != "Unknown")
+                        array_push(ret.MetaOrder, effective_species)
+                    struct_set(ret, effective_species, [ _char.Key ])
+                }
+                else
+                    array_push(struct_get(ret, effective_species), _char.Key)
+            }
+            else
+                array_push(ret.Unknown, _char.Key)
+        }
+    }
+    array_push(ret.MetaOrder, "Unknown")
+
+    var context = { Lists : ret }
+    run_hook("SpeciesLists", context)
+
+    return ret
+}
+
 function debut_is_official_game(debut)
 {
 	if (is_struct(debut))

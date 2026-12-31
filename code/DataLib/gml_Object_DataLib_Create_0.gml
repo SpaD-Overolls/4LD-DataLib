@@ -55,6 +55,7 @@ register_mod({ Key: "FB3", Name: "Five Nights at Frickbear's 3", Tile: sTile_Fre
 // cache vanilla end of night killers and sp characters
 var eonk = end_of_night_killers();
 var has_sp = [6, 14, 17, 19, 31, 37, 39, 42, 41, 40, 52, 80, 81, 51, 59];
+var spec_info = get_species_lists()
 
 // register vanilla things
 for (var i = 0; i < VanillaCharacters; i++)
@@ -236,6 +237,16 @@ for (var i = 0; i < VanillaCharacters; i++)
 		array_push(data.Tags, "FanverseAffiliated")
 	
 	register_character(data);
+
+	for (var spec_i = 0; spec_i < array_length(spec_info.MetaOrder); spec_i++)
+	{
+		var spec_array = struct_get(spec_info, spec_info.MetaOrder[spec_i])
+		if (array_contains(spec_array, data.Key))
+		{
+			data.Species = spec_info.MetaOrder[spec_i]
+			break;
+		}
+	}
 }
 
 array_push(ID[14].Tags, "NonlethalWithLethalJumpscare");
