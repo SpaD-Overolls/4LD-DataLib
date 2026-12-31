@@ -327,10 +327,13 @@ function game_specific_sort(current, next, game, sort_type)
         case "Five Nights at Freddy's: Security Breach":
             if (sort_type == "By Debut Date")
                 array_push(tests, [current, next, function(n) { return n.Key == "c_FB3_vanny" }])
+            else if (sort_type == "By Game")
+                array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_vanny" }])
             break;
         case "Five Nights at Frickbear's 3":
             if (sort_type == "By Debut Date")
                 array_push(tests, [next, current, function(n) { return n.Key == "c_4LD_vannabelle_dewlap" }])
+            break;
     }
 
     for (var i = 0; i < array_length(tests); i++)
@@ -513,7 +516,7 @@ function default_sort(current, next) {
             array_push(tests, [next, current, function(n) { return n.Key == "c_FB3_endo_chaser" }])
             break;
         case "Shop":
-            array_push(tests, [current, next, function(n) { return n.Mod == "FB3" }])
+            array_push(tests, [current, next, function(n) { return n.Mod == "FB3" }, function(n, m) {return sign(n.ID - m.ID)}])
             array_push(tests, [effective_debuts[0], effective_debuts[1], function(n) { return n.Name == "Freddy Fazbear's Pizzeria Simulator" }, function(n, m) {return sign(n.Year - m.Year)}])
             break;
         case "Other":
