@@ -15,6 +15,9 @@ function register_mod(data)
 	
 	struct_set(Mod, data.Key, data);
 	array_push(Mods, data);
+
+	auto_register_listeners(data);
+
 	currently_registering = data.Key;
 }
 
@@ -470,25 +473,7 @@ function internal_register(data)
 	if (struct_exists(data, "Mod"))
 		struct_set(struct_get(Mod, data.Mod).Data, data.Key, data);
 
-	if (struct_exists(data, "Hooks"))
-	{
-		var hook_names = struct_keys(data.Hooks)
-		for (var i = 0; i < array_length(hook_names); i++)
-		{
-			var this_hook = struct_get(data.Hooks, hook_names[i])
-			register_hook(data, hook_names[i], is_method(this_hook) ? this_hook : this_hook.Method)
-		}
-	}
-
-	if (struct_exists(data, "SignalListeners"))
-	{
-		var signal_names = struct_keys(data.SignalListeners)
-		for (var i = 0; i < array_length(signal_names); i++)
-		{
-			var this_listener = struct_get(data.SignalListeners, signal_names[i])
-			register_signal_listener(data, signal_names[i], is_method(this_listener) ? this_listener : this_listener.Method)
-		}
-	}
+	auto_register_listeners(data)
     
     // automatic unlock conditions
     if (!struct_exists(data, "UnlockCondition"))
@@ -868,4 +853,27 @@ function register_hook(owner, hookName, _method, ownerType = undefined)
 function register_signal_listener(owner, signalName, _method, ownerType = undefined)
 {
 	set_listener(owner, signalName, _method, "SignalListeners", ownerType)
+}
+
+function auto_register_listeners(data)
+{
+	if (struct_exists(data, "Hooks"))
+	{
+		var hook_names = struct_keys(data.Hooks)
+		for (var i = 0; i < array_length(hook_names); i++)
+		{
+			var this_hook = struct_get(data.Hooks, hook_names[i])
+			register_hook(data, hook_names[i], is_method(this_hook) ? this_hook : this_hook.Method)
+		}
+	}
+
+	if (struct_exists(data, "SignalListeners"))
+	{
+		var signal_names = struct_keys(data.SignalListeners)
+		for (var i = 0; i < array_length(signal_names); i++)
+		{
+			var this_listener = struct_get(data.SignalListeners, signal_names[i])
+			register_signal_listener(data, signal_names[i], is_method(this_listener) ? this_listener : this_listener.Method)
+		}
+	}
 }
