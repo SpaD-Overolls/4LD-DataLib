@@ -100,7 +100,6 @@ function register_character(data)
 	if (!array_contains(data.Groups, data.Type))
 		array_push(data.Groups, data.Type);
 	
-	array_push(struct_get(Mod, data.Mod).C, data.AnimID);
 	internal_register(data);
 }
 

@@ -128,7 +128,10 @@ function get_species_lists()
         
         for (var char_i = 0; char_i < array_length(_mod.C); char_i++)
         {
-            var _char = _mod.C[_char]
+            var _char = _mod.C[char_i]
+            if (is_undefined(_char))
+                continue;
+
             if (struct_exists(_char, "Species"))
             {
                 var effective_species = string_letters(_char.Species)
